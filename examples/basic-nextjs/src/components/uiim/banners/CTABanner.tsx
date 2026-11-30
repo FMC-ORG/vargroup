@@ -289,3 +289,104 @@ export const Minimal = ({ fields, params, page }: CTABannerProps): JSX.Element =
     </div>
   );
 };
+
+/* Var Group long thin arrow used after text links */
+const LongArrow = () => (
+  <svg
+    width="28"
+    height="10"
+    viewBox="0 0 28 10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.2"
+    className="shrink-0 transition-transform group-hover:translate-x-1"
+    aria-hidden="true"
+  >
+    <path d="M0 9h26L19 2" />
+  </svg>
+);
+
+/* ────────────────────────────────────────────
+   VarGroup variant — dark navy band with a full-bleed photo/video and a
+   centred light statement. With a link it renders as a large quote band with
+   a white arrow link; without links it renders as a statement band with extra
+   bottom space that the following tile grid overlaps (as on vargroup.com).
+   ──────────────────────────────────────────── */
+export const VarGroup = ({ fields, params, page }: CTABannerProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <CTABannerDefaultComponent />;
+
+  const hasLinks = !!(fields.PrimaryLink?.value?.href || fields.SecondaryLink?.value?.href);
+  const statement = !hasLinks && !isEditing;
+
+  return (
+    <div className={cn('component cta-banner', styles)} id={RenderingIdentifier}>
+      <section
+        className="relative w-full overflow-hidden text-white"
+        style={{ backgroundColor: 'var(--brand-dark, #071324)' }}
+      >
+        {(fields.BackgroundImage?.value?.src || isEditing) && (
+          <div className="absolute inset-0">
+            <SmartMedia
+              field={fields.BackgroundImage}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
+        <div className={cn('absolute inset-0', statement ? 'bg-black/20' : 'bg-black/45')} />
+        {(hasText(fields.Title?.value) ||
+          isEditing ||
+          hasRichText(fields.Description?.value) ||
+          hasLinks) && (
+          <div
+            className={cn(
+              'relative z-10 px-6',
+              statement ? 'pb-56 pt-28 md:pb-64 md:pt-36' : 'py-28 md:py-32',
+            )}
+          >
+            <div
+              className={cn('mx-auto text-center', statement ? 'max-w-[860px]' : 'max-w-[1000px]')}
+            >
+              {(hasText(fields.Title?.value) || isEditing) && (
+                <Text
+                  field={fields.Title}
+                  tag="h2"
+                  className={cn(
+                    'font-heading',
+                    statement
+                      ? 'text-3xl font-light leading-snug md:text-[36px]'
+                      : 'text-4xl font-medium leading-[1.12] tracking-[-0.01em] md:text-[64px]',
+                  )}
+                />
+              )}
+              {(hasRichText(fields.Description?.value) || isEditing) && (
+                <ContentSdkRichText
+                  field={fields.Description}
+                  className="mx-auto mt-6 max-w-2xl text-lg font-light opacity-90 font-body"
+                />
+              )}
+              {(hasLinks || isEditing) && (
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-10">
+                  {[fields.PrimaryLink, fields.SecondaryLink].map((link, i) =>
+                    link?.value?.href || isEditing ? (
+                      <span
+                        key={i}
+                        className="group inline-flex items-center gap-4 text-base font-semibold font-body"
+                      >
+                        <ContentSdkLink field={link} className="hover:opacity-80" />
+                        <LongArrow />
+                      </span>
+                    ) : null,
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

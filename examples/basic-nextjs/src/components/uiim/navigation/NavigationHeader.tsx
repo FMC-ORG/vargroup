@@ -347,3 +347,115 @@ export const Minimal = ({ fields, params }: NavigationHeaderProps): JSX.Element 
     </div>
   );
 };
+
+/* ────────────────────────────────────────────
+   VarGroup variant — white 80px bar, logo left, light nav links beside it,
+   search + burger icons right, burger opens a full-width link panel (all sizes)
+   ──────────────────────────────────────────── */
+export const VarGroup = ({
+  fields,
+  params,
+  page,
+  rendering,
+}: NavigationHeaderProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <NavigationHeaderDefaultComponent />;
+
+  const links = datasource.children?.results || [];
+  const brandLogo = datasource.brandLogo?.jsonValue;
+
+  return (
+    <div className={cn('component navigation-header', styles)} id={RenderingIdentifier}>
+      <header
+        className="relative w-full"
+        style={{
+          backgroundColor: 'var(--brand-header-bg, #ffffff)',
+          color: 'var(--brand-header-fg, #141414)',
+        }}
+      >
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center gap-12 px-6 md:px-16">
+          <Logo brandLogo={brandLogo} className="shrink-0 [&_img]:h-7 [&_img]:sm:h-8" />
+          <nav className="hidden flex-1 items-center gap-12 lg:flex">
+            {links.map((item) => (
+              <ContentSdkLink
+                key={item.id}
+                field={item.linkUrl?.jsonValue}
+                className="text-[15px] font-normal font-body transition-colors hover:text-[var(--brand-primary)]"
+              >
+                {hasText(item.linkText?.jsonValue?.value) && (
+                  <Text field={item.linkText?.jsonValue} />
+                )}
+              </ContentSdkLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-6">
+            <HeaderSearch datasource={datasource} page={page} rendering={rendering} />
+            <CtaButton
+              label={datasource.ctaLabel?.jsonValue}
+              link={datasource.ctaLink?.jsonValue}
+              isEditing={isEditing}
+              className="rounded-none bg-transparent px-0 text-[var(--brand-primary)]"
+            />
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              className="p-1 transition-colors hover:text-[var(--brand-primary)]"
+            >
+              <svg
+                width="22"
+                height="16"
+                viewBox="0 0 22 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                {menuOpen ? (
+                  <>
+                    <line x1="4" y1="1" x2="18" y2="15" />
+                    <line x1="18" y1="1" x2="4" y2="15" />
+                  </>
+                ) : (
+                  <>
+                    <line x1="1" y1="1.5" x2="21" y2="1.5" />
+                    <line x1="1" y1="8" x2="21" y2="8" />
+                    <line x1="1" y1="14.5" x2="21" y2="14.5" />
+                  </>
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <div
+            className="absolute left-0 right-0 top-full z-50 border-t"
+            style={{
+              backgroundColor: 'var(--brand-header-bg, #ffffff)',
+              borderColor: 'var(--brand-border, #c8c8c8)',
+            }}
+          >
+            <nav className="mx-auto grid max-w-[1600px] gap-6 px-6 py-10 sm:grid-cols-2 md:px-16 lg:grid-cols-3">
+              {links.map((item) => (
+                <ContentSdkLink
+                  key={item.id}
+                  field={item.linkUrl?.jsonValue}
+                  className="text-2xl font-light font-heading transition-colors hover:text-[var(--brand-primary)]"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {hasText(item.linkText?.jsonValue?.value) && (
+                    <Text field={item.linkText?.jsonValue} />
+                  )}
+                </ContentSdkLink>
+              ))}
+            </nav>
+          </div>
+        )}
+      </header>
+    </div>
+  );
+};

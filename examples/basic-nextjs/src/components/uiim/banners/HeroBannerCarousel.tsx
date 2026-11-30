@@ -324,3 +324,143 @@ export const WithThumbnails = ({ fields, params, page }: HeroBannerCarouselProps
     </div>
   );
 };
+
+/* Var Group long thin arrow used after text links */
+const LongArrow = ({ className }: { className?: string }) => (
+  <svg
+    width="28"
+    height="10"
+    viewBox="0 0 28 10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.2"
+    className={cn('shrink-0 transition-transform group-hover:translate-x-1', className)}
+    aria-hidden="true"
+  >
+    <path d="M0 9h26L19 2" />
+  </svg>
+);
+
+const ArrowTextLink = ({ field, isEditing }: { field: LinkField; isEditing?: boolean }) => {
+  if (!field?.value?.href && !isEditing) return null;
+  return (
+    <span className="group inline-flex items-center gap-4 text-base font-semibold font-body">
+      <ContentSdkLink field={field} className="hover:opacity-80" />
+      <LongArrow />
+    </span>
+  );
+};
+
+/* ────────────────────────────────────────────
+   VarGroup variant — full-bleed slides, left-aligned huge light headline,
+   light subtitle, white text links with a long arrow, small dots, no arrows
+   ──────────────────────────────────────────── */
+export const VarGroup = ({ fields, params, page }: HeroBannerCarouselProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const datasource = fields?.data?.datasource;
+  const slides = datasource?.children?.results || [];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (slides.length === 0) return;
+      setActiveIndex(((index % slides.length) + slides.length) % slides.length);
+    },
+    [slides.length],
+  );
+
+  useEffect(() => {
+    if (isPaused || isEditing || slides.length <= 1) return;
+    const timer = setInterval(() => goTo(activeIndex + 1), 6000);
+    return () => clearInterval(timer);
+  }, [activeIndex, isPaused, isEditing, slides.length, goTo]);
+
+  if (!datasource || slides.length === 0) return <HeroBannerCarouselDefaultComponent />;
+
+  const ariaLabel = datasource.title?.jsonValue?.value || 'Hero carousel';
+
+  return (
+    <div className={cn('component hero-banner-carousel', styles)} id={RenderingIdentifier}>
+      <section
+        className="relative w-full overflow-hidden"
+        aria-label={ariaLabel}
+        style={{ backgroundColor: 'var(--brand-dark, #071324)' }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div
+          className="flex transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        >
+          {slides.map((slide, i) => (
+            <div
+              key={slide.id}
+              className="relative flex min-h-[640px] w-full flex-shrink-0 items-center overflow-hidden md:h-[calc(100vh-80px)] md:max-h-[820px]"
+              aria-hidden={i !== activeIndex}
+            >
+              {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
+                <div className="absolute inset-0">
+                  <SmartMedia
+                    field={slide.slideImage?.jsonValue}
+                    fill
+                    sizes="100vw"
+                    priority={i === 0}
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              {/* Soft left-side shade keeps white copy readable on bright artwork */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
+              <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 py-24 text-white md:px-16">
+                <div className="max-w-[760px]">
+                  {(hasText(slide.slideTitle?.jsonValue?.value) || isEditing) && (
+                    <Text
+                      field={slide.slideTitle?.jsonValue}
+                      tag={i === 0 ? 'h1' : 'h2'}
+                      className="text-5xl font-light leading-[1.05] tracking-[-0.01em] font-heading md:text-7xl lg:text-[100px]"
+                    />
+                  )}
+                  {(hasRichText(slide.slideSubtitle?.jsonValue?.value) || isEditing) && (
+                    <ContentSdkRichText
+                      field={slide.slideSubtitle?.jsonValue}
+                      className="mt-8 max-w-[720px] text-lg font-light leading-snug font-body md:text-2xl"
+                    />
+                  )}
+                  {(slide.primaryLink?.jsonValue?.value?.href ||
+                    slide.secondaryLink?.jsonValue?.value?.href ||
+                    isEditing) && (
+                    <div className="mt-14 flex flex-wrap items-center gap-10">
+                      <ArrowTextLink field={slide.primaryLink?.jsonValue} isEditing={isEditing} />
+                      <ArrowTextLink field={slide.secondaryLink?.jsonValue} isEditing={isEditing} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {slides.length > 1 && (
+          <div className="absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 gap-3">
+            {slides.map((slide, i) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => goTo(i)}
+                className={cn(
+                  'h-2 w-2 rounded-full transition-all',
+                  i === activeIndex ? 'bg-white' : 'bg-white/50 hover:bg-white/80',
+                )}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === activeIndex}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

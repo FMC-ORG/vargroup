@@ -295,3 +295,124 @@ export const IconLeft = ({ fields, params, page }: FeatureHighlightProps): JSX.E
     </div>
   );
 };
+
+/* Var Group long thin arrow used after text links */
+const LongArrow = ({ className }: { className?: string }) => (
+  <svg
+    width="28"
+    height="10"
+    viewBox="0 0 28 10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.2"
+    className={cn('shrink-0 transition-transform group-hover:translate-x-1', className)}
+    aria-hidden="true"
+  >
+    <path d="M0 9h26L19 2" />
+  </svg>
+);
+
+/* Full-bleed 50/50: photo half with a white overlay card (eyebrow as card
+   heading + blue square arrow), solid brand-blue half with light title,
+   description and a white arrow link. `reversed` puts the blue half left. */
+const VarGroupSplit = ({
+  fields,
+  params,
+  page,
+  reversed,
+}: FeatureHighlightProps & { reversed?: boolean }): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <FeatureHighlightDefaultComponent />;
+  const href = fields.PrimaryLink?.value?.href;
+
+  return (
+    <div className={cn('component feature-highlight', styles)} id={RenderingIdentifier}>
+      <section className="grid w-full md:min-h-[700px] md:grid-cols-2">
+        <div className={cn('relative min-h-[420px] overflow-hidden', reversed && 'md:order-2')}>
+          {(fields.FeatureImage?.value?.src || isEditing) && (
+            <SmartMedia
+              field={fields.FeatureImage}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          )}
+          {(hasText(fields.EyebrowText?.value) || isEditing) && (
+            <div
+              className={cn(
+                'absolute bottom-0 flex min-h-[124px] w-[calc(100%-5rem)] flex-col justify-between bg-[var(--brand-bg,#ffffff)] p-6 pr-16',
+                reversed ? 'right-0 md:right-auto md:left-10' : 'left-10',
+              )}
+              style={{ color: 'var(--brand-fg, #141414)' }}
+            >
+              <Text
+                field={fields.EyebrowText}
+                tag="p"
+                className="text-base font-normal font-heading"
+              />
+              {href && !isEditing && (
+                <ContentSdkLink
+                  field={fields.PrimaryLink}
+                  aria-label={fields.PrimaryLink?.value?.text || 'Read more'}
+                  className="absolute bottom-0 right-0 flex h-12 w-12 items-center justify-center bg-[var(--brand-primary)] text-[var(--brand-primary-foreground)] transition-opacity hover:opacity-90"
+                >
+                  <LongArrow className="w-5" />
+                </ContentSdkLink>
+              )}
+            </div>
+          )}
+        </div>
+        {(isEditing ||
+          hasText(fields.Title?.value) ||
+          hasRichText(fields.Description?.value) ||
+          href) && (
+          <div
+            className={cn(
+              'flex flex-col justify-center px-8 py-20 md:px-24',
+              reversed && 'md:order-1',
+            )}
+            style={{
+              backgroundColor: 'var(--brand-primary)',
+              color: 'var(--brand-primary-foreground)',
+            }}
+          >
+            <div className="max-w-[560px]">
+              {(hasText(fields.Title?.value) || isEditing) && (
+                <Text
+                  field={fields.Title}
+                  tag="h2"
+                  className="text-3xl font-light leading-snug font-heading md:text-[36px]"
+                />
+              )}
+              {(hasRichText(fields.Description?.value) || isEditing) && (
+                <ContentSdkRichText
+                  field={fields.Description}
+                  className="mt-10 max-w-[420px] text-[15px] leading-relaxed font-body [&_p+p]:mt-4"
+                />
+              )}
+              {(href || isEditing) && (
+                <span className="group mt-10 inline-flex items-center gap-4 text-sm font-semibold font-body">
+                  <ContentSdkLink field={fields.PrimaryLink} className="hover:opacity-80" />
+                  <LongArrow />
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};
+
+/* ────────────────────────────────────────────
+   VarGroup variant — photo left (overlay card), brand-blue panel right
+   ──────────────────────────────────────────── */
+export const VarGroup = (props: FeatureHighlightProps): JSX.Element => <VarGroupSplit {...props} />;
+
+/* ────────────────────────────────────────────
+   VarGroupReversed variant — brand-blue panel left, photo right
+   ──────────────────────────────────────────── */
+export const VarGroupReversed = (props: FeatureHighlightProps): JSX.Element => (
+  <VarGroupSplit {...props} reversed />
+);

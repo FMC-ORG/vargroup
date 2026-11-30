@@ -467,3 +467,186 @@ export const Carousel = ({ fields, params, page }: FeatureCardsGridProps): JSX.E
     </div>
   );
 };
+
+/* Var Group long thin arrow used after text links and on tiles */
+const LongArrow = ({ className }: { className?: string }) => (
+  <svg
+    width="28"
+    height="10"
+    viewBox="0 0 28 10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.2"
+    className={cn('shrink-0 transition-transform group-hover:translate-x-1', className)}
+    aria-hidden="true"
+  >
+    <path d="M0 9h26L19 2" />
+  </svg>
+);
+
+/* Staggered 2-column placement (12-col grid) for the case-history cards */
+const CASE_LAYOUT = [
+  'md:col-span-5',
+  'md:col-span-6 md:col-start-7',
+  'md:col-span-6',
+  'md:col-span-5 md:col-start-8',
+];
+
+/* ────────────────────────────────────────────
+   VarGroup variant — two layouts chosen from the content:
+   • cards without images → square bordered service tiles (4 columns), title
+     top-left, blue arrow bottom-right, whole tile clickable; pulled up to
+     overlap the dark statement band above (vargroup.com services grid).
+   • cards with images → centred heading + link, staggered two-column case
+     cards with wide images, bold title, grey text, micro tag, "Read more →".
+   ──────────────────────────────────────────── */
+export const VarGroup = ({ fields, params, page }: FeatureCardsGridProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <FeatureCardsGridDefaultComponent />;
+  const cards = datasource.children?.results || [];
+  const withImages = cards.some((card) => card.cardImage?.jsonValue?.value?.src);
+  const hasHeader =
+    hasText(datasource.title?.jsonValue?.value) ||
+    hasRichText(datasource.description?.jsonValue?.value) ||
+    isEditing;
+
+  const header = hasHeader ? (
+    <div className="mx-auto mb-16 max-w-[560px] text-center">
+      {(hasText(datasource.title?.jsonValue?.value) || isEditing) && (
+        <Text
+          field={datasource.title?.jsonValue}
+          tag="h2"
+          className="text-2xl font-normal leading-snug font-heading md:text-[28px]"
+        />
+      )}
+      {(hasRichText(datasource.description?.jsonValue?.value) || isEditing) && (
+        <ContentSdkRichText
+          field={datasource.description?.jsonValue}
+          className="mt-8 text-sm font-body [&_a]:inline-flex [&_a]:items-center [&_a]:gap-3 [&_a]:font-semibold [&_a]:text-[var(--brand-primary)] [&_a]:no-underline [&_a]:after:content-['⟶']"
+        />
+      )}
+    </div>
+  ) : null;
+
+  if (!withImages) {
+    return (
+      <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>
+        <section
+          className="relative z-10 w-full px-6 pb-20 md:px-16 md:pb-28"
+          style={{ color: 'var(--brand-fg, #141414)' }}
+        >
+          <div className={cn('mx-auto max-w-[1600px]', !hasHeader && '-mt-40 md:-mt-44')}>
+            {hasHeader && <div className="pt-20">{header}</div>}
+            <div
+              className="grid grid-cols-1 border-l border-t sm:grid-cols-2 lg:grid-cols-4"
+              style={{ borderColor: 'var(--brand-border, #c8c8c8)' }}
+            >
+              {cards.map((card) => {
+                const href = card.cardLink?.jsonValue?.value?.href;
+                const body = (
+                  <>
+                    {(hasText(card.cardTitle?.jsonValue?.value) || isEditing) && (
+                      <Text
+                        field={card.cardTitle?.jsonValue}
+                        tag="h3"
+                        className="text-base font-normal font-heading"
+                      />
+                    )}
+                    {(hasRichText(card.cardDescription?.jsonValue?.value) || isEditing) && (
+                      <ContentSdkRichText
+                        field={card.cardDescription?.jsonValue}
+                        className="mt-2 text-sm font-body opacity-70"
+                      />
+                    )}
+                    <LongArrow className="mt-auto self-end text-[var(--brand-primary)]" />
+                  </>
+                );
+                const tileClass =
+                  'group flex min-h-[170px] flex-col border-b border-r bg-[var(--brand-bg,#ffffff)] p-6 transition-colors hover:bg-[var(--brand-muted,#f4f4f4)]';
+                return href || isEditing ? (
+                  <ContentSdkLink
+                    key={card.id}
+                    field={card.cardLink?.jsonValue}
+                    className={tileClass}
+                    style={{ borderColor: 'var(--brand-border, #c8c8c8)' }}
+                  >
+                    {body}
+                  </ContentSdkLink>
+                ) : (
+                  <div
+                    key={card.id}
+                    className={tileClass}
+                    style={{ borderColor: 'var(--brand-border, #c8c8c8)' }}
+                  >
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>
+      <section
+        className="w-full px-6 py-20 md:px-16 md:py-28"
+        style={{
+          backgroundColor: 'var(--brand-bg, #ffffff)',
+          color: 'var(--brand-fg, #141414)',
+        }}
+      >
+        <div className="mx-auto max-w-[1600px]">
+          {header}
+          <div className="grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-12">
+            {cards.map((card, i) => (
+              <article key={card.id} className={cn('flex flex-col', CASE_LAYOUT[i % 4])}>
+                {(card.cardImage?.jsonValue?.value?.src || isEditing) && (
+                  <div className="aspect-[2/1] overflow-hidden">
+                    <ContentSdkImage
+                      field={card.cardImage?.jsonValue}
+                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
+                {(hasText(card.cardTitle?.jsonValue?.value) ||
+                  isEditing ||
+                  hasRichText(card.cardDescription?.jsonValue?.value) ||
+                  card.cardLink?.jsonValue?.value?.href) && (
+                  <div className="flex flex-1 flex-col px-4 pt-5">
+                    {(hasText(card.cardTitle?.jsonValue?.value) || isEditing) && (
+                      <Text
+                        field={card.cardTitle?.jsonValue}
+                        tag="h3"
+                        className="text-base font-semibold font-heading"
+                      />
+                    )}
+                    {(hasRichText(card.cardDescription?.jsonValue?.value) || isEditing) && (
+                      <ContentSdkRichText
+                        field={card.cardDescription?.jsonValue}
+                        className="mt-1 text-[15px] leading-relaxed font-body text-[var(--brand-muted-foreground,#6b6b6b)] [&_p+p]:mt-2 [&_small]:text-[10px] [&_small]:font-semibold [&_small]:uppercase [&_small]:tracking-wider [&_small]:text-[var(--brand-fg,#141414)]"
+                      />
+                    )}
+                    {(card.cardLink?.jsonValue?.value?.href || isEditing) && (
+                      <span className="group mt-5 inline-flex items-center gap-3 self-end text-sm font-semibold text-[var(--brand-primary)] font-body">
+                        <ContentSdkLink
+                          field={card.cardLink?.jsonValue}
+                          className="hover:opacity-80"
+                        />
+                        <LongArrow />
+                      </span>
+                    )}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

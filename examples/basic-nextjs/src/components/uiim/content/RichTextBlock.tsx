@@ -134,3 +134,43 @@ export const Narrow = ({ fields, params, page }: RichTextBlockProps): JSX.Elemen
     </div>
   );
 };
+
+/* ────────────────────────────────────────────
+   VarGroup variant — airy centred intro: large light headline,
+   small body copy, inline links in brand blue with a trailing arrow
+   ──────────────────────────────────────────── */
+export const VarGroup = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <RichTextBlockDefaultComponent />;
+
+  return (
+    <div className={cn('component rich-text-block', styles)} id={RenderingIdentifier}>
+      <section
+        className="w-full px-6 py-20 md:py-28"
+        style={{
+          backgroundColor: 'var(--brand-bg, #ffffff)',
+          color: 'var(--brand-fg, #141414)',
+        }}
+      >
+        {(hasText(fields.Title?.value) || isEditing || hasRichText(fields.Body?.value)) && (
+          <div className="mx-auto max-w-[900px] text-center">
+            {(hasText(fields.Title?.value) || isEditing) && (
+              <Text
+                field={fields.Title}
+                tag="h2"
+                className="mx-auto max-w-[760px] text-4xl font-light leading-[1.15] font-heading md:text-[56px]"
+              />
+            )}
+            {(hasRichText(fields.Body?.value) || isEditing) && (
+              <ContentSdkRichText
+                field={fields.Body}
+                className="mx-auto mt-8 max-w-[820px] text-[15px] leading-relaxed font-body [&_a]:inline-flex [&_a]:items-center [&_a]:gap-3 [&_a]:text-sm [&_a]:font-semibold [&_a]:text-[var(--brand-primary)] [&_a]:no-underline [&_a]:after:content-['⟶'] [&_p+p]:mt-6"
+              />
+            )}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

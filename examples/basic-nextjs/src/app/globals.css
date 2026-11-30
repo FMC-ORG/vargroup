@@ -93,29 +93,28 @@
    An unlayered :root block above @layer base ALWAYS wins the cascade.
    =================================================================== */
 
-/* CLIENT THEME — uncomment or replace with client values from Phase 4:
+/* CLIENT THEME — Var Group (docs/ai/themes/vargroup.theme.yaml), Phase 4 globals-inlined */
 :root {
-  --brand-primary: #00827f;
+  --brand-primary: #1268fb;
   --brand-primary-foreground: #ffffff;
-  --brand-accent: #00dc00;
-  --brand-accent-foreground: #1a1a1a;
-  --brand-dark: #1a1a2e;
+  --brand-accent: #1268fb;
+  --brand-accent-foreground: #ffffff;
+  --brand-dark: #071324;
   --brand-dark-foreground: #ffffff;
   --brand-bg: #ffffff;
-  --brand-fg: #1a1a2e;
-  --brand-muted: #f5f5f5;
-  --brand-muted-foreground: #6b7280;
-  --brand-border: #e5e7eb;
-  --brand-header-bg: #1a1a2e;
-  --brand-header-fg: #ffffff;
-  --brand-footer-bg: #1a1a2e;
-  --brand-footer-fg: #9ca3af;
-  --brand-heading-font: 'Poppins', sans-serif;
-  --brand-body-font: 'Open Sans', sans-serif;
-  --brand-button-radius: 0.375rem;
-  --brand-card-radius: 0.75rem;
+  --brand-fg: #141414;
+  --brand-muted: #f4f4f4;
+  --brand-muted-foreground: #6b6b6b;
+  --brand-border: #c8c8c8;
+  --brand-header-bg: #ffffff;
+  --brand-header-fg: #141414;
+  --brand-footer-bg: #eaeaea;
+  --brand-footer-fg: #4a4a4a;
+  --brand-heading-font: 'Manrope', sans-serif;
+  --brand-body-font: 'Manrope', sans-serif;
+  --brand-button-radius: 0;
+  --brand-card-radius: 0;
 }
-*/
 
 @layer base {
   :root {

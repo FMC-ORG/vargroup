@@ -1,0 +1,123 @@
+# Client Brand Theme — Var Group
+# Extracted from: https://www.vargroup.com/
+
+client:
+  name: "Var Group"
+  sourceUrl: "https://www.vargroup.com/"
+  extractedAt: "2026-11-30T10:20:00Z"
+  extractedBy: "pi"
+
+colors:
+  primary: "#1268fb"          # Var Group blue: logo "A", CTA panels, links, arrow buttons
+  primaryForeground: "#ffffff"
+  secondary: "#071324"        # deep navy of the digital-transformation band
+  secondaryForeground: "#ffffff"
+  accent: "#1268fb"           # the site has a single accent; links and arrows reuse the primary blue
+  accentForeground: "#ffffff"
+  background: "#ffffff"
+  foreground: "#141414"
+  muted: "#f4f4f4"
+  mutedForeground: "#6b6b6b"  # card descriptions, secondary copy
+  headerBackground: "#ffffff"
+  headerForeground: "#141414"
+  footerBackground: "#eaeaea"
+  footerForeground: "#4a4a4a"
+  border: "#c8c8c8"           # thin grey lines of the services tile grid
+  ring: "#1268fb"
+  extra:
+    - { name: "dark", value: "#071324" }
+    - { name: "darkForeground", value: "#ffffff" }
+    - { name: "campaignGreen", value: "#7ac143" }  # current hero campaign only (Sustainability Report)
+
+typography:
+  headingFamily: "'Manrope', sans-serif"
+  headingWeight: "300"
+  bodyFamily: "'Manrope', sans-serif"
+  bodyWeight: "400"
+  monoFamily: "ui-monospace, monospace"
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+  scale:
+    hero: "6.25rem"   # 100px, weight 300
+    h1: "3.5rem"
+    h2: "2.5rem"      # 40px, weight 400
+    h3: "1.5rem"
+    body: "1rem"
+    small: "0.875rem"
+  headingTransform: "none"
+  letterSpacing: "normal"
+  lineHeight: "normal"
+
+spacing:
+  density: "spacious"
+  sectionGap: "6rem"
+  containerMaxWidth: "1600px"
+  containerPadding: "4rem"
+
+shape:
+  borderRadius: "0"
+  buttonRadius: "0"
+  cardRadius: "0"
+  imageRadius: "0"
+  shadowStyle: "none"
+  borderStyle: "subtle"
+
+tone:
+  overall: "modern"
+  colorMode: "mixed"
+  contrast: "high"
+  imagery: "photography"
+  heroStyle: "full-bleed-image"
+  cardStyle: "flat"
+  navStyle: "mega-menu"
+
+tailwind:
+  colors:
+    brand:
+      primary: "#1268fb"
+      secondary: "#071324"
+      accent: "#1268fb"
+  fontFamily:
+    heading: ["Manrope", "sans-serif"]
+    body: ["Manrope", "sans-serif"]
+  borderRadius:
+    DEFAULT: "0"
+    button: "0"
+    card: "0"
+
+# Follows the repo contract in docs/ai/reference/brand-variables.md
+cssVariables: |
+  :root {
+    --brand-primary: #1268fb;
+    --brand-primary-foreground: #ffffff;
+    --brand-accent: #1268fb;
+    --brand-accent-foreground: #ffffff;
+    --brand-dark: #071324;
+    --brand-dark-foreground: #ffffff;
+    --brand-bg: #ffffff;
+    --brand-fg: #141414;
+    --brand-muted: #f4f4f4;
+    --brand-muted-foreground: #6b6b6b;
+    --brand-border: #c8c8c8;
+    --brand-header-bg: #ffffff;
+    --brand-header-fg: #141414;
+    --brand-footer-bg: #eaeaea;
+    --brand-footer-fg: #4a4a4a;
+    --brand-heading-font: 'Manrope', sans-serif;
+    --brand-body-font: 'Manrope', sans-serif;
+    --brand-button-radius: 0;
+    --brand-card-radius: 0;
+  }
+
+extraction:
+  confidence: "high"
+  method: "playwright-full"
+  notes:
+    - "Manrope is used for everything (computed styles); it is a free Google Font, so no substitution is needed."
+    - "Headings are light: hero 100px/300, h2 40px/400. Large, airy typography is a key part of the look."
+    - "The scraper's footerBackground (#1268fb) came from a blue CTA panel; the real footer is light grey #eaeaea (pixel-sampled)."
+    - "The scraper's primaryButtonColor (black) is wrong for the blue panels; text on #1268fb is white in the screenshot."
+    - "No CSS custom properties or theme-color meta; colours are pixel-sampled from the full-page screenshot."
+    - "The layout is square: 0 radius on buttons, tiles, case-study cards and images; no shadows. CTAs are text links with a long thin arrow (→) rather than filled buttons."
+    - "The hero is a full-bleed carousel; its current slide (green Sustainability Report illustration) is campaign artwork, not a brand colour."
+    - "Section rhythm: white intro, dark navy image band with a bordered services tile grid overlapping it, white case-study grid, split blue/photo panels, a dark photo quote band, light grey footer."
+    - "The site itself runs on Sitecore (-/media/Project/Var-Group-Tenant/...), which is worth mentioning in the demo story."
