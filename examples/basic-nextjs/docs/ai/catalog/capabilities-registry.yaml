@@ -1,0 +1,113 @@
+# Capabilities Registry
+# Machine-readable index of cross-cutting platform features that SEs enable manually.
+# Separate from component-registry.yaml (visual homepage sections) and
+# page-template-registry.yaml (page types).
+#
+# These are not detected by `sitecore-analyze-site` from screenshots; enable them with the matching skill (search: `sitecore-search`) — they are
+# platform capabilities that an SE decides to enable for a demo.
+
+capabilities:
+
+  - id: search
+    name: "Site Search"
+    description: "Three-component search experience: full results page, index-driven content strip, and typeahead suggest box"
+    approach: "From-scratch components on Content SDK search hooks (ADR 0006, spec #45); v4 adds push source, facets, More Like This, useSuggest (ADR 0011)"
+    sdk: "@sitecore-content-sdk/nextjs/search"
+    sdkDependencies: []  # No new dependencies — uses existing Content SDK
+    initialization: null  # No global init needed — hooks work via SitecoreProvider
+    sharedFoundation: "src/lib/search-ui/ — constants + labels (guarded dictionary lookups), stripHtml/formatDate, useDebouncedValue, useUrlMirror, useSearchLabels, useSearchEvents, navigateTo"
+    recipe:  # per environment; full steps: sitecore-search skill "Set up search for an environment" (ADR 0013)
+      - "1. Push source: create once per environment in SitecoreAI > Content > Search sources (references/push-source-setup.md); record the ID as project.yaml searchSources.articles"
+      - "2. Seed the article set: search-setup.cjs --phase seed (MCP hand-off; gap-fills existing articles; environment images via prepare-article-images.mjs + upload-to-content-hub.mjs)"
+      - "3. Connect: search-setup.cjs --phase connect (datasources by template -> source + lowercase mappings + Facets; Related Articles datasource; placements in Article Layout, Home, /Articles with manualPlacements fallback)"
+      - "4. Publish once, then push-articles.mjs; verify with verify-demo.mjs. In a demo build this is Phase 6.5 (opt-in at the Phase 2 approval)"
+    prerequisites:
+      - "Search index exists in the SitecoreAI environment with content published and ingested"
+      - "Index attribute names known (probe with .agents/skills/sitecore-search/scripts/search-probe.mjs if unsure)"
+      - "Optional: URL attribute on the index for result links (without it, components degrade gracefully — no links)"
+    endpointContract: "keyphrase | seedItemId (MLT) + sort + limit/offset + facet (display-name casing, eq OR, disjunctive counts) + /suggest — see docs/ai/reference/agent-api-limitations.md, section 6 (re-probed 2026-10-27)"
+    components:
+
+      - id: search-results
+        name: "SearchResults"
+        kind: simple
+        category: search
+        filePath: "src/components/uiim/search/SearchResults.tsx"
+        variants: [Default]
+        purpose: "Full search page: instant-filtering input (debounced, no server round-trips), result cards, pagination, shareable ?q=/?page= URLs"
+        datasourceFields:
+          - { name: "SearchIndex", type: "Single-Line Text", purpose: "search index GUID" }
+          - { name: "TitleMapping", type: "Single-Line Text", purpose: "index attribute for card title" }
+          - { name: "DescriptionMapping", type: "Single-Line Text", purpose: "index attribute for card snippet (HTML stripped)" }
+          - { name: "ImageMapping", type: "Single-Line Text", purpose: "index attribute holding image URL" }
+          - { name: "LinkMapping", type: "Single-Line Text", purpose: "index attribute holding item URL (empty = no links)" }
+          - { name: "DateMapping", type: "Single-Line Text", purpose: "index attribute holding ISO date" }
+          - { name: "SortBy", type: "Single-Line Text", purpose: "attribute behind the visitor sort control (Relevance/Newest/Oldest); empty = no control" }
+          - { name: "Facets", type: "Single-Line Text", purpose: "comma-separated facet names (display casing, optional Name:Label); empty = no facet panel" }
+        renderingParams:
+          - { name: "columns", type: "Single-Line Text", purpose: "grid columns: 1, 2, or 3 (default 3); set manually in Page Builder — no MCP tool for params" }
+          - { name: "pageSize", type: "Single-Line Text", purpose: "results per page (default 6)" }
+        placement: "the search results page (e.g. /Articles), placeholder headless-main"
+        hooks: ["useSearch"]
+        verification: ".agents/skills/sitecore-search/scripts/search-verify.mjs (browser four-point protocol)"
+
+      - id: search-collection
+        name: "SearchCollection"
+        kind: simple
+        category: search
+        filePath: "src/components/uiim/search/SearchCollection.tsx"
+        variants: [Default]
+        purpose: "Zero-input index-driven strip (e.g. Latest Articles): browse mode (empty keyphrase) + sort + item cap. Auto-updates as content publishes — search as content infrastructure"
+        datasourceFields:
+          - { name: "SearchIndex", type: "Single-Line Text", purpose: "search index GUID" }
+          - { name: "TitleMapping", type: "Single-Line Text", purpose: "index attribute for card title" }
+          - { name: "DescriptionMapping", type: "Single-Line Text", purpose: "index attribute for card snippet (HTML stripped)" }
+          - { name: "ImageMapping", type: "Single-Line Text", purpose: "index attribute holding image URL" }
+          - { name: "LinkMapping", type: "Single-Line Text", purpose: "index attribute holding item URL (empty = no links)" }
+          - { name: "DateMapping", type: "Single-Line Text", purpose: "index attribute holding ISO date" }
+          - { name: "SortBy", type: "Single-Line Text", purpose: "index attribute to sort by (empty = index default order)" }
+          - { name: "SortOrder", type: "Single-Line Text", purpose: "asc or desc (default desc)" }
+          - { name: "MaxItems", type: "Single-Line Text", purpose: "cards to show (default 3)" }
+          - { name: "Heading", type: "Single-Line Text", purpose: "authorable strip heading, editable in Page Builder" }
+          - { name: "RelatedToCurrentPage", type: "Checkbox", purpose: "More Like This seeded by the current page item (sort ignored, current page excluded)" }
+        renderingParams: []
+        placement: "any content page (e.g. Home), placeholder headless-main"
+        hooks: ["useSearch (browse mode: query '', sort, pageSize = MaxItems)"]
+        verification: ".agents/skills/sitecore-search/scripts/collection-verify.mjs"
+
+      - id: search-typeahead
+        name: "SearchTypeahead"
+        kind: simple
+        category: search
+        filePath: "src/components/uiim/search/SearchTypeahead.tsx"
+        variants: [Default]
+        purpose: "Compact suggest box on useSuggest: 'Suggestions' (completed terms -> results page ?q=) + 'Top results' (preview docs -> article), keyboard navigable across both; Enter or See-all hands the query to the results page"
+        datasourceFields:
+          - { name: "SearchIndex", type: "Single-Line Text", purpose: "search index GUID" }
+          - { name: "TitleMapping", type: "Single-Line Text", purpose: "index attribute for suggestion text" }
+          - { name: "LinkMapping", type: "Single-Line Text", purpose: "index attribute holding item URL (empty = choosing a suggestion searches its title on the results page)" }
+          - { name: "ResultsPage", type: "General Link", purpose: "page hosting SearchResults; navigation target for Enter / See all results" }
+          - { name: "MaxSuggestions", type: "Single-Line Text", purpose: "dropdown size (default 5)" }
+        renderingParams: []
+        placement: "born page-scoped (e.g. top of the results page); promotion into the global header is a deliberate manual Page Builder step"
+        hooks: ["useSuggest (enabled only while typing; source limits cap, MaxSuggestions trims)", "useSearch fallback when suggest errors or returns nothing (sources without Autocomplete/Result preview)"]
+        verification: ".agents/skills/sitecore-search/scripts/typeahead-verify.mjs"
+
+    gracefulDegradation:
+      - "Skeleton placeholders in editing/preview mode; no live API calls in authoring surfaces"
+      - "Empty LinkMapping or missing URL attribute: cards/suggestions render without links (typeahead falls back to title-as-query navigation)"
+      - "Empty ImageMapping or missing image values: cards render without images"
+      - "SearchCollection with zero results: renders nothing live (auto-hiding strip)"
+      - "SearchResults no-results state with clear-search action; error state with retry"
+      - "Missing dictionary entries: guarded lookups render English fallbacks, never throw MISSING_MESSAGE"
+    dictionary: "Reuses SearchExperience_* entries in /Dictionary (13 keys incl. SeeAllResults, Suggestions) — optional; fallbacks cover a fresh site"
+    itemIds: "docs/ai/manifests/sitecore-manifest.yaml, components-searchv3 section (templates, renderings, datasource items, verification records)"
+
+    superseded:  # V2-era guidance — kept for history, do not follow
+      note: >
+        The OOTB SearchExperience (JSON-config, ADR 0003) and SearchExperienceV2
+        (template fields, ADR 0004) are superseded by the three components above
+        and removed from all pages. Code remains in the repo as historical
+        reference (src/components/search-experience/, src/components/uiim/search/SearchExperienceV2.tsx).
+        See docs/adr/0006-search-three-component-rebuild.md for the full trail
+        and the V2 failure modes that motivated the rebuild.
