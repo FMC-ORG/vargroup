@@ -394,12 +394,18 @@ export const VarGroup = ({
           </nav>
           <div className="ml-auto flex items-center gap-6">
             <HeaderSearch datasource={datasource} page={page} rendering={rendering} />
-            <CtaButton
-              label={datasource.ctaLabel?.jsonValue}
-              link={datasource.ctaLink?.jsonValue}
-              isEditing={isEditing}
-              className="rounded-none bg-transparent px-0 text-[var(--brand-primary)]"
-            />
+            {/* Optional CTA as a Var Group text link (the live site has none; empty = hidden
+                outside editing, placeholder stays clickable in Pages) */}
+            {(datasource.ctaLink?.jsonValue?.value?.href || isEditing) && (
+              <ContentSdkLink
+                field={datasource.ctaLink?.jsonValue}
+                className="hidden items-center text-sm font-semibold text-[var(--brand-primary)] font-body transition-opacity hover:opacity-80 md:inline-flex"
+              >
+                {hasText(datasource.ctaLabel?.jsonValue?.value) && (
+                  <Text field={datasource.ctaLabel?.jsonValue} />
+                )}
+              </ContentSdkLink>
+            )}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
