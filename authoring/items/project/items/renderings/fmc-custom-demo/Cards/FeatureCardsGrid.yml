@@ -10,7 +10,7 @@ SharedFields:
 - ID: "17bb046a-a32a-41b3-8315-81217947611b"
   Hint: ComponentQuery
   Value: |
-    query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: "Title") { jsonValue } description: field(name: "Description") { jsonValue } children { results { id cardTitle: field(name: "CardTitle") { jsonValue } cardDescription: field(name: "CardDescription") { jsonValue } cardImage: field(name: "CardImage") { jsonValue } cardLink: field(name: "CardLink") { jsonValue } } } } }
+    query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: "Title") { jsonValue } description: field(name: "Description") { jsonValue } children(first: 50) { results { id cardTitle: field(name: "CardTitle") { jsonValue } cardDescription: field(name: "CardDescription") { jsonValue } cardImage: field(name: "CardImage") { jsonValue } cardLink: field(name: "CardLink") { jsonValue } } } } }
 - ID: "1a7c85e5-dc0b-490d-9187-bb1dbcb4c72f"
   Hint: Datasource Template
   Value: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid"

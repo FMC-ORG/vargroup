@@ -1258,7 +1258,7 @@ components:
       datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']"
       parametersTemplateId: "{F337398E-5A93-4D46-B893-6AA2DCCB6E80}"
-      componentQuery: "query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children { results { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } }"
+      componentQuery: "query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children(first: 50) { results { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } }"
       componentQueryPattern: "generic-field-access"
       addFieldEditorButton: "1"
       registeredInAvailableRenderings: true
@@ -1293,7 +1293,8 @@ components:
         - "Renderings on Available Renderings (silent-write, appended with user-provided value)"
         - "Silent-write fields (Datasource Template, Location, __Masters, __Standard values)"
 
-    notes: []
+    notes:
+      - "2026-11-30 — ComponentQuery children(first: 50): Edge returns only 10 children by default (11-tile Var Group services grid lost iSquared). Updated via MCP (verified by read-back after delayed visibility) and in serialized FeatureCardsGrid.yml."
 
   - name: "ImageGallery"
     kind: "simple"
