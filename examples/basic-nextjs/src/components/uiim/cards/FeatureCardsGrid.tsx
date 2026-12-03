@@ -484,6 +484,180 @@ const LongArrow = ({ className }: { className?: string }) => (
   </svg>
 );
 
+/* Spain-specific variants reuse the existing card fields and ComponentQuery. */
+const SpainHeading = ({
+  datasource,
+  isEditing,
+}: {
+  datasource: FeatureCardsGridDatasource;
+  isEditing?: boolean;
+}) =>
+  hasText(datasource.title?.jsonValue?.value) ||
+  hasRichText(datasource.description?.jsonValue?.value) ||
+  isEditing ? (
+    <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      {(hasText(datasource.title?.jsonValue?.value) || isEditing) && (
+        <Text
+          field={datasource.title?.jsonValue}
+          tag="h2"
+          className="max-w-lg text-2xl font-normal leading-snug font-heading"
+        />
+      )}
+      {(hasRichText(datasource.description?.jsonValue?.value) || isEditing) && (
+        <ContentSdkRichText
+          field={datasource.description?.jsonValue}
+          className="text-sm font-semibold font-body [&_a]:text-[var(--brand-primary)] [&_a]:after:ml-4 [&_a]:after:content-['⟶']"
+        />
+      )}
+    </div>
+  ) : null;
+
+const SpainCardLink = ({
+  card,
+  isEditing,
+}: {
+  card: FeatureCardItemFields;
+  isEditing?: boolean;
+}) =>
+  card.cardLink?.jsonValue?.value?.href || isEditing ? (
+    <ContentSdkLink
+      field={card.cardLink?.jsonValue}
+      className="group absolute bottom-0 right-0 flex h-14 w-14 items-center justify-center bg-[var(--brand-primary)] text-[var(--brand-primary-foreground,#fff)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <span className="sr-only">{card.cardLink?.jsonValue?.value?.text}</span>
+      <LongArrow className="w-5" />
+    </ContentSdkLink>
+  ) : null;
+
+export const VarGroupCases = ({ fields, params, page }: FeatureCardsGridProps): JSX.Element => {
+  const datasource = fields?.data?.datasource;
+  const isEditing = page?.mode?.isEditing;
+  if (!datasource) return <FeatureCardsGridDefaultComponent />;
+
+  return (
+    <div
+      className={cn('component feature-cards-grid', params.styles)}
+      id={params.RenderingIdentifier}
+    >
+      <section className="bg-[var(--brand-bg,#fff)] px-6 py-20 text-[var(--brand-fg,#141414)] md:px-16">
+        <div className="mx-auto max-w-[1600px]">
+          <SpainHeading datasource={datasource} isEditing={isEditing} />
+          <div className="grid gap-2 md:grid-cols-[5fr_7fr]">
+            {(datasource.children?.results || []).map((card) => {
+              const hasImage = !!card.cardImage?.jsonValue?.value?.src;
+              return (
+                <article
+                  key={card.id}
+                  className={cn(
+                    'relative flex min-h-[480px] flex-col overflow-hidden bg-[var(--brand-muted,#f2f2f2)] p-7 pb-20 md:min-h-[500px]',
+                    hasImage && 'text-white',
+                  )}
+                >
+                  {(hasImage || isEditing) && (
+                    <div className="absolute inset-0">
+                      <ContentSdkImage
+                        field={card.cardImage?.jsonValue}
+                        className="h-full w-full object-cover"
+                      />
+                      {hasImage && (
+                        <div className="pointer-events-none absolute inset-0 bg-blue-950/55" />
+                      )}
+                    </div>
+                  )}
+                  <div className="relative mt-auto">
+                    {(hasText(card.cardTitle?.jsonValue?.value) || isEditing) && (
+                      <Text
+                        field={card.cardTitle?.jsonValue}
+                        tag="h3"
+                        className="text-xl font-normal leading-snug font-heading"
+                      />
+                    )}
+                    {(hasRichText(card.cardDescription?.jsonValue?.value) || isEditing) && (
+                      <ContentSdkRichText
+                        field={card.cardDescription?.jsonValue}
+                        className="mt-4 max-w-md text-sm leading-relaxed font-body [&_p+p]:mt-3 [&_small]:text-xs [&_small]:uppercase"
+                      />
+                    )}
+                  </div>
+                  <SpainCardLink card={card} isEditing={isEditing} />
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export const VarGroupNews = ({ fields, params, page }: FeatureCardsGridProps): JSX.Element => {
+  const datasource = fields?.data?.datasource;
+  const isEditing = page?.mode?.isEditing;
+  if (!datasource) return <FeatureCardsGridDefaultComponent />;
+  const placements = [
+    'lg:col-start-1 lg:row-start-1',
+    'lg:col-start-1 lg:row-start-2',
+    'lg:col-span-2 lg:col-start-2 lg:row-span-2 lg:row-start-1',
+    'lg:col-start-4 lg:row-start-1',
+  ];
+
+  return (
+    <div
+      className={cn('component feature-cards-grid', params.styles)}
+      id={params.RenderingIdentifier}
+    >
+      <section className="bg-[var(--brand-bg,#fff)] px-6 pb-20 pt-8 text-[var(--brand-fg,#141414)] md:px-16">
+        <div className="mx-auto max-w-[1600px]">
+          <SpainHeading datasource={datasource} isEditing={isEditing} />
+          <div className="grid gap-px bg-[var(--brand-border,#c8c8c8)] p-px md:grid-cols-2 lg:grid-cols-4">
+            {(datasource.children?.results || []).map((card, i) => {
+              const hasImage = !!card.cardImage?.jsonValue?.value?.src;
+              return (
+                <article
+                  key={card.id}
+                  className={cn(
+                    'relative grid min-h-[210px] bg-[var(--brand-bg,#fff)]',
+                    placements[i],
+                    hasImage && 'md:grid-cols-2',
+                  )}
+                >
+                  {(hasImage || isEditing) && (
+                    <div className={cn('min-h-32', !hasImage && 'md:col-span-2')}>
+                      <ContentSdkImage
+                        field={card.cardImage?.jsonValue}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-col p-5 pb-16">
+                    {(hasRichText(card.cardDescription?.jsonValue?.value) || isEditing) && (
+                      <ContentSdkRichText
+                        field={card.cardDescription?.jsonValue}
+                        className="mb-4 text-xs uppercase text-[var(--brand-primary)] font-body"
+                      />
+                    )}
+                    {(hasText(card.cardTitle?.jsonValue?.value) || isEditing) && (
+                      <Text
+                        field={card.cardTitle?.jsonValue}
+                        tag="h3"
+                        className={cn(
+                          'text-xl font-normal leading-snug font-heading',
+                          hasImage && 'my-auto',
+                        )}
+                      />
+                    )}
+                    <SpainCardLink card={card} isEditing={isEditing} />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 /* Staggered 2-column placement (12-col grid) for the case-history cards */
 const CASE_LAYOUT = [
   'md:col-span-5',

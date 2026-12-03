@@ -377,9 +377,9 @@ export const VarGroup = ({
           color: 'var(--brand-header-fg, #141414)',
         }}
       >
-        <div className="mx-auto flex h-20 max-w-[1600px] items-center gap-12 px-6 md:px-16">
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center gap-8 px-6 md:px-16">
           <Logo brandLogo={brandLogo} className="shrink-0 [&_img]:h-7 [&_img]:sm:h-8" />
-          <nav className="hidden flex-1 items-center gap-12 lg:flex">
+          <nav className="hidden flex-1 items-center gap-6 xl:flex 2xl:gap-10">
             {links.map((item) => (
               <ContentSdkLink
                 key={item.id}

@@ -1,5 +1,12 @@
 import React, { JSX } from 'react';
-import { ImageField, NextImage as ContentSdkImage } from '@sitecore-content-sdk/nextjs';
+import {
+  Field,
+  ImageField,
+  NextImage as ContentSdkImage,
+  RichText as ContentSdkRichText,
+  Text,
+} from '@sitecore-content-sdk/nextjs';
+import { hasRichText, hasText } from '@/lib/field-utils';
 import Link from 'next/link';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
@@ -346,15 +353,21 @@ export const MegaFooter = (props: SiteFooterProps): JSX.Element => {
 /* ────────────────────────────────────────────
    VarGroup variant — light grey footer: logo (muted, not inverted) and short
    blurb left; link columns right under a thin rule with chevrons; legal line
-   bottom-left and policy links bottom-right. Links/legal copy are the
-   component's built-in placeholders (the footer datasource only has BrandLogo).
+   bottom-left and policy links bottom-right. All market-specific copy and
+   links come from the datasource's language version.
    ──────────────────────────────────────────── */
 export const VarGroup = (props: SiteFooterProps): JSX.Element => {
-  const { params } = props;
+  const { params, page } = props;
+  if (!params) return <SiteFooterDefaultComponent />;
   const { styles, RenderingIdentifier } = params;
   const brandLogo = getBrandLogo(props);
-
-  if (!params) return <SiteFooterDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const datasource = props.fields?.data?.datasource;
+  const description: Field<string> | undefined = datasource?.brandDescription?.jsonValue;
+  const servicesTitle: Field<string> | undefined = datasource?.servicesTitle?.jsonValue;
+  const services: Field<string> | undefined = datasource?.serviceLinks?.jsonValue;
+  const legalText: Field<string> | undefined = datasource?.legalText?.jsonValue;
+  const legalLinks: Field<string> | undefined = datasource?.legalLinks?.jsonValue;
 
   return (
     <div className={cn('component site-footer', styles)} id={RenderingIdentifier}>
@@ -369,7 +382,7 @@ export const VarGroup = (props: SiteFooterProps): JSX.Element => {
           <div className="grid gap-12 md:grid-cols-12">
             <div className="space-y-6 md:col-span-4">
               <Link href="/" className="inline-flex items-center">
-                {brandLogo?.value?.src ? (
+                {brandLogo?.value?.src || isEditing ? (
                   <ContentSdkImage
                     field={brandLogo}
                     className="h-7 w-auto object-contain opacity-70 grayscale"
@@ -378,55 +391,47 @@ export const VarGroup = (props: SiteFooterProps): JSX.Element => {
                   <span className="text-xl font-bold tracking-tight">BrandLogo</span>
                 )}
               </Link>
-              <p className="max-w-xs text-sm leading-relaxed font-body">
-                Building the future of digital experiences. Trusted by teams worldwide.
-              </p>
+              {(hasRichText(description?.value) || isEditing) && (
+                <ContentSdkRichText
+                  field={description}
+                  className="max-w-xs text-sm leading-relaxed font-body"
+                />
+              )}
             </div>
             <div className="md:col-span-8">
-              <div
-                className="grid gap-x-10 border-t pt-4 sm:grid-cols-3"
-                style={{ borderColor: 'var(--brand-footer-fg, #4a4a4a)' }}
-              >
-                {LINK_COLUMNS.map((col) => (
-                  <div key={col.title}>
-                    <h3 className="mb-3 text-sm font-normal text-[var(--brand-primary)] font-heading">
-                      {col.title}
-                    </h3>
-                    <ul>
-                      {col.links.map((link) => (
-                        <li key={link}>
-                          <a
-                            href="#"
-                            className="flex items-center justify-between py-2 text-xs font-medium font-body transition-colors hover:text-[var(--brand-primary)]"
-                          >
-                            {link}
-                            <span aria-hidden="true">›</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              {(hasText(servicesTitle?.value) || isEditing) && (
+                <Text
+                  field={servicesTitle}
+                  tag="h2"
+                  className="mb-3 text-sm font-normal text-[var(--brand-primary)] font-heading"
+                />
+              )}
+              {(hasRichText(services?.value) || isEditing) && (
+                <ContentSdkRichText
+                  field={services}
+                  className="border-t pt-3 text-xs font-body [&_ul]:grid [&_ul]:list-none [&_ul]:gap-x-10 [&_ul]:p-0 sm:[&_ul]:grid-cols-3 [&_a]:flex [&_a]:items-center [&_a]:justify-between [&_a]:py-2 [&_a]:after:content-['›'] [&_a:hover]:text-[var(--brand-primary)]"
+                  style={{ borderColor: 'var(--brand-footer-fg, #4a4a4a)' }}
+                />
+              )}
             </div>
           </div>
           <div
             className="mt-14 flex flex-col gap-4 border-t py-8 text-xs md:flex-row md:items-start md:justify-between"
             style={{ borderColor: 'var(--brand-footer-fg, #4a4a4a)' }}
           >
-            <Copyright />
-            <div className="flex flex-wrap gap-x-2 gap-y-1 md:justify-end font-body">
-              {['Privacy Policy', 'Cookie Policy', 'Terms of Service', 'Accessibility'].map(
-                (label, i) => (
-                  <span key={label} className="flex items-center gap-2">
-                    {i > 0 && <span aria-hidden="true">/</span>}
-                    <a href="#" className="transition-colors hover:text-[var(--brand-primary)]">
-                      {label}
-                    </a>
-                  </span>
-                ),
-              )}
-            </div>
+            {(hasText(legalText?.value) || isEditing) && (
+              <Text
+                field={legalText}
+                tag="p"
+                className="max-w-3xl text-xs leading-relaxed font-body"
+              />
+            )}
+            {(hasRichText(legalLinks?.value) || isEditing) && (
+              <ContentSdkRichText
+                field={legalLinks}
+                className="text-xs font-body md:max-w-md md:text-right [&_a:hover]:text-[var(--brand-primary)]"
+              />
+            )}
           </div>
         </div>
       </footer>

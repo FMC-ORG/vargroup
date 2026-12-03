@@ -1,0 +1,84 @@
+# Approved incremental adaptation; not a new full-demo build.
+siteCollection: main
+siteName: vargroup-spain
+sourceUrl: https://www.vargroup.es/
+status: partial
+skills: [sitecore-add-variants, sitecore-standards, sitecore-manifest]
+manifestStatus: updating
+project:
+  sdk: '@sitecore-content-sdk/nextjs'
+  dataRoot: /sitecore/content/main/vargroup-spain/Data
+  renderingsRoot: /sitecore/layout/Renderings/Project/fmc-custom-demo
+  projectTemplatesRoot: /sitecore/templates/Project/fmc-custom-demo
+  projectFoldersRoot: /sitecore/templates/Project/fmc-custom-demo/Folders
+  renderingParamsRoot: /sitecore/templates/Project/fmc-custom-demo/Rendering Parameters
+  componentMapPath: .sitecore/component-map.ts
+languages: [es-ES, en]
+assumptions:
+  - Global/Italy remains the public global site and owner of shared content; no third site.
+  - Preserve existing Italian and English Global content.
+  - Spanish copy follows the source; English is its translation.
+  - Reuse existing templates, renderings, components and approved VarGroup variants.
+  - Preserve old copied lists; create local replacement lists where their membership changes.
+  - No content deletion, publication or serialized authoring-item edits in this phase.
+  - Reuse the existing logo; upload only needed desktop images and a video poster.
+components:
+  - component: { namePascal: NavigationHeader, kind: list, filePath: src/components/uiim/navigation/NavigationHeader.tsx }
+    action: update-local-navigation
+    variants: [VarGroup]
+    templates: { create: false }
+  - component: { namePascal: HeroBannerCarousel, kind: list, filePath: src/components/uiim/banners/HeroBannerCarousel.tsx }
+    action: replace-local-datasource
+    childCount: 8
+    variants: [VarGroup]
+    templates: { create: false }
+  - component: { namePascal: RichTextBlock, kind: simple, filePath: src/components/uiim/content/RichTextBlock.tsx }
+    action: update-intro-and-add-business-statement
+    variants: [VarGroup]
+    templates: { create: false }
+  - component: { namePascal: CTABanner, kind: simple, filePath: src/components/uiim/banners/CTABanner.tsx }
+    action: update-services-image-band-and-sustainability
+    variants: [VarGroup]
+    templates: { create: false }
+  - component: { namePascal: FeatureCardsGrid, kind: list, filePath: src/components/uiim/cards/FeatureCardsGrid.tsx }
+    action: local-services-cases-and-news
+    variants: [VarGroup, VarGroupCases, VarGroupNews]
+    childCounts: { services: 8, cases: 2, news: 4 }
+    templates: { create: false }
+    headlessVariantsRoot: /sitecore/content/main/vargroup-spain/Presentation/Headless Variants/FeatureCardsGrid
+  - component: { namePascal: FeatureHighlight, kind: simple, filePath: src/components/uiim/content/FeatureHighlight.tsx }
+    action: update-careers-and-use-reversed-layout
+    variants: [VarGroupReversed]
+    templates: { create: false }
+  - component: { namePascal: SiteFooter, kind: simple, filePath: src/components/uiim/navigation/SiteFooter.tsx }
+    action: replace-hardcoded-copy-with-editable-localised-fields
+    variants: [VarGroup]
+    templateChange: additive-fields-on-existing-template-and-query
+    fields:
+      - { name: BrandDescription, type: Rich Text }
+      - { name: ServicesTitle, type: Single-Line Text }
+      - { name: ServiceLinks, type: Rich Text }
+      - { name: LegalText, type: Single-Line Text }
+      - { name: LegalLinks, type: Rich Text }
+    conventionNote: Existing SiteFooter uses ComponentQuery for a single datasource; retained.
+react:
+  propsExtend: ComponentProps
+  fieldHelpers: [Text, RichText, NextImage, Link]
+  preserveDefaultAndExistingVariants: true
+  emptyFieldsVisibleInEditing: true
+verification:
+  checks:
+    - Environment Markers absent before remote writes.
+    - Pre-write snapshots and operation intent persisted; unknown outcomes reconciled, never blindly retried.
+    - Every item write read back in the corresponding language.
+    - Child order explicitly set and verified, not inferred from creation order.
+    - Content Hub asset approval, public link and anonymous image access verified.
+    - Spain rendering datasource paths and variant IDs verified in both languages.
+    - Global datasource references and content unchanged by local adaptation.
+    - Targeted lint, type checks and visual/editing checks; report unavailable checks.
+subsequentMilestones:
+  - Country/language selectors and locale routing for en, it-IT and es-ES.
+  - Correct per-market/per-language canonical and hreflang, localised slugs and redirect rehearsal.
+  - Global-owned Cyber Security block, local CTAs, shared About references and deliberate Spain copy.
+  - Deliberately untranslated page with explicit missing-translation behaviour.
+excluded: [intranet, CRM, forms, experimentation, full-demo-rebuild]

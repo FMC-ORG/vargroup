@@ -1,6 +1,93 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-11-30T12:00:00Z"
-lastUpdatedBy: "claude-agent"
+lastUpdatedAt: "2026-12-03T14:46:08.199Z"
+lastUpdatedBy: "pi-agent"
+
+# Existing component records below retain their Global site identities. Do not
+# rewrite their paths to Spain while keeping Global IDs: both sites coexist.
+siteAdaptations:
+  - siteName: "vargroup-spain"
+    siteCollection: "main"
+    siteId: "{0256320D-57EE-4BA0-A0A3-E8D8A03CBBE2}"
+    homeId: "{2E4B9250-4A6E-491D-9877-9FA488C25625}"
+    dataRoot: "/sitecore/content/main/vargroup-spain/Data"
+    dataRootId: "{90833CA3-49F3-48C1-99B4-487AC2C6D0E8}"
+    variantsRootId: "{3579101E-A7AC-4346-85E7-B71F0869CA23}"
+    languages: ["es-ES", "en"]
+    defaultLanguage: "es-ES"
+    globalSourceSite: "main-website"
+    status: "partial"
+    approvedAt: "2026-12-03T13:38:40Z"
+    spec: "docs/ai/plans/vargroup-spain-content.yaml"
+    journal: "docs/ai/demos/vargroup-es/adaptation-journal.json"
+    verification:
+      passed:
+        - "Environment Markers absent; marketer connection verified."
+        - "System languages en, it-IT, es-ES exist."
+        - "Default language: Global it-IT, Spain es-ES."
+        - "Spain Home's 8 blocks and Header/Footer use Spain-local datasources."
+        - "Spain es-ES and Global it-IT content versions already exist."
+        - "90 content/template/variant operations read back successfully; explicit list orders verified in en and es-ES."
+        - "Hero (8 slides), services (8 cards), header (7 links) wired and verified in both languages; unrelated instances/parameters preserved."
+        - "Footer fields/query and local copy verified in Spain en/es-ES and Global en/it-IT; existing Global content fields untouched."
+        - "VarGroupCases and VarGroupNews definitions created and verified in Spain; matching TSX exports implemented."
+        - "12 targeted tests passed; TypeScript passed; targeted lint has no errors."
+        - "No A/B tests or personalization flows on Spain Home in en or es-ES at inspection."
+        - "Global Italian Home compared against pre-write snapshot: unchanged; existing footer Standard Values verified."
+      pending:
+        - "Final Home assembly: new statement/cases/news and removal of two replaced instances awaits specific confirmation."
+        - "Multilingual routing, market/language selectors and chapter-one shared content."
+        - "Publication and deployed visual/editor verification."
+    assetUploadStatus: "13 assets approved, linked and anonymously verified"
+    items:
+      - {"itemId":"{8DEB7B6B-9786-443E-AF58-7B9046498B92}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{4A399A2C-E7FC-44C4-BBB8-4DDD985EFF28}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Cyber Security","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{394DD9DB-15E7-44F1-8847-A9DB3CC9533B}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Artificial Intelligence","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{BC4D9F69-BD37-4E7D-A6B1-6CA7C3CABF4C}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Data Science","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{5DBBEDF0-5DA5-41D1-87A9-F6B3ACA1C777}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Digital Identity","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{325815D1-E3F4-40F9-8967-4F5F771C67FB}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Digital Experience","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{07E6AE74-123A-4560-97B8-44FCB4B45F6A}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Cloud Infrastructure","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{B3D73FBC-33C6-4401-AB0B-08D314B042D9}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Industrial Automation","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{A64D04E1-FC43-472F-B9D9-871295D82E2A}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero/Warehouse Logistics","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{82AE5F0C-E278-4C02-87FE-DCD4877BAD4D}","path":"/sitecore/content/main/vargroup-spain/Data/RichTextBlocks/Var Group - Intro","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{D83FFD6B-42BA-4AAF-B6AA-55E27702E6AF}","path":"/sitecore/content/main/vargroup-spain/Data/CTABanners/Var Group - Services Statement","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{BDB06461-A743-4D06-BECC-72691D7213A2}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{4F4F75A9-2C10-40D8-B3E5-C0F1C2BF5DE7}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Cyber Security","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{EC30FE42-7C06-4A99-8548-D66DA1C22AB3}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Artificial Intelligence","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{A4FD7530-8929-4BA6-8ADD-42D031AF3CF3}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Data Science","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{A607AF04-065D-4AD2-B88E-2123984BC716}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Digital Identity","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{AE5BE0E3-855F-4E02-92B7-05367A492E30}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Digital Experience","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{EB2F5780-1E3A-4BC3-BB43-4ED1C8B2DCFB}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Cloud Infrastructure","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{159B4F19-0AF6-4B90-9192-CA9D45BFEABC}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Industrial Automation","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{E6A659C1-9158-45F1-8479-FF05C8E9DCFF}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Services/Warehouse Logistics","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{95938902-E783-4A11-AD9E-0E792DBEA532}","path":"/sitecore/content/main/vargroup-spain/Data/RichTextBlocks/Var Group ES - Business Impact","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{FBB43C28-C72E-4D71-A168-F0114B8F3F47}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureHighlights/Var Group - Careers","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{332C8251-EF50-40B3-97F4-652406725591}","path":"/sitecore/content/main/vargroup-spain/Data/CTABanners/Var Group - Values","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{739636A6-D16E-4402-9422-9F490A3DDA57}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Case Studies","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{A0394FA4-354D-4A57-B3E3-9406C604DC90}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Case Studies/API Security in Banking","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{FA1B6217-3E29-49E1-A3FE-CF9A395A4E65}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - Case Studies/RFEBM","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{D50AFBDB-436E-47C3-B42A-1753FB9BA552}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - News","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{4370CA63-2154-4228-A92F-16A2F76AED63}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - News/Microsoft Business Continuity","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{30231F8B-AEF9-4ACC-A437-17EFD95F64C3}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - News/AI Factory","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{1268BDF4-DA57-49AF-AE08-174EACFBFA6A}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - News/Siemens Quota Achievement","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{700E5848-F473-449B-B293-6ED6C369DFCE}","path":"/sitecore/content/main/vargroup-spain/Data/FeatureCardsGrids/Var Group ES - News/Hotel Cybersecurity","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{71558F74-BC5E-42CF-9FC1-D6A616D96C69}","path":"/sitecore/content/main/vargroup-spain/Presentation/Headless Variants/FeatureCardsGrid/VarGroupCases","languages":["en"],"status":"verified"}
+      - {"itemId":"{4D100275-2C61-4DF8-BB1D-1C44B9317065}","path":"/sitecore/content/main/vargroup-spain/Presentation/Headless Variants/FeatureCardsGrid/VarGroupNews","languages":["en"],"status":"verified"}
+      - {"itemId":"{E316DBAA-8646-4EED-92C5-3BE0E7BA11F9}","path":"/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData/Data/BrandDescription","languages":["en"],"status":"verified"}
+      - {"itemId":"{8C1327F3-390D-47E2-9C9B-D0BFE82E1E37}","path":"/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData/Data/ServicesTitle","languages":["en"],"status":"verified"}
+      - {"itemId":"{785ECA69-5105-4FEF-B157-68A79638E334}","path":"/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData/Data/ServiceLinks","languages":["en"],"status":"verified"}
+      - {"itemId":"{AB975EBB-26E9-4D44-9945-ACECD06D3D05}","path":"/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData/Data/LegalText","languages":["en"],"status":"verified"}
+      - {"itemId":"{59F0DDFD-F144-48EF-A3AD-C43D031CE574}","path":"/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData/Data/LegalLinks","languages":["en"],"status":"verified"}
+      - {"itemId":"{4E7E77EF-529C-4C28-A5D8-94C5ACA065FF}","path":"/sitecore/layout/Renderings/Project/fmc-custom-demo/Navigation/SiteFooter","languages":["en"],"status":"verified"}
+      - {"itemId":"{2F9026A7-F226-4532-9608-9D03D3B3023A}","path":"/sitecore/content/main/vargroup-spain/Data/SiteFooters/Var Group - Footer","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{54E13B06-D714-47AB-915C-50BE2E3E0B6F}","path":"/sitecore/content/main/main-website/Data/SiteFooters/Var Group - Footer","languages":["en","it-IT"],"status":"verified"}
+      - {"itemId":"{94254816-F37E-428D-9073-642FEF450E5C}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{61EFE0C6-446D-4E4F-B03A-FCBC44CE8E9D}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 1","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{514CF2C0-D878-433F-987F-B98B949D5D95}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 2","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{175B4C48-B1DD-4831-9FF3-7E4D1BB47381}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 3","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{30A8D01E-88DB-411C-9FD3-0CF784330708}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 4","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{C116F0DC-89DF-47D4-975A-25B71936353D}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 5","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{E6FEA148-30C8-41C2-93B1-C61E5146C346}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 6","languages":["en","es-ES"],"status":"verified"}
+      - {"itemId":"{D3A1C70A-20A2-4A76-B099-79B123F3568E}","path":"/sitecore/content/main/vargroup-spain/Data/NavigationHeaders/Var Group ES - Navigation/Link 7","languages":["en","es-ES"],"status":"verified"}
 
 project:
   siteCollection: "main"
@@ -1179,7 +1266,7 @@ components:
     category: "Cards"
     status: "complete"
     createdAt: "2026-03-25T18:30:00Z"
-    updatedAt: "2026-03-25T18:30:00Z"
+    updatedAt: "2026-12-03T14:46:08.199Z"
 
     react:
       filePath: "src/components/uiim/cards/FeatureCardsGrid.tsx"
@@ -1190,6 +1277,8 @@ components:
         - "WithImages"
         - "Carousel"
         - "VarGroup"
+        - "VarGroupCases" # Registered in Spain only; see siteAdaptations.
+        - "VarGroupNews" # Registered in Spain only; see siteAdaptations.
 
     templates:
       datasource:
@@ -1511,12 +1600,12 @@ components:
     category: "Navigation"
     status: "complete"
     createdAt: "2026-03-25T20:00:00Z"
-    updatedAt: "2026-05-05T13:00:00Z"
+    updatedAt: "2026-12-03T14:46:08.199Z"
 
     react:
       filePath: "src/components/uiim/navigation/SiteFooter.tsx"
       componentMapKey: "SiteFooter"
-      dataStrategy: "ComponentQuery (BrandLogo from datasource)"
+      dataStrategy: "ComponentQuery (BrandLogo + localised description, services and legal fields from datasource)"
       variants:
         - "Default"
         - "Minimal"
@@ -1531,6 +1620,11 @@ components:
         sectionName: "Data"
         fields:
           - { name: "BrandLogo", type: "Image" }
+          - { name: "BrandDescription", type: "Rich Text" }
+          - { name: "ServicesTitle", type: "Single-Line Text" }
+          - { name: "ServiceLinks", type: "Rich Text" }
+          - { name: "LegalText", type: "Single-Line Text" }
+          - { name: "LegalLinks", type: "Rich Text" }
         baseTemplatesSet: true
         standardValues:
           itemId: "{CF55F07A-22B3-4514-B099-F390A90E187C}"
@@ -1568,7 +1662,7 @@ components:
       datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='SiteFooterData Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='SiteFooterData Folder']"
       parametersTemplateId: "{E7E0DD7B-2039-4895-970B-20BB8FCD8C89}"
-      componentQuery: "query SiteFooterData($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { brandLogo: field(name: \"BrandLogo\") { jsonValue } } }"
+      componentQuery: "query SiteFooterData($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { brandLogo: field(name: \"BrandLogo\") { jsonValue } brandDescription: field(name: \"BrandDescription\") { jsonValue } servicesTitle: field(name: \"ServicesTitle\") { jsonValue } serviceLinks: field(name: \"ServiceLinks\") { jsonValue } legalText: field(name: \"LegalText\") { jsonValue } legalLinks: field(name: \"LegalLinks\") { jsonValue } } }"
       addFieldEditorButton: "1"
       registeredInAvailableRenderings: true
 
@@ -1595,7 +1689,8 @@ components:
       pendingManual:
         - "Renderings on Available Renderings (silent-write, appended with user-provided value)"
 
-    notes: []
+    notes:
+      - "2026-12-03 — Added five localised footer fields and expanded ComponentQuery; fields and query read back. Existing Standard Values retained and verified. VarGroup TSX now uses authored content. Spain en/es-ES and Global en/it-IT populated. Delivery/editor verification and publication pending; serialized items not edited without approval."
 
   - name: "NewsletterSignup"
     kind: "simple"

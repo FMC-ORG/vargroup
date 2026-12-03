@@ -319,11 +319,19 @@ export const VarGroup = ({ fields, params, page }: CTABannerProps): JSX.Element 
 
   const hasLinks = !!(fields.PrimaryLink?.value?.href || fields.SecondaryLink?.value?.href);
   const statement = !hasLinks && !isEditing;
+  const imageOnly =
+    !!fields.BackgroundImage?.value?.src &&
+    !hasText(fields.Title?.value) &&
+    !hasRichText(fields.Description?.value) &&
+    !hasLinks;
 
   return (
     <div className={cn('component cta-banner', styles)} id={RenderingIdentifier}>
       <section
-        className="relative w-full overflow-hidden text-white"
+        className={cn(
+          'relative w-full overflow-hidden text-white',
+          imageOnly && 'min-h-[520px] md:min-h-[580px]',
+        )}
         style={{ backgroundColor: 'var(--brand-dark, #071324)' }}
       >
         {(fields.BackgroundImage?.value?.src || isEditing) && (
