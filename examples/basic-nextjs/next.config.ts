@@ -5,9 +5,12 @@ import { isIndexingAllowed, NOINDEX_DIRECTIVES } from './src/lib/indexing';
 const nextConfig: NextConfig = {
   // Allow specifying a distinct distDir when concurrently running app in a container
   distDir: process.env.NEXTJS_DIST_DIR || '.next',
-  
+
   // Enable React Strict Mode
   reactStrictMode: true,
+
+  // The root document lives under [site]/[locale]; unmatched URLs need their own document.
+  experimental: { globalNotFound: true },
 
   // AGENTS.md is curated and generated into the per-agent files (ADR 0007). Stop `next dev`
   // (Next.js >= 16.4) from injecting and re-adding its own managed agent-rules block.
@@ -41,7 +44,7 @@ const nextConfig: NextConfig = {
     // Disable image optimization in development to avoid upstream timeouts
     unoptimized: process.env.NODE_ENV === 'development',
   },
-  
+
   headers: async () => [
     {
       source: '/:path*',

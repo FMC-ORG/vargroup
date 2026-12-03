@@ -95,7 +95,7 @@ Phase 4 of `sitecore-build-demo` generates the CSS variable block from the theme
 1. Open `src/app/globals-brand.css`
 2. Uncomment the `:root` block
 3. Replace values with the client's brand colors/fonts
-4. If using Google Fonts, add the `<link>` tag to `src/app/layout.tsx`
+4. If using Google Fonts, add the `<link>` tag to the locale-aware root document in `src/app/[site]/[locale]/layout.tsx`
 5. Restart the dev server
 
 ### Reverting

@@ -5,19 +5,20 @@ import {
   AppRouterMultisiteProxy,
   PersonalizeProxy,
   RedirectsProxy,
-  LocaleProxy,
 } from '@sitecore-content-sdk/nextjs/proxy';
 import sites from '.sitecore/sites.json';
 import scConfig from 'sitecore.config';
 import { routing } from './i18n/routing';
 import client from './lib/sitecore-client';
+import { MarketLocaleProxy } from './i18n/market-locale-proxy';
 
 const preview = new PreviewProxy({
-    client,
-    ...scConfig.api.edge,
+  client,
+  ...scConfig.api.edge,
 });
 
-const locale = new LocaleProxy({
+const locale = new MarketLocaleProxy({
+  useCookieResolution: scConfig.multisite.useCookieResolution,
   /**
    * List of sites for site resolver to work with
    */
@@ -54,6 +55,7 @@ const redirects = new RedirectsProxy({
   ...scConfig.api.edge,
   ...scConfig.api.local,
   ...scConfig.redirects,
+  locales: routing.locales.slice(),
   // This function determines if the middleware should be turned off on per-request basis.
   // Certain paths are ignored by default (e.g. Next.js API routes), but you may wish to disable more.
   // By default it is disabled while in development mode.

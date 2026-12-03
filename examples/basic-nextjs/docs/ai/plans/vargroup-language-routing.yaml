@@ -1,0 +1,59 @@
+project:
+  siteCollection: main
+  siteName: vargroup-spain
+  sdk: '@sitecore-content-sdk/nextjs'
+  renderingsRoot: /sitecore/layout/Renderings/Project/fmc-custom-demo
+  projectTemplatesRoot: /sitecore/templates/Project/fmc-custom-demo
+component:
+  kind: infrastructure
+  name: Market language routing
+  note: 'Component-spec adaptation: templates, datasources, renderings and variants are not applicable.'
+status: partial
+implementationStatus: verified-locally
+remoteSitecoreChanges: false
+deployed: false
+manifestStatus: updating
+approval: 'User confirmed Italian for Italy, Spanish for Spain, English on both.'
+markets:
+  - site: main-website
+    host: vargroup.vercel.app
+    defaultLocale: it-IT
+    locales: [it-IT, en]
+  - site: vargroup-spain
+    host: vargroup-es.vercel.app
+    defaultLocale: es-ES
+    locales: [es-ES, en]
+urls:
+  defaultLocale: unprefixed
+  english: /en
+  explicitDefaultLocalePrefix: accepted
+  unsupportedMarketLocale: not-found
+assumptions:
+  - 'Use the existing Sitecore site discovery and hostname resolution, not a second application.'
+  - 'Market locale policy is explicit in the front end; published content is still required.'
+  - 'Keep the SDK editing, preview, redirects and personalization chain.'
+  - 'Missing translations must not be silently replaced by another language.'
+implementation:
+  - Shared market definitions and supported-locale validation.
+  - Extend the SDK locale proxy with market-aware defaults and first-segment locale parsing.
+  - Generate static params separately for each market and its languages.
+  - Move document layout under the locale segment for server-rendered lang without request-header-driven rendering.
+  - Preserve global 404 handling with the Next.js global-not-found convention.
+  - Include the market origin and language prefix in canonical URLs.
+verification:
+  passed:
+    - 32 targeted SDK routing, static generation, document language and canonical tests.
+    - 434 tests across 43 suites.
+    - Production build with 22 prerendered content routes across the two markets.
+    - TypeScript and targeted ESLint (zero errors; existing-font-link warning).
+    - Nine local production HTTP checks using preview content, including default and English URLs and 404s.
+    - All four Home site/language pairs available on published-live Edge.
+  pending:
+    - Interactive Sitecore Pages editing and preview verification.
+    - Published latest content and site settings, followed by deployed verification.
+  note: Next.js 16.4.2 tooling reports a security advisory; upgrade is a separate task.
+excluded:
+  - Language/country selector UI.
+  - Translated slugs, authored redirects and hreflang availability mapping.
+  - Sitecore content/layout mutations or publication.
+  - Deployment or push without a separate request.

@@ -1,20 +1,19 @@
-import { isDesignLibraryPreviewData } from "@sitecore-content-sdk/nextjs/editing";
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { draftMode, headers as nextHeaders } from "next/headers";
-import { getPageMetadata } from "@sitecore-content-sdk/nextjs";
-import { SiteInfo } from "@sitecore-content-sdk/nextjs";
-import sites from ".sitecore/sites.json";
-import { routing } from "src/i18n/routing";
-import scConfig from "sitecore.config";
-import client from "src/lib/sitecore-client";
-import Layout from "src/Layout";
-import components from ".sitecore/component-map";
-import Providers from "src/Providers";
-import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { getBaseUrl } from "lib/utils";
-import { isIndexingAllowed } from "lib/indexing";
+import { isDesignLibraryPreviewData } from '@sitecore-content-sdk/nextjs/editing';
+import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { draftMode, headers as nextHeaders } from 'next/headers';
+import { getPageMetadata } from '@sitecore-content-sdk/nextjs';
+import sites from '.sitecore/sites.json';
+import { getMarketStaticParams } from 'src/lib/market-static-params';
+import { getMarketCanonical, isSupportedSiteLocale } from 'src/lib/markets';
+import scConfig from 'sitecore.config';
+import client from 'src/lib/sitecore-client';
+import Layout from 'src/Layout';
+import components from '.sitecore/component-map';
+import Providers from 'src/Providers';
+import { NextIntlClientProvider } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { isIndexingAllowed } from 'lib/indexing';
 
 type PageProps = {
   params: Promise<{
@@ -27,6 +26,7 @@ type PageProps = {
 
 export default async function Page({ params }: PageProps) {
   const { site, locale, path } = await params;
+  if (!isSupportedSiteLocale(site, locale)) notFound();
   const draft = await draftMode();
 
   // Set site and locale to be available in src/i18n/request.ts for fetching the dictionary
@@ -52,11 +52,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   // Fetch the component data from Sitecore (Likely will be deprecated)
-  const componentProps = await client.getComponentData(
-    page.layout,
-    {},
-    components,
-  );
+  const componentProps = await client.getComponentData(page.layout, {}, components);
 
   return (
     <NextIntlClientProvider>
@@ -70,19 +66,8 @@ export default async function Page({ params }: PageProps) {
 // This function gets called at build and export time to determine
 // pages for SSG ("paths", as tokenized array).
 export const generateStaticParams = async () => {
-  if (process.env.NODE_ENV !== "development" && scConfig.generateStaticPaths) {
-    // Filter sites to only include the sites this starter is designed to serve.
-    // This prevents cross-site build errors when multiple starters share the same XM Cloud instance.
-    const defaultSite = scConfig.defaultSite;
-    const allowedSites = defaultSite
-      ? sites
-          .filter((site: SiteInfo) => site.name === defaultSite)
-          .map((site: SiteInfo) => site.name)
-      : sites.map((site: SiteInfo) => site.name);
-    return await client.getAppRouterStaticParams(
-      allowedSites,
-      routing.locales.slice(),
-    );
+  if (process.env.NODE_ENV !== 'development' && scConfig.generateStaticPaths) {
+    return getMarketStaticParams(client, sites);
   }
   return [];
 };
@@ -90,12 +75,10 @@ export const generateStaticParams = async () => {
 type AuthoredField = { value?: unknown };
 
 /** Maps this starter's page fields onto the names getPageMetadata reads. */
-function toSdkMetadataFields(
-  fields: Record<string, AuthoredField | undefined> | undefined
-) {
+function toSdkMetadataFields(fields: Record<string, AuthoredField | undefined> | undefined) {
   const text = (field?: AuthoredField) => {
     const value = field?.value;
-    if (typeof value !== "string" && typeof value !== "number") return undefined;
+    if (typeof value !== 'string' && typeof value !== 'number') return undefined;
     return String(value) ? field : undefined;
   };
   const title =
@@ -126,16 +109,10 @@ function toSdkMetadataFields(
 }
 
 // Metadata fields for the page.
-export const generateMetadata = async ({
-  params,
-}: PageProps): Promise<Metadata> => {
-  const baseUrl = getBaseUrl();
-
+export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   const { path, site, locale } = await params;
-
-  // Canonical URL: base URL + content path only (no site/locale segments)
-  const pathSegment = path?.length ? `/${path.join("/")}` : "";
-  const canonicalUrl = baseUrl ? `${baseUrl}${pathSegment}` : undefined;
+  if (!isSupportedSiteLocale(site, locale)) notFound();
+  const canonicalUrl = getMarketCanonical(site, locale, path);
 
   // The same call as for rendering the page. Should be cached by default react behavior
   const page = await client.getPage(path ?? [], { site, locale });
@@ -146,9 +123,9 @@ export const generateMetadata = async ({
       route && {
         ...route,
         fields: toSdkMetadataFields(
-          route.fields as Record<string, AuthoredField | undefined> | undefined
+          route.fields as Record<string, AuthoredField | undefined> | undefined,
         ) as typeof route.fields,
-      }
+      },
     ),
     ...(canonicalUrl && {
       alternates: {

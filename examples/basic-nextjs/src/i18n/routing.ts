@@ -1,12 +1,12 @@
 import { defineRouting } from 'next-intl/routing';
-import sitecoreConfig from 'sitecore.config';
+import { supportedLocales } from '../lib/markets';
 
 export const routing = defineRouting({
   // A list of all locales that are supported
-  locales: [sitecoreConfig.defaultLanguage],
+  locales: supportedLocales,
 
-  // Used when no locale matches
-  defaultLocale: sitecoreConfig.defaultLanguage,
+  // Dictionary fallback only; MarketLocaleProxy selects the default per site.
+  defaultLocale: 'en',
 
   // No prefix is added for the default locale ("as-needed").
   // For other configuration options, refer to the next-intl documentation:

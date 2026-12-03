@@ -1,6 +1,6 @@
 # Spain incremental content adaptation
 
-## State: partial — authoring changes verified, not published or deployed
+## State: partial — code deployed, multisite verified; updated content/language delivery pending
 
 Approved scope: `vargroup-spain-content.yaml`. Working branch: `vargroup-es-content`.
 This is not a full demo-builder run. Use the `marketer` MCP connection only and
@@ -32,6 +32,70 @@ recheck `/sitecore/content/Environment Markers` before resuming (must be absent)
 - Manifest/spec YAML parsed; `git diff --check` passed.
 - No A/B tests or personalization flows returned for Spain Home in en or es-ES at inspection.
 - Visual browser/Pages checks with the new code and published delivery are NOT complete.
+
+### Live multisite diagnosis (2026-12-03)
+
+- User added `vargroup-es.vercel.app` to the existing Vercel project, Production.
+  `vargroup.vercel.app` remains Production; `www.scaiworkshop.dev` remains preview.
+- Both production hosts return HTTP 200 and build SHA `936c44e`.
+- The rendered Sitecore context and route IDs confirm **multisite already works**:
+  Italy resolves `main-website` / `e2124310-f817-4644-8671-bff8e72b66d7`;
+  Spain resolves `vargroup-spain` / `2e4b9250-4a6e-491d-9877-9fa488c25625`.
+- Both pages show the older English Sustainability Report heading, but they are
+  distinct sites. Live Spain still references old hero `5acdbb7c-3890-4e62-b1cd-3ddae10d7330`,
+  not new hero `8deb7b6b-9786-443e-af58-7b9046498b92`; new news is also absent.
+- Authoring-preview site discovery reports Global `it-IT` and Spain `es-ES`;
+  published-live discovery reports `en` for both. Spain hostname is correct in both.
+- SDK multisite is enabled by default; `src/proxy.ts` already runs locale and
+  multisite proxies. No new multisite toggle or application is needed.
+- Remaining work: publish settings/content and rebuild; extend `src/i18n/routing.ts`
+  beyond its single locale; make static generation intentionally cover both sites.
+  Use an explicit Italian hostname/default-language strategy so the SDK-generated
+  default-site wildcard with English does not shadow Global language settings.
+- Local generated `.sitecore/sites.json` is stale and does not reflect the live
+  deployment. Regenerate through SDK tools; never hand-edit it.
+- This diagnosis made no runtime code, Sitecore item, publication or deployment changes.
+
+### Language routing implementation (local, not deployed)
+
+Approved spec: `vargroup-language-routing.yaml`. The two existing market names
+and domains are defined in `src/lib/markets.ts`; this is client-fork routing policy,
+not an upstream starter change.
+
+- `MarketLocaleProxy` extends the SDK proxy: Italy defaults to it-IT, Spain to
+  es-ES, explicit /en stays English. First-segment matching avoids treating a
+  nested content segment called "en" as the language. SDK query-site overrides,
+  Preview site cookies, upstream editing locale and API/asset bypasses are retained.
+- Both markets generate static routes with their own language sets. Missing
+  required site discovery fails clearly rather than building only Global.
+- The HTML document and Bootstrap now live at `app/[site]/[locale]/layout.tsx`,
+  so server HTML gets the actual locale from params, retaining SSG. The supported
+  Next.js `global-not-found` convention handles unmatched root routes.
+- Site/locale guards return not-found for unsupported market/language pairs.
+  Canonical URLs use the correct market origin and include /en for English;
+  explicit default-locale prefixes canonicalize to the unprefixed market URL.
+- 32 targeted tests pass against the actual SDK proxy chain and document/static
+  helpers; the full suite passes **434 tests in 43 suites**. Production build,
+  TypeScript and diff checks pass. Targeted ESLint has no errors; one warning
+  concerns the existing Google Fonts link moved with the document layout.
+- Production build generated 22 content routes across both sites and their
+  supported locales. Nine local production HTTP checks pass against authoring-
+  preview content: four primary URLs, two explicit default-language URLs,
+  two unsupported market/language pairs, and a missing-page 404.
+- Published-live Edge separately confirms Home exists in all four intended
+  site/language pairs. Latest Spanish adaptation and updated Site Grouping
+  language settings still need publication/deployed verification.
+- Verification uses real HTTP Host headers. Node 24 fetch ignores a supplied
+  Host header; the initial localhost-only results were a harness issue, corrected
+  by using node:http. Evidence and reusable local verifier are in
+  `docs/ai/demos/vargroup-es/language-routing-*` / `verify-language-routing.cjs`.
+- First build hit obsolete Next dev route types after the layout move. Next
+  regenerated them through its normal tooling; no generated types were edited.
+- Next.js 16.4.2 tooling emitted a security-advisory upgrade warning. Dependencies
+  were not changed; a separate security upgrade is recommended.
+- No Sitecore writes, publication, push or deployment in this implementation.
+  Interactive Pages editing, deployed checks, selector UI, translated slugs and
+  hreflang availability mapping remain pending.
 
 ### Assembly result: English verified; Spanish requires two manual removals
 
@@ -70,8 +134,9 @@ the manual step, reread both languages and expect nine main components each.
 
 ### Later milestones / caveats
 
-- Front-end locale support still needs en/it-IT/es-ES, country/language selectors,
-  canonical/hreflang, localised slugs, redirects and untranslated-page behaviour.
+- Locale routing and market/language canonicals are implemented and verified locally,
+  not deployed. Country/language selectors, hreflang, localised slugs, authored
+  redirects and the remaining untranslated-page demonstration remain pending.
 - Global-owned shared Cyber Security / About references, local CTAs and deliberate
   Spain copy remain planned. No third site.
 - Current content links deliberately point to the public source sites until demo
@@ -81,9 +146,11 @@ the manual step, reread both languages and expect nine main components each.
 - Serialized items under `authoring/` were NOT changed. Footer fields and query
   should be serialized only after explicit user approval; otherwise a later
   serialization deployment may revert the live authoring configuration.
-- Do not deploy the new footer code without publishing its additive fields/query
-  and datasource content; the old live query only supplies the logo.
-- No publication, deployment or remote Git push was performed in this phase.
+- Code was pushed on user request to both `main` and `preview` at `936c44e`;
+  production responses confirm that build. Publishing additive footer fields/query
+  and datasource content remains necessary for the new footer to display fully.
+- No Sitecore publication was performed by the agent. Do not equate deployed code
+  with published content.
 
 ### Recovery records (gitignored; preserve them)
 
