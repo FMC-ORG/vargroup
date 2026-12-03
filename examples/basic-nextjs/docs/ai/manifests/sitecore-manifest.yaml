@@ -1,5 +1,5 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-03T14:46:08.199Z"
+lastUpdatedAt: "2026-12-03T15:06:33.684Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
@@ -33,10 +33,33 @@ siteAdaptations:
         - "12 targeted tests passed; TypeScript passed; targeted lint has no errors."
         - "No A/B tests or personalization flows on Spain Home in en or es-ES at inspection."
         - "Global Italian Home compared against pre-write snapshot: unchanged; existing footer Standard Values verified."
+        - "Business statement, Spanish cases and news placed and wired with the correct presentation variants in en and es-ES; variant definition order restored."
+        - "Reversed FeatureHighlight wired to Careers in both languages."
+        - "Two user-confirmed obsolete instances removed from English Home; all datasource items preserved. Global layout unchanged."
       pending:
-        - "Final Home assembly: new statement/cases/news and removal of two replaced instances awaits specific confirmation."
+        - "Pages manual step: remove the old Case Histories and normal-orientation Careers instances from Spain Home es-ES. English removal verified; MCP removal has no language parameter."
         - "Multilingual routing, market/language selectors and chapter-one shared content."
         - "Publication and deployed visual/editor verification."
+    assembly:
+      status: "partial"
+      journal: "docs/ai/demos/vargroup-es/assembly-state.json"
+      removalConfirmed: true
+      languageStatus:
+        en: "9 sections in approved order; old cases and normal careers removed and verified."
+        es-ES: "9 target sections in approved order, plus 2 old instances requiring removal in Pages."
+      removedFromEnglish:
+        - "{3264292B-340C-4ACC-A9D9-17595062705C}"
+        - "{7C583107-6A38-4191-A470-5684C6EB4D54}"
+      preservedDatasources: true
+      placements:
+        - {"key":"business-en","instanceId":"{B73881CD-171C-488F-AB7C-232E36F1530A}","datasourceId":"{95938902-E783-4A11-AD9E-0E792DBEA532}","variantId":"{ED5CC28E-152A-4C5A-A635-F052431FAF8B}","status":"verified"}
+        - {"key":"business-es-ES","instanceId":"{9C54D4D7-8C58-48D7-B2EE-5BFE97F1A28A}","datasourceId":"{95938902-E783-4A11-AD9E-0E792DBEA532}","variantId":"{ED5CC28E-152A-4C5A-A635-F052431FAF8B}","status":"verified"}
+        - {"key":"cases-en","instanceId":"{3606B41E-3877-4060-A80B-A3744AC715AC}","datasourceId":"{739636A6-D16E-4402-9422-9F490A3DDA57}","variantId":"{71558F74-BC5E-42CF-9FC1-D6A616D96C69}","status":"verified"}
+        - {"key":"cases-es-ES","instanceId":"{C29B3DE8-71E2-4411-AF8D-39BC409DE29C}","datasourceId":"{739636A6-D16E-4402-9422-9F490A3DDA57}","variantId":"{71558F74-BC5E-42CF-9FC1-D6A616D96C69}","status":"verified"}
+        - {"key":"news-en","instanceId":"{931B31E0-06BF-4282-8979-F48EB25C738F}","datasourceId":"{D50AFBDB-436E-47C3-B42A-1753FB9BA552}","variantId":"{4D100275-2C61-4DF8-BB1D-1C44B9317065}","status":"verified"}
+        - {"key":"news-es-ES","instanceId":"{0D2B226D-0BDE-4256-B454-F6864115B3EB}","datasourceId":"{D50AFBDB-436E-47C3-B42A-1753FB9BA552}","variantId":"{4D100275-2C61-4DF8-BB1D-1C44B9317065}","status":"verified"}
+      toolLimitation: "remove_component_on_page has no language parameter and only removed the English instances. No blind retries or reconstructed layout overwrite."
+      recoveryNote: "News additions reconciled from success IDs and fresh reads after sandbox-store rollback; no duplicate creates. Resume from disk, not cached sandbox state."
     assetUploadStatus: "13 assets approved, linked and anonymously verified"
     items:
       - {"itemId":"{8DEB7B6B-9786-443E-AF58-7B9046498B92}","path":"/sitecore/content/main/vargroup-spain/Data/HeroBannerCarousels/Var Group ES - Hero","languages":["en","es-ES"],"status":"verified"}
