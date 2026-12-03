@@ -40,6 +40,8 @@ import { DICTIONARY_KEYS, DEFAULT_PAGE_SIZE as DEFAULT_PAGE_SIZE_d8a3a96ed689391
 import { hasText, hasRichText } from '@/lib/field-utils';
 import { Text, NextImage, Link, useSitecore, RichText, DateField, CdpHelper, withDatasourceCheck } from '@sitecore-content-sdk/nextjs';
 import Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 from 'next/link';
+import { LanguageSwitcher } from '@/lib/language-navigation';
+import { getMarketPath } from '@/lib/markets';
 import { identity, event, pageView } from '@sitecore-content-sdk/events';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
 import { cn as cn_b4c06b3218abd6b3fb46a1f6d67407cec902c758 } from 'lib/utils';
@@ -288,6 +290,18 @@ const importMap = [
     module: 'next/link',
     exports: [
       { name: 'default', value: Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 },
+    ]
+  },
+  {
+    module: '@/lib/language-navigation',
+    exports: [
+      { name: 'LanguageSwitcher', value: LanguageSwitcher },
+    ]
+  },
+  {
+    module: '@/lib/markets',
+    exports: [
+      { name: 'getMarketPath', value: getMarketPath },
     ]
   },
   {

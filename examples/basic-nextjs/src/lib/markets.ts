@@ -25,10 +25,17 @@ export function isSupportedSiteLocale(site: string, locale: string): boolean {
   return !!market && (market.locales as readonly string[]).includes(locale);
 }
 
-/** Do not infer translated routes or hreflang targets: those need published equivalents. */
-export function getMarketCanonical(site: string, locale: string, path: string[] = []) {
+/** Public path, without internal site segments or a prefix for the market default. */
+export function getMarketPath(site: string, locale: string, path: string[] = []) {
   const market = getMarket(site);
   if (!market || !isSupportedSiteLocale(site, locale)) return undefined;
   const segments = [...(locale === market.defaultLocale ? [] : [locale]), ...path.filter(Boolean)];
-  return `https://${market.hostname}/${segments.map(encodeURIComponent).join('/')}`;
+  return `/${segments.map(encodeURIComponent).join('/')}`;
+}
+
+/** Do not infer translated routes or hreflang targets: those need published equivalents. */
+export function getMarketCanonical(site: string, locale: string, path: string[] = []) {
+  const market = getMarket(site);
+  const pathname = getMarketPath(site, locale, path);
+  return market && pathname ? `https://${market.hostname}${pathname}` : undefined;
 }

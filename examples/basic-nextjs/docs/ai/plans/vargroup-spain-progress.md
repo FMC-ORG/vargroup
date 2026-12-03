@@ -97,6 +97,38 @@ not an upstream starter change.
   Interactive Pages editing, deployed checks, selector UI, translated slugs and
   hreflang availability mapping remain pending.
 
+### Language switcher (verified locally, not pushed/deployed)
+
+Spec: `vargroup-language-switcher.yaml`.
+
+- Existing `NavigationHeader.VarGroup` gains a native, labelled language selector:
+  Italiano/English for Global and Español/English for Spain. Visible beside the
+  burger at all breakpoints; current language selected. Native labels are UI
+  chrome, not authored content fields.
+- Server checks the alternate via the configured Sitecore client. Only the same
+  page item, same market and actual requested content language enables the link;
+  missing/fallback/wrong-page translations and lookup failures are disabled.
+  Localized-slug equivalence mapping remains separate work.
+- Switching stays on the page and retains query/hash. The logo's Home link
+  retains the selected language. Authored navigation links remain untouched.
+- Sitecore editing/preview/Design Library disables switching and makes no
+  alternate-page lookup; real Pages verification remains pending.
+- Availability is computed with page rendering/prerendering. Publish/rebuild
+  after adding translations; this does not add a per-click authoring API call.
+- Providers carry serializable language options via a dedicated client context.
+  The SDK regenerated its client import map; no generated files were hand-edited.
+- 26 switcher/availability tests and all **460 tests across 45 suites** pass.
+  TypeScript, targeted ESLint, formatting and agents checks pass. Production build
+  passes after the existing Next.js security-upgrade reminder retry.
+- Chromium checks passed at 320/768/1440 px on both markets, switching to English
+  and back with query/hash preserved and no header overflow or page errors.
+  Spain About also retains its page when switching; its English logo goes to /en.
+  Header screenshots and results are in `docs/ai/demos/vargroup-es/language-switcher-*`.
+- Previous routing commit `61ea0ef` is confirmed live on both production hosts:
+  Italy defaults to it-IT and Spain to es-ES.
+- No Sitecore items, layouts or content were changed by this task. No publication,
+  deployment or push. Country switching and hreflang are not implemented here.
+
 ### Assembly result: English verified; Spanish requires two manual removals
 
 The user explicitly confirmed removal of the two old layout instances. All nine
@@ -134,9 +166,10 @@ the manual step, reread both languages and expect nine main components each.
 
 ### Later milestones / caveats
 
-- Locale routing and market/language canonicals are implemented and verified locally,
-  not deployed. Country/language selectors, hreflang, localised slugs, authored
-  redirects and the remaining untranslated-page demonstration remain pending.
+- Locale routing is deployed at 61ea0ef. The language switcher is implemented
+  and verified locally, not deployed. Country selection, hreflang, localised
+  slugs, authored redirects and the remaining untranslated-page demonstration
+  remain pending.
 - Global-owned shared Cyber Security / About references, local CTAs and deliberate
   Spain copy remain planned. No third site.
 - Current content links deliberately point to the public source sites until demo

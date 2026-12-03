@@ -14,6 +14,7 @@ import Providers from 'src/Providers';
 import { NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { isIndexingAllowed } from 'lib/indexing';
+import { getPageLanguages } from 'src/lib/page-languages';
 
 type PageProps = {
   params: Promise<{
@@ -54,9 +55,15 @@ export default async function Page({ params }: PageProps) {
   // Fetch the component data from Sitecore (Likely will be deprecated)
   const componentProps = await client.getComponentData(page.layout, {}, components);
 
+  const languageNavigation = await getPageLanguages(page, path ?? [], client);
+
   return (
     <NextIntlClientProvider>
-      <Providers page={page} componentProps={componentProps}>
+      <Providers
+        page={page}
+        componentProps={componentProps}
+        languageNavigation={languageNavigation}
+      >
         <Layout page={page} />
       </Providers>
     </NextIntlClientProvider>

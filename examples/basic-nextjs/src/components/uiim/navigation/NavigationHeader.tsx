@@ -14,6 +14,8 @@ import Link from 'next/link';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
 import { TypeaheadSearchBox } from '@/lib/search-ui/TypeaheadSearchBox';
+import { LanguageSwitcher } from '@/lib/language-navigation';
+import { getMarketPath } from '@/lib/markets';
 
 interface NavigationLinkFields {
   id: string;
@@ -55,11 +57,19 @@ const NavigationHeaderDefaultComponent = (): JSX.Element => (
   </div>
 );
 
-const Logo = ({ className, brandLogo }: { className?: string; brandLogo?: ImageField }) => {
+const Logo = ({
+  className,
+  brandLogo,
+  href = '/',
+}: {
+  className?: string;
+  brandLogo?: ImageField;
+  href?: string;
+}) => {
   const hasImage = brandLogo?.value?.src;
   return (
     <Link
-      href="/"
+      href={href}
       className={cn('flex items-center text-xl font-bold tracking-tight', className)}
       style={{ color: 'var(--brand-header-fg, inherit)' }}
     >
@@ -377,8 +387,12 @@ export const VarGroup = ({
           color: 'var(--brand-header-fg, #141414)',
         }}
       >
-        <div className="mx-auto flex h-20 max-w-[1600px] items-center gap-8 px-6 md:px-16">
-          <Logo brandLogo={brandLogo} className="shrink-0 [&_img]:h-7 [&_img]:sm:h-8" />
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center gap-3 px-4 sm:gap-8 sm:px-6 md:px-16">
+          <Logo
+            brandLogo={brandLogo}
+            href={getMarketPath(page?.siteName || '', page?.locale || '')}
+            className="shrink-0 [&_img]:h-7 [&_img]:sm:h-8"
+          />
           <nav className="hidden flex-1 items-center gap-6 xl:flex 2xl:gap-10">
             {links.map((item) => (
               <ContentSdkLink
@@ -392,7 +406,8 @@ export const VarGroup = ({
               </ContentSdkLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-6">
+          <div className="ml-auto flex items-center gap-2 sm:gap-6">
+            <LanguageSwitcher />
             <HeaderSearch datasource={datasource} page={page} rendering={rendering} />
             {/* Optional CTA as a Var Group text link (the live site has none; empty = hidden
                 outside editing, placeholder stays clickable in Pages) */}

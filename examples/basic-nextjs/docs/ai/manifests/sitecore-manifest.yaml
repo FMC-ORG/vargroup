@@ -1,5 +1,5 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-03T15:52:50.834Z"
+lastUpdatedAt: "2026-12-03T16:23:41.044Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
@@ -40,14 +40,25 @@ siteAdaptations:
         - "Live multisite verified from rendered context and route IDs: vargroup.vercel.app resolves main-website/Global Home; vargroup-es.vercel.app resolves vargroup-spain/Spain Home. Matching English headings were not a routing failure."
       pending:
         - "Pages manual step: remove the old Case Histories and normal-orientation Careers instances from Spain Home es-ES. English removal verified; MCP removal has no language parameter."
-        - "Deploy and verify the locally tested language routing; market/language selectors and chapter-one shared content remain separate work."
+        - "Deploy the locally verified language switcher. Country selection, hreflang and chapter-one shared content remain separate work."
         - "Publish updated site language settings and content, then redeploy. Live Spain still references the old hero datasource; new content delivery and visual/editor verification remain pending."
+    languageSwitcher:
+      status: "partial"
+      spec: "docs/ai/plans/vargroup-language-switcher.yaml"
+      rendering: "NavigationHeader.VarGroup"
+      sitecoreChanges: false
+      implementationStatus: "verified-locally"
+      verification: "26 switcher/availability tests; full suite 460 tests; production build, TypeScript, targeted lint and agents:check pass. Browser round trips at 320/768/1440 px on both markets and Spain About passed with no page errors or header overflow."
+      evidence: "docs/ai/demos/vargroup-es/language-switcher-browser.json"
+      pending: "Deploy and verify against published content; interactive Pages check."
+      deployed: false
     languageRouting:
       status: "partial"
       spec: "docs/ai/plans/vargroup-language-routing.yaml"
       implementation: "Market-aware SDK locale proxy, per-market static generation, locale document layout and canonical URLs."
       verification: "32 targeted tests and all 434 repository tests pass; production build and TypeScript pass. Nine local production HTTP checks pass using preview content. All four Home site/language pairs exist on published-live Edge. Interactive Pages and deployed routing checks remain pending."
-      deployed: false
+      deployed: true
+      deploymentNote: "Production responses verified at 61ea0ef; Global / is it-IT and Spain / is es-ES."
     assembly:
       status: "partial"
       journal: "docs/ai/demos/vargroup-es/assembly-state.json"
@@ -249,7 +260,7 @@ components:
     category: "Navigation"
     status: "complete"
     createdAt: "2026-03-25T12:30:00Z"
-    updatedAt: "2026-05-05T16:00:00Z"
+    updatedAt: "2026-12-03T16:23:41.044Z"
 
     react:
       filePath: "src/components/uiim/navigation/NavigationHeader.tsx"
@@ -369,6 +380,7 @@ components:
 
     notes:
       - "2026-05-05: Converted from context-only (Navigation Contents Resolver) to list datasource component. Nav links now authored as child items instead of auto-generated from site tree."
+      - "2026-12-03: VarGroup header gains a market-aware native language selector and locale-aware logo Home link. Server validates alternate page identity/language; missing or unverified translations disabled. Authored fields, named variants and Sitecore definitions unchanged. Local browser/tests verified; deployment recorded under siteAdaptations.languageSwitcher."
 
   - name: "HeroBanner"
     kind: "simple"

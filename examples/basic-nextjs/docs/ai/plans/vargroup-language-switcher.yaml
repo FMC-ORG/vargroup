@@ -1,0 +1,46 @@
+project:
+  siteCollection: main
+  siteName: vargroup-spain
+  sdk: '@sitecore-content-sdk/nextjs'
+component:
+  namePascal: NavigationHeader
+  kind: list
+  filePath: src/components/uiim/navigation/NavigationHeader.tsx
+  variants: [VarGroup]
+manifestStatus: updating
+status: partial
+implementationStatus: verified-locally
+deployed: false
+design:
+  summary: Compact native language selector beside the existing header menu, visible on desktop and mobile.
+  assumptions:
+    - Native language names are non-authorable interface labels, not Sitecore content fields.
+    - Italy offers Italiano and English; Spain offers Español and English.
+    - Stay on the same page and market; preserve query parameters and hash.
+    - Disable unavailable or unverified translations instead of falling back to Home.
+    - Disable navigation in Sitecore editing, preview and Design Library.
+sitecore:
+  createItems: false
+  updateItems: false
+  publish: false
+react:
+  preserveSdkFields: true
+  preserveExistingVariants: true
+  helpers: Server-side translation availability and a client context/control.
+verification:
+  passed:
+    - 26 switcher/availability tests; 460 tests across all 45 suites.
+    - Production build, TypeScript, targeted ESLint, formatting and agents check.
+    - Browser round trips default-to-English-to-default on both markets at 320, 768 and 1440 pixels.
+    - Same-page switching on Spain About with query and hash preserved; English logo navigates to English Home.
+    - No browser page errors or header overflow in the tested viewports.
+    - Missing/wrong/fallback translations and lookup errors disable options in tests.
+    - Editing/preview modes make no alternate fetch and disable navigation in tests.
+  pending:
+    - Deployment and verification against published delivery.
+    - Interactive Pages editing check.
+  note: Existing Next.js 16.4.2 security warning remains; final build succeeded after the upgrade-reminder retry.
+excluded:
+  - Country switcher, translated-slug mapping and hreflang.
+  - New templates, datasources or rendering variants.
+  - Publishing, deployment and push.
