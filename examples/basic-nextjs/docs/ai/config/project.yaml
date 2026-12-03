@@ -6,7 +6,7 @@
 
 # XM Cloud site identity
 siteCollection: "main"
-siteName: "main-website"
+siteName: "vargroup-spain"
 
 # Environment Marker (optional): the SitecoreAI environment this branch may write to.
 # When set, /sitecore/content/Environment Markers/<value> must exist in the environment the marketer
