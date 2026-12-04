@@ -48,7 +48,8 @@ assumptions:
 configuration:
   patch: authoring/platform/App_Config/Include/Project/VarGroup.LocalizedUrls.config
   enabledInSource: true
-  runtimeVerified: false
+  runtimeVerified: true
+  runtimeVerificationScope: Preview and published Edge generate localized Spanish Articles/Search URLs and resolve them to the correct items. Merged XML not inspected.
   source: https://developers.sitecore.com/learn/accelerate/sitecoreai/implementation/information-architecture/localization
   deploymentSource:
     repository: FMC-ORG/vargroup
@@ -59,15 +60,14 @@ configuration:
   codeDelivery:
     authorized: true
     branches: [main, preview]
-    status: source-enabled-delivery-verification-pending
+    status: pushed-and-production-verified
+    commit: e2536e596d6594ab9246068ef595c8766abfedde
     expandedImpactConfirmed: true
     authorizedAt: '2026-12-04T10:05:39Z'
     journal: docs/ai/demos/vargroup-es/localized-paths-delivery.json
     reason: User approved both branch pushes and the additional Spanish Articles/Search URL impact.
     evidence: docs/ai/demos/vargroup-es/localized-paths-activation-audit/url-audit.json
-  deploymentBlockers:
-    - Verify effective URL-provider configuration after authoring deployment.
-    - Coordinate pilot display names, publication and rebuild separately.
+  deploymentBlockers: []
   deferred:
     - Footer serialization reconciliation; not included in this activation.
     - Automatic Display name generation; use explicit manual values for this pilot.
@@ -82,11 +82,16 @@ verification:
     - Production build, TypeScript, targeted lint, formatting and agents checks pass.
     - 13 local production HTTP checks pass for status, language, market and canonicals.
     - Chromium round trips pass at 320, 768 and 1440 pixels for both markets, plus Spain About, query/hash and English logo retention.
-    - Existing About routes remain available; proposed translated slugs still return 404 before CMS activation.
+    - Existing About routes remain available; proposed translated slugs still return 404 because its Display names remain About.
+    - Atomic main/preview push and frontend production delivery verified at e2536e5; six HTTP checks and live language-switch round trips passed before publication.
+    - After user-reported deployment and publication, Preview and live Edge both generate /Noticias and /busqueda and resolve them to the correct Spanish item IDs.
+    - Italy/Intranet grouping conflict resolved after scoped repair plus user consolidation, publication and redeploy.
+    - Eight production HTTP checks pass for both Home languages and translated Articles/Search routes, including canonicals.
+    - Eight live browser language round trips pass at 1440/320 pixels; the selector preserves the query/hash present at click time.
   pending:
-    - Source activation, branch pushes and expanded impact authorized. Runtime authoring configuration and delivery require separate verification.
-    - Set and verify pilot display names; deploy authoring configuration, publish and rebuild.
-    - After activation, verify translated paths, switching, canonicals, sitemap and legacy redirects.
+    - Set and verify About pilot display names; publish/rebuild, then verify its translated paths and canonicals.
+    - Sitemap and old Spanish /Articles and /Search routes currently return 404; configure and verify sitemap and legacy redirects separately.
+    - Noticias removes the initial fragment before language switching; investigate this page behavior separately. Its language round trips work.
     - Interactive Sitecore Pages editing and preview.
   evidenceRoot: docs/ai/demos/vargroup-es
   evidence:
@@ -96,6 +101,12 @@ verification:
     - localized-paths-activation-build-retry.log
     - localized-paths-http.json
     - localized-paths-browser.json
+    - localized-paths-delivery.json
+    - localized-paths-before-publication.json
+    - localized-paths-authoring-verification.json
+    - site-grouping-recovery-verification.json
+    - market-recovery-browser.json
+    - market-recovery-pending-checks.json
   warning: Next.js 16.4.2 reports a security advisory; normal build retry passes. No dependency upgrade included.
-  checkedAt: '2026-12-04T10:10:55.592Z'
+  checkedAt: '2026-12-04T11:44:37.025Z'
 activationGuide: docs/ai/plans/vargroup-localized-paths.md

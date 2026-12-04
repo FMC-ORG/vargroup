@@ -8,6 +8,7 @@ const sites = [
   { name: 'main-website', hostName: '*', language: 'en' },
   { name: 'main-website', hostName: '*', language: 'it-IT' },
   { name: 'vargroup-spain', hostName: 'vargroup-es.vercel.app', language: 'es-ES' },
+  { name: 'intranet', hostName: 'vargroup-intranet.vercel.app', language: 'it-IT' },
 ];
 const locales = ['en', 'it-IT', 'es-ES'];
 
@@ -27,6 +28,8 @@ async function route(url: string, cookie = '', cookieResolution = false, initial
 }
 
 test.each([
+  ['https://vargroup-intranet.vercel.app/', '/intranet/it-IT/', 'it-IT'],
+  ['https://vargroup-intranet.vercel.app/en', '/intranet/en', 'en'],
   ['https://vargroup.vercel.app/', '/main-website/it-IT/', 'it-IT'],
   ['https://vargroup-es.vercel.app/', '/vargroup-spain/es-ES/', 'es-ES'],
   ['https://vargroup.vercel.app/en', '/main-website/en', 'en'],

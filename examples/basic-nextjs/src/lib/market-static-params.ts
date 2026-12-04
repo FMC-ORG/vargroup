@@ -8,7 +8,7 @@ export async function getMarketStaticParams(
 ) {
   const discovered = new Set(sites.map((site) => site.name));
   for (const market of markets) {
-    if (!discovered.has(market.site)) {
+    if (market.site !== 'intranet' && !discovered.has(market.site)) {
       throw new Error(
         `Required site "${market.site}" is missing from SDK site discovery. Publish its site settings and regenerate sites before building.`,
       );
@@ -16,7 +16,14 @@ export async function getMarketStaticParams(
   }
 
   const results = await Promise.all(
-    markets.map((market) => client.getAppRouterStaticParams([market.site], [...market.locales])),
+    markets.map((market) => {
+      // The demo Home resolves by site name before the published site tree is available.
+      // Generate only its two known root routes; never invent untranslated child paths.
+      if (market.site === 'intranet' && !discovered.has(market.site)) {
+        return market.locales.map((locale) => ({ site: market.site, locale, path: [] }));
+      }
+      return client.getAppRouterStaticParams([market.site], [...market.locales]);
+    }),
   );
   return results.flat();
 }

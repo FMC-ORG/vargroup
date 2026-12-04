@@ -16,6 +16,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { isIndexingAllowed } from 'lib/indexing';
 import { getPageLanguages } from 'src/lib/page-languages';
 import { getLocalizedPagePath } from 'src/lib/localized-page-path';
+import { withIntranetPresentation } from 'src/lib/intranet-demo';
 
 type PageProps = {
   params: Promise<{
@@ -52,6 +53,9 @@ export default async function Page({ params }: PageProps) {
   if (!page) {
     notFound();
   }
+
+  // Employee-demo defaults only on the normal public Home; Pages controls its own variants.
+  if (!draft.isEnabled) page = withIntranetPresentation(page);
 
   // Fetch the component data from Sitecore (Likely will be deprecated)
   const componentProps = await client.getComponentData(page.layout, {}, components);

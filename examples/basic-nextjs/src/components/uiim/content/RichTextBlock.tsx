@@ -3,6 +3,7 @@ import { hasRichText, hasText } from '@/lib/field-utils';
 import { Field, RichText as ContentSdkRichText, Text } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSection, intranetSectionId } from '@/lib/intranet-presentation';
 
 interface RichTextBlockFields {
   Title: Field<string>;
@@ -132,6 +133,32 @@ export const Narrow = ({ fields, params, page }: RichTextBlockProps): JSX.Elemen
         )}
       </section>
     </div>
+  );
+};
+
+/** A short, editable internal communication rather than a marketing statement. */
+export const Intranet = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+  if (!fields) return <RichTextBlockDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  return (
+    <section
+      className={cn('component rich-text-block bg-slate-50', params.styles)}
+      id={intranetSectionId(params)}
+    >
+      <div className={intranetSection}>
+        <div className="border-l-4 border-[var(--brand-primary)] bg-white px-5 py-4">
+          {(hasText(fields.Title?.value) || isEditing) && (
+            <Text field={fields.Title} tag="h2" className="text-lg font-semibold font-heading" />
+          )}
+          {(hasRichText(fields.Body?.value) || isEditing) && (
+            <ContentSdkRichText
+              field={fields.Body}
+              className="mt-2 text-sm leading-relaxed text-slate-600 [&_a]:underline"
+            />
+          )}
+        </div>
+      </div>
+    </section>
   );
 };
 

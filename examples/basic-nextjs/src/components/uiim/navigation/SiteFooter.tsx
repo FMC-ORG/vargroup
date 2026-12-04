@@ -10,6 +10,7 @@ import { hasRichText, hasText } from '@/lib/field-utils';
 import Link from 'next/link';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSection, intranetSectionId } from '@/lib/intranet-presentation';
 
 type SiteFooterProps = ComponentProps & {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -347,6 +348,58 @@ export const MegaFooter = (props: SiteFooterProps): JSX.Element => {
         </div>
       </footer>
     </div>
+  );
+};
+
+export const Intranet = (props: SiteFooterProps): JSX.Element => {
+  const { params, page } = props;
+  const datasource = props.fields?.data?.datasource;
+  if (!datasource || !params) return <SiteFooterDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const logo = getBrandLogo(props);
+  const description: Field<string> | undefined = datasource.brandDescription?.jsonValue;
+  const title: Field<string> | undefined = datasource.servicesTitle?.jsonValue;
+  const links: Field<string> | undefined = datasource.serviceLinks?.jsonValue;
+  const legal: Field<string> | undefined = datasource.legalText?.jsonValue;
+  const legalLinks: Field<string> | undefined = datasource.legalLinks?.jsonValue;
+  return (
+    <footer
+      className={cn('component site-footer border-t border-slate-200 bg-white', params.styles)}
+      id={intranetSectionId(params)}
+    >
+      <div className={cn(intranetSection, 'py-8')}>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div>
+            {(logo?.value?.src || isEditing) && (
+              <ContentSdkImage field={logo} className="mb-3 h-6 w-auto object-contain" />
+            )}
+            {(hasRichText(description?.value) || isEditing) && (
+              <ContentSdkRichText
+                field={description}
+                className="max-w-lg text-sm leading-relaxed text-slate-600"
+              />
+            )}
+          </div>
+          <div>
+            {(hasText(title?.value) || isEditing) && (
+              <Text field={title} tag="h2" className="text-sm font-semibold font-heading" />
+            )}
+            {(hasRichText(links?.value) || isEditing) && (
+              <ContentSdkRichText
+                field={links}
+                className="mt-2 text-sm [&_ul]:flex [&_ul]:list-none [&_ul]:flex-wrap [&_ul]:gap-x-5 [&_ul]:p-0 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-[var(--brand-primary)] [&_a:hover]:underline"
+              />
+            )}
+          </div>
+        </div>
+        <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500">
+          {(hasText(legal?.value) || isEditing) && <Text field={legal} tag="p" />}
+          {(hasRichText(legalLinks?.value) || isEditing) && (
+            <ContentSdkRichText field={legalLinks} className="[&_a]:underline" />
+          )}
+        </div>
+      </div>
+    </footer>
   );
 };
 

@@ -6,11 +6,14 @@ import {
   PersonalizeProxy,
   RedirectsProxy,
 } from '@sitecore-content-sdk/nextjs/proxy';
-import sites from '.sitecore/sites.json';
+import discoveredSites from '.sitecore/sites.json';
 import scConfig from 'sitecore.config';
 import { routing } from './i18n/routing';
 import client from './lib/sitecore-client';
 import { MarketLocaleProxy } from './i18n/market-locale-proxy';
+import { withIntranetSite } from './lib/intranet-demo';
+
+const sites = withIntranetSite(discoveredSites);
 
 const preview = new PreviewProxy({
   client,

@@ -11,6 +11,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSection, intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
 
 interface FeatureHighlightFields {
@@ -402,6 +403,50 @@ const VarGroupSplit = ({
         )}
       </section>
     </div>
+  );
+};
+
+/** Employee learning and people content, with an intentionally compact image. */
+export const Intranet = ({ fields, params, page }: FeatureHighlightProps): JSX.Element => {
+  if (!fields) return <FeatureHighlightDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const showImage = !!fields.FeatureImage?.value?.src || isEditing;
+  return (
+    <section
+      className={cn('component feature-highlight bg-slate-50', params.styles)}
+      id={intranetSectionId(params)}
+    >
+      <div className={intranetSection}>
+        <div
+          className={cn(
+            'grid overflow-hidden border border-slate-200 bg-white',
+            showImage && 'md:grid-cols-[minmax(0,1fr)_16rem]',
+          )}
+        >
+          <div className="p-6">
+            <Eyebrow field={fields.EyebrowText} isEditing={isEditing} />
+            {(hasText(fields.Title?.value) || isEditing) && (
+              <Text field={fields.Title} tag="h2" className="text-2xl font-semibold font-heading" />
+            )}
+            {(hasRichText(fields.Description?.value) || isEditing) && (
+              <ContentSdkRichText
+                field={fields.Description}
+                className="mt-3 text-sm leading-relaxed text-slate-600 [&_a]:underline"
+              />
+            )}
+            {(fields.PrimaryLink?.value?.href || isEditing) && (
+              <ContentSdkLink field={fields.PrimaryLink} className={cn(intranetLink, 'mt-3')} />
+            )}
+          </div>
+          {showImage && (
+            <ContentSdkImage
+              field={fields.FeatureImage}
+              className="h-52 w-full object-cover md:h-full md:max-h-72"
+            />
+          )}
+        </div>
+      </div>
+    </section>
   );
 };
 

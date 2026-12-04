@@ -14,6 +14,7 @@ import { hasRichText, hasText } from '@/lib/field-utils';
 import { NextImage, RichText, Text, Link, AppPlaceholder } from '@sitecore-content-sdk/nextjs';
 import { cn } from '@/lib/utils';
 import Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 from 'next/link';
+import { intranetSection, intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
 import { Sparkles } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
@@ -65,6 +66,14 @@ const importMap = [
     module: 'next/link',
     exports: [
       { name: 'default', value: Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 },
+    ]
+  },
+  {
+    module: '@/lib/intranet-presentation',
+    exports: [
+      { name: 'intranetSection', value: intranetSection },
+      { name: 'intranetSectionId', value: intranetSectionId },
+      { name: 'intranetLink', value: intranetLink },
     ]
   },
   {

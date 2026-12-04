@@ -1,6 +1,6 @@
 'use client';
 
-import React, { JSX, useState, useEffect } from 'react';
+import React, { JSX, useState, useEffect, useId } from 'react';
 import { hasText } from '@/lib/field-utils';
 import {
   Field,
@@ -13,6 +13,7 @@ import {
 import Link from 'next/link';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
 import { TypeaheadSearchBox } from '@/lib/search-ui/TypeaheadSearchBox';
 import { LanguageSwitcher } from '@/lib/language-navigation';
 import { getMarketPath } from '@/lib/markets';
@@ -355,6 +356,95 @@ export const Minimal = ({ fields, params }: NavigationHeaderProps): JSX.Element 
         </div>
       </header>
     </div>
+  );
+};
+
+/** Internal navigation only; no simulated account, search or login controls. */
+export const Intranet = ({ fields, params, page }: NavigationHeaderProps): JSX.Element => {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <NavigationHeaderDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const items = datasource.children?.results || [];
+  const home = getMarketPath(page?.siteName || '', page?.locale || '') || '/';
+  const italian = page?.locale === 'it-IT';
+  return (
+    <header
+      className={cn(
+        'component navigation-header border-t-4 border-[var(--brand-primary)] bg-white text-slate-900',
+        params.styles,
+      )}
+      id={intranetSectionId(params)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false);
+      }}
+    >
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        {(datasource.brandLogo?.jsonValue?.value?.src || isEditing) && (
+          <Link
+            href={home}
+            className="mr-auto inline-flex shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <ContentSdkImage
+              field={datasource.brandLogo?.jsonValue}
+              className="h-6 w-auto max-w-28 object-contain sm:h-7 sm:max-w-36"
+            />
+          </Link>
+        )}
+        {(datasource.ctaLink?.jsonValue?.value?.href || isEditing) && (
+          <ContentSdkLink
+            field={datasource.ctaLink?.jsonValue}
+            className={cn(intranetLink, 'ml-auto hidden sm:inline-flex')}
+          >
+            {(hasText(datasource.ctaLabel?.jsonValue?.value) || isEditing) && (
+              <Text field={datasource.ctaLabel?.jsonValue} />
+            )}
+          </ContentSdkLink>
+        )}
+        <LanguageSwitcher />
+        <button
+          type="button"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-slate-200 md:hidden"
+          aria-label={italian ? 'Menu di navigazione' : 'Toggle navigation'}
+          aria-expanded={open}
+          aria-controls={menuId}
+          onClick={() => setOpen(!open)}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d={open ? 'm6 6 12 12M6 18 18 6' : 'M3 6h18M3 12h18M3 18h18'} />
+          </svg>
+        </button>
+      </div>
+      <nav
+        id={menuId}
+        aria-label={italian ? 'Navigazione dipendenti' : 'Employee navigation'}
+        className={cn(
+          'mx-auto max-w-7xl flex-col gap-x-7 border-t border-slate-100 px-4 pb-2 sm:px-6 md:flex md:flex-row md:flex-wrap lg:px-8',
+          open ? 'flex' : 'hidden',
+        )}
+      >
+        {items.map((item) => (
+          <ContentSdkLink
+            key={item.id}
+            field={item.linkUrl?.jsonValue}
+            onClick={() => setOpen(false)}
+            className={cn(intranetLink, 'font-medium text-slate-700')}
+          >
+            {(hasText(item.linkText?.jsonValue?.value) || isEditing) && (
+              <Text field={item.linkText?.jsonValue} />
+            )}
+          </ContentSdkLink>
+        ))}
+      </nav>
+    </header>
   );
 };
 

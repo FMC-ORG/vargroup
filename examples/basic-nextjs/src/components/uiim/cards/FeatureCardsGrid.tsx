@@ -13,6 +13,8 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSection, intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface FeatureCardItemFields {
   id: string;
@@ -528,6 +530,93 @@ const SpainCardLink = ({
       <LongArrow className="w-5" />
     </ContentSdkLink>
   ) : null;
+
+const IntranetCards = ({
+  fields,
+  params,
+  page,
+  news = false,
+}: FeatureCardsGridProps & { news?: boolean }): JSX.Element => {
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <FeatureCardsGridDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const cards = datasource.children?.results || [];
+  return (
+    <section
+      className={cn('component feature-cards-grid bg-slate-50', params.styles)}
+      id={intranetSectionId(params)}
+    >
+      <div className={intranetSection}>
+        {(hasText(datasource.title?.jsonValue?.value) || isEditing) && (
+          <Text
+            field={datasource.title?.jsonValue}
+            tag="h2"
+            className="text-2xl font-semibold font-heading"
+          />
+        )}
+        {(hasRichText(datasource.description?.jsonValue?.value) || isEditing) && (
+          <ContentSdkRichText
+            field={datasource.description?.jsonValue}
+            className="mt-2 text-sm leading-relaxed text-slate-600 [&_a]:underline"
+          />
+        )}
+        <div
+          className={cn(
+            'mt-5 grid gap-4 sm:grid-cols-2',
+            news ? 'xl:grid-cols-4' : 'lg:grid-cols-3 xl:grid-cols-4',
+          )}
+        >
+          {cards.map((card) => (
+            <Card
+              key={card.id}
+              className="gap-0 overflow-hidden rounded-none border-slate-200 bg-white py-0 shadow-none"
+            >
+              {(news || isEditing) && (card.cardImage?.jsonValue?.value?.src || isEditing) && (
+                <ContentSdkImage
+                  field={card.cardImage?.jsonValue}
+                  className="aspect-[16/9] w-full object-cover"
+                />
+              )}
+              <CardContent className="flex flex-1 flex-col p-5">
+                {(hasText(card.cardTitle?.jsonValue?.value) || isEditing) && (
+                  <Text
+                    field={card.cardTitle?.jsonValue}
+                    tag="h3"
+                    className="text-base font-semibold leading-snug font-heading"
+                  />
+                )}
+                {(hasRichText(card.cardDescription?.jsonValue?.value) || isEditing) && (
+                  <ContentSdkRichText
+                    field={card.cardDescription?.jsonValue}
+                    className="mt-2 text-sm leading-relaxed text-slate-600"
+                  />
+                )}
+                {(card.cardLink?.jsonValue?.value?.href || isEditing) && (
+                  <ContentSdkLink
+                    field={card.cardLink?.jsonValue}
+                    aria-label={
+                      [card.cardLink?.jsonValue?.value?.text, card.cardTitle?.jsonValue?.value]
+                        .filter(Boolean)
+                        .join(': ') || undefined
+                    }
+                    className={cn(intranetLink, 'mt-auto pt-3')}
+                  />
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const IntranetQuickLinks = (props: FeatureCardsGridProps): JSX.Element => (
+  <IntranetCards {...props} />
+);
+export const IntranetNews = (props: FeatureCardsGridProps): JSX.Element => (
+  <IntranetCards {...props} news />
+);
 
 export const VarGroupCases = ({ fields, params, page }: FeatureCardsGridProps): JSX.Element => {
   const datasource = fields?.data?.datasource;

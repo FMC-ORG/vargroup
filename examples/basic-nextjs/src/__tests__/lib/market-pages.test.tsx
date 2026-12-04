@@ -26,6 +26,8 @@ test.each([
   ['main-website', 'en'],
   ['vargroup-spain', 'es-ES'],
   ['vargroup-spain', 'en'],
+  ['intranet', 'it-IT'],
+  ['intranet', 'en'],
 ])('renders server HTML in %s / %s and scopes the dictionary', async (site, locale) => {
   const tree = await MarketLayout({ params: Promise.resolve({ site, locale }), children: null });
   expect(tree.type).toBe('html');
@@ -38,6 +40,7 @@ test.each([
   ['vargroup-spain', 'it-IT'],
   ['vargroup-spain', 'fr'],
   ['unrelated-site', 'en'],
+  ['intranet', 'es-ES'],
 ])('rejects unsupported site/locale %s / %s without silently translating', async (site, locale) => {
   expect(isSupportedSiteLocale(site, locale)).toBe(false);
   await expect(
@@ -49,6 +52,8 @@ test.each([
 test.each([
   ['main-website', 'it-IT', [], 'https://vargroup.vercel.app/'],
   ['main-website', 'en', [], 'https://vargroup.vercel.app/en'],
+  ['intranet', 'it-IT', [], 'https://vargroup-intranet.vercel.app/'],
+  ['intranet', 'en', [], 'https://vargroup-intranet.vercel.app/en'],
   ['vargroup-spain', 'es-ES', ['About'], 'https://vargroup-es.vercel.app/About'],
   ['vargroup-spain', 'en', ['About'], 'https://vargroup-es.vercel.app/en/About'],
   [
@@ -68,7 +73,7 @@ test('does not advertise a canonical for an unsupported translation', () => {
   expect(getMarketCanonical('vargroup-spain', 'it-IT')).toBeUndefined();
 });
 
-test('generates both markets, each with its own supported languages, once', async () => {
+test('generates both markets and the employee demo with their supported languages, once', async () => {
   const client = {
     getAppRouterStaticParams: jest.fn(async (sites: string[], languages?: string[]) =>
       (languages || []).map((locale) => ({ site: sites[0], locale, path: [] as string[] })),
@@ -78,14 +83,29 @@ test('generates both markets, each with its own supported languages, once', asyn
     { name: 'main-website' },
     { name: 'main-website' }, // SDK-generated fallback + discovered site
     { name: 'vargroup-spain' },
+    { name: 'intranet' },
     { name: 'unrelated-site' },
   ]);
   expect(client.getAppRouterStaticParams.mock.calls).toEqual([
     [['main-website'], ['it-IT', 'en']],
     [['vargroup-spain'], ['es-ES', 'en']],
+    [['intranet'], ['it-IT', 'en']],
   ]);
-  expect(result).toHaveLength(4);
+  expect(result).toHaveLength(6);
   expect(result).toContainEqual({ site: 'vargroup-spain', locale: 'en', path: [] });
+});
+
+test('builds the named Intranet site before its discovery entry is republished', async () => {
+  const client = { getAppRouterStaticParams: jest.fn(async () => []) };
+  const result = await getMarketStaticParams(client, [
+    { name: 'main-website' },
+    { name: 'vargroup-spain' },
+  ]);
+  expect(client.getAppRouterStaticParams.mock.calls).toHaveLength(2);
+  expect(result).toEqual([
+    { site: 'intranet', locale: 'it-IT', path: [] },
+    { site: 'intranet', locale: 'en', path: [] },
+  ]);
 });
 
 test('fails clearly before generating a silently incomplete single-site build', async () => {

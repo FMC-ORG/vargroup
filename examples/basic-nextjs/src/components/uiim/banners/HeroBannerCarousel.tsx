@@ -13,6 +13,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSection, intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
 
 interface HeroBannerCarouselSlideFields {
@@ -348,6 +349,87 @@ const ArrowTextLink = ({ field, isEditing }: { field: LinkField; isEditing?: boo
       <ContentSdkLink field={field} className="hover:opacity-80" />
       <LongArrow />
     </span>
+  );
+};
+
+/** Static employee briefing: all communications visible, without autoplay. */
+export const Intranet = ({ fields, params, page }: HeroBannerCarouselProps): JSX.Element => {
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <HeroBannerCarouselDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const slides = datasource.children?.results || [];
+  return (
+    <section
+      className={cn('component hero-banner-carousel bg-slate-50', params.styles)}
+      id={intranetSectionId(params)}
+    >
+      <div className={cn(intranetSection, 'pt-8')}>
+        {(hasText(datasource.title?.jsonValue?.value) || isEditing) && (
+          <Text
+            field={datasource.title?.jsonValue}
+            tag="h1"
+            className="mb-6 text-3xl font-semibold tracking-tight font-heading sm:text-4xl"
+          />
+        )}
+        <div className="grid gap-4 lg:grid-cols-3">
+          {slides.map((slide, index) => (
+            <article
+              key={slide.id}
+              className={cn(
+                'grid overflow-hidden border border-slate-200 bg-white',
+                index === 0 && 'lg:col-span-3',
+                (slide.slideImage?.jsonValue?.value?.src || isEditing) &&
+                  'sm:grid-cols-[minmax(0,1fr)_30%]',
+              )}
+            >
+              <div
+                className={cn(
+                  'p-5',
+                  index === 0 && 'border-l-4 border-[var(--brand-primary)] sm:p-8',
+                )}
+              >
+                {(hasText(slide.slideTitle?.jsonValue?.value) || isEditing) && (
+                  <Text
+                    field={slide.slideTitle?.jsonValue}
+                    tag="h2"
+                    className={cn(
+                      'font-semibold font-heading',
+                      index === 0 ? 'text-2xl sm:text-3xl' : 'text-lg',
+                    )}
+                  />
+                )}
+                {(hasRichText(slide.slideSubtitle?.jsonValue?.value) || isEditing) && (
+                  <ContentSdkRichText
+                    field={slide.slideSubtitle?.jsonValue}
+                    className="mt-3 text-sm leading-relaxed text-slate-600"
+                  />
+                )}
+                <div className="mt-3 flex flex-wrap gap-x-5">
+                  {(slide.primaryLink?.jsonValue?.value?.href || isEditing) && (
+                    <ContentSdkLink field={slide.primaryLink?.jsonValue} className={intranetLink} />
+                  )}
+                  {(slide.secondaryLink?.jsonValue?.value?.href || isEditing) && (
+                    <ContentSdkLink
+                      field={slide.secondaryLink?.jsonValue}
+                      className={intranetLink}
+                    />
+                  )}
+                </div>
+              </div>
+              {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
+                <ContentSdkImage
+                  field={slide.slideImage?.jsonValue}
+                  className={cn(
+                    'h-40 w-full object-cover sm:h-full',
+                    index === 0 ? 'max-h-72' : 'max-h-56',
+                  )}
+                />
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

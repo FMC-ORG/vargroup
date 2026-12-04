@@ -1,4 +1,4 @@
-/** Public routing policy for the two markets served by this rendering host. */
+/** Explicit public routing policy for the markets and the employee demo. */
 export const markets = [
   {
     site: 'main-website',
@@ -11,6 +11,12 @@ export const markets = [
     hostname: 'vargroup-es.vercel.app',
     defaultLocale: 'es-ES',
     locales: ['es-ES', 'en'],
+  },
+  {
+    site: 'intranet',
+    hostname: 'vargroup-intranet.vercel.app',
+    defaultLocale: 'it-IT',
+    locales: ['it-IT', 'en'],
   },
 ] as const;
 

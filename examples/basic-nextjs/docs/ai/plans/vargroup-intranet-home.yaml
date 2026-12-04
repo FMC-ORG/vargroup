@@ -1,0 +1,200 @@
+# Approved hostname and incremental employee-home adaptation.
+status: 'existing-site-demo-implemented-content-publication-pending'
+updatedAt: '2026-12-04T13:37:46.239Z'
+deliveryJournal: 'docs/ai/demos/vargroup-intranet/delivery/delivery.json'
+demoDelivery: 'Reuse existing Home and local content. Apply employee defaults to legacy public Home bindings, without CMS layout writes; keep editing/preview and explicit non-legacy choices intact. Add approved host and only known Home routes when published site discovery/tree is absent. Live content publication remains manual.'
+currentChecks: 'Published/live production build passes with 33 static pages; 549 tests / 49 suites, TypeScript and 14 local HTTP checks pass. Intranet responsive layout and language round trips pass.'
+progressRecord: 'docs/ai/plans/vargroup-intranet-progress.md'
+hostnameConfirmed: true
+hostname: 'vargroup-intranet.vercel.app'
+inspectedAt: '2026-12-04T12:05:19Z'
+skills: ['sitecore-add-variants', 'sitecore-standards', 'sitecore-manifest']
+manifestStatus: 'new-adaptation; existing components/templates reused'
+project:
+  reactComponentRoot: 'src/components/uiim'
+  shadcnImportBase: '@/components/ui'
+  componentMapPath: '.sitecore/component-map.ts'
+  sitecoreJssPackage: '@sitecore-content-sdk/nextjs'
+  usesTailwind: true
+  usesShadcn: true
+tools:
+  marketerMcp:
+    server: 'mcp__marketer'
+    preferred: true
+    useFor: ['read/write local content', 'create variant definitions', 'verify every mutation']
+siteCollection: 'main'
+# Target verified against CMS; project.yaml now uses this tooling context.
+# Runtime SiteName remains intranet. Derived data/template/rendering roots were checked.
+siteName: 'vargroup-intranet'
+toolingSiteNameBefore: 'vargroup-spain'
+runtimeSiteName: 'intranet'
+homeId: '{F39CB4F3-FFEE-4D56-8B56-A7039E21F420}'
+homePath: '/sitecore/content/main/vargroup-intranet/Home'
+dataRoot: '/sitecore/content/main/vargroup-intranet/Data'
+dataRootId: '{51D2F07B-7435-4B3E-9116-4E6F503BDBB2}'
+languagesPresent: ['en', 'it-IT']
+baseContentLanguage: 'en'
+design:
+  references:
+    - 'Existing Var Group brand and components'
+    - 'User use-case guide: People Engagement; FY27 Strategy Update as coherent demo story'
+  extractedLayout:
+    summary: 'Compact employee hub rather than a public marketing landing page'
+    visibleElements:
+      - 'Internal navigation and employee-hub identity'
+      - 'Compact welcome / featured communication'
+      - 'Quick access to employee resources'
+      - 'Announcements and company news'
+      - 'Learning, people and wellbeing highlights'
+      - 'HR / IT help and internal footer'
+    repeatedItems: true
+    likelyVariantNames: ['Intranet', 'IntranetQuickLinks', 'IntranetNews']
+    responsiveViews: ['mobile', 'tablet', 'desktop']
+  assumptions:
+    - 'Incremental adaptation, not a new demo build or new site.'
+    - 'Use existing templates, renderings, brand and approved assets.'
+    - 'Preserve Italy and Spain variants and content.'
+    - 'Use fictional/public-safe demo content, with English as the authored baseline.'
+    - 'Preserve existing language versions; confirm/verify localized presentation separately.'
+    - 'No authentication, employee identity, private data, HR transactions or integrations implied.'
+    - 'No search, segmentation, CRM sync, workflow demo or shared-source implementation in this visual task.'
+  openQuestions: []
+components:
+  - component:
+      namePascal: 'NavigationHeader'
+      kind: 'list'
+      filePath: 'src/components/uiim/navigation/NavigationHeader.tsx'
+    react:
+      propsShape: 'graphql-datasource'
+      addVariants: ['Intranet']
+    purpose: 'Internal navigation, compact branding and support entry point'
+  - component:
+      namePascal: 'HeroBannerCarousel'
+      kind: 'list'
+      filePath: 'src/components/uiim/banners/HeroBannerCarousel.tsx'
+    react:
+      propsShape: 'graphql-datasource'
+      addVariants: ['Intranet']
+    purpose: 'Compact employee welcome and featured communications instead of full-height marketing slides'
+  - component:
+      namePascal: 'RichTextBlock'
+      kind: 'simple'
+      filePath: 'src/components/uiim/content/RichTextBlock.tsx'
+    react:
+      propsShape: 'default-jss'
+      addVariants: ['Intranet']
+    purpose: 'Brief internal message or pinned communication'
+  - component:
+      namePascal: 'CTABanner'
+      kind: 'simple'
+      filePath: 'src/components/uiim/banners/CTABanner.tsx'
+    react:
+      propsShape: 'default-jss'
+      addVariants: ['Intranet']
+    purpose: 'Compact announcement / support callout, replacing oversized marketing bands'
+  - component:
+      namePascal: 'FeatureCardsGrid'
+      kind: 'list'
+      filePath: 'src/components/uiim/cards/FeatureCardsGrid.tsx'
+    react:
+      propsShape: 'graphql-datasource'
+      addVariants: ['IntranetQuickLinks', 'IntranetNews']
+    purpose: 'Employee resources and internal news; keep ComponentQuery children(first: 20) unchanged'
+  - component:
+      namePascal: 'FeatureHighlight'
+      kind: 'simple'
+      filePath: 'src/components/uiim/content/FeatureHighlight.tsx'
+    react:
+      propsShape: 'default-jss'
+      addVariants: ['Intranet']
+    purpose: 'Compact learning / people / wellbeing highlights'
+  - component:
+      namePascal: 'SiteFooter'
+      kind: 'list'
+      filePath: 'src/components/uiim/navigation/SiteFooter.tsx'
+    react:
+      propsShape: 'graphql-datasource'
+      addVariants: ['Intranet']
+    purpose: 'Internal support links and clear demo identification'
+templates:
+  create: false
+  strategy: 'Reuse inspected datasource and child templates; do not extend shared schemas for this draft.'
+folderTemplate:
+  create: false
+renderingParamsTemplate:
+  create: false
+rendering:
+  create: false
+  changeComponentQuery: false
+availableRenderings:
+  register: false
+headlessVariants:
+  create: true
+  root: '/sitecore/content/main/vargroup-intranet/Presentation/Headless Variants'
+  plan: 'Resolve each existing component container, then create only the matching new Variant Definition names.'
+  preserveExistingVariants: true
+  selection: 'Must be applied and read back per language; an A/B-test variant tool is not a presentation-variant selector.'
+datasourceFolder:
+  create: false
+  strategy: 'Reuse intranet-local items where suitable; create clearly named local datasources when membership changes; retain old items.'
+react:
+  usesSitecoreJssHelpers: true
+  usesShadcn: true
+  usesTailwind: true
+  preserveDefaultAndExistingExports: true
+  preserveEditingPreviewAndDesignLibrary: true
+mcp:
+  useMcp: true
+  planOnly: false
+inspection:
+  scope: 'Pre-implementation inspection; current results are recorded in progressRecord.'
+  environmentMarkers: 'Absent; verified through marketer MCP.'
+  home: 'Preview layouts resolve the Intranet Home in en (version 2) and it-IT (version 1).'
+  composition: '8 main components plus NavigationHeader and SiteFooter in both languages.'
+  isolation: 'All 10 direct datasources and all returned datasource children are under vargroup-intranet/Data. Header and Footer partial designs are also local. This does not certify every outbound link or other site referrer.'
+  headerPartialId: '{493090EC-F508-4459-923D-D4DECFF13E0F}'
+  footerPartialId: '{0374E65E-3516-4958-9CA3-FDEA517D118D}'
+  componentTool: 'get_components_on_page returns Agent API HTTP 500. No cause established; used read-only Preview layout query plus MCP item reads.'
+  configuredHostName: 'intranet.vargroup.vercel.app'
+  configuredTargetHostName: 'intranet.vargroup.vercel.app'
+  proposedHostname: 'vargroup-intranet.vercel.app'
+  proposedHostnameCurrentResponse: 'HTTP 200, but renders main-website / Italy Home, it-IT, with canonical https://vargroup.vercel.app/. Not an Intranet success.'
+  frontendPolicy: 'src/lib/markets.ts supports only main-website and vargroup-spain; Intranet is not enabled.'
+  evidence: 'docs/ai/demos/vargroup-intranet/inspection/'
+plan:
+  - 'Confirm hostname; align tooling target and derive roots before any Sitecore mutation.'
+  - 'Resolve supported Intranet routing and safe presentation-editing path without changing Italy/Spain bindings. Do not guess the cause of the component API 500 or rename SiteName blindly.'
+  - 'Snapshot fresh Intranet targets and reference impact; implement additive variants and local employee content.'
+  - 'Apply and verify datasource/variant selection in the intended language versions, retaining old datasource items.'
+  - 'Run component, routing and market regression tests; check desktop/mobile and editing behaviour.'
+  - 'Publish/rebuild only as separately authorized; verify actual Intranet route ID, not merely HTTP 200. Security-only push requested and completed; Intranet code remains separate and pending.'
+verification:
+  checks:
+    - 'All authored fields remain editable through SDK helpers.'
+    - 'No misleading functional HR tools, authentication or personalization claims.'
+    - 'No missing-resource links presented as functioning integrations.'
+    - 'Intranet hostname resolves the correct Home ID, site, document language and canonical.'
+    - 'Italy/Spain route, language-switcher and existing variant regressions pass.'
+    - 'Publication and public delivery reported separately from code/CMS changes.'
+changesApplied:
+  applicationCode: true
+  sitecoreItems: true
+  siteSettings: true
+  presentationSelection: false
+  publication: false
+  gitDelivery: 'Authorized; execution recorded in deliveryJournal.'
+# Earlier preparation results, retained as history; currentChecks above supersedes the build/delivery gate.
+results:
+  contentUpdatesVerified: 72
+  contentItems: 36
+  variantsCreatedAndVerified: 8
+  testsPassed: 537
+  testSuitesPassed: 48
+  typescript: 'passed'
+  browserChecks: 6
+  browserScope: 'Development-only fixture with explicit variant selection on a cloned Preview response; not CMS selection or production.'
+  build: 'After the separately authorized Next.js 16.4.6 patch: Preview build exits 0 with 39 static pages; 537 tests / 48 suites and TypeScript pass. Published Intranet discovery is still required for its live-content build.'
+  separateSecurityDelivery: 'eea04db pushed atomically to main and preview; dependency-only scope. Italy/Spain production SHA, 8 HTTP checks and 8 browser round trips verified. Intranet source/configuration not included.'
+  liveDiscovery: 'Intranet absent; publication pending.'
+  publicHostname: 'Still serves Italy Home at eea04db; employee hub not delivered.'
+  noLayoutOverwrite: true

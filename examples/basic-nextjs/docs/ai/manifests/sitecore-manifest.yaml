@@ -1,10 +1,81 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-04T10:10:55.592Z"
+lastUpdatedAt: "2026-12-04T13:17:32.001Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
-# rewrite their paths to Spain while keeping Global IDs: both sites coexist.
+# rewrite their paths to another site while keeping Global IDs: all sites coexist.
 siteAdaptations:
+  - siteName: "vargroup-intranet"
+    runtimeSiteName: "intranet"
+    siteCollection: "main"
+    homeId: "{F39CB4F3-FFEE-4D56-8B56-A7039E21F420}"
+    dataRoot: "/sitecore/content/main/vargroup-intranet/Data"
+    dataRootId: "{51D2F07B-7435-4B3E-9116-4E6F503BDBB2}"
+    languages: ["en", "it-IT"]
+    defaultLanguage: "it-IT"
+    status: "partial"
+    phase: "demo-runtime-implemented-content-publication-pending"
+    implementationStatus: "existing-site-adaptation-implemented"
+    updatedAt: "2026-12-04T13:17:32.001Z"
+    progress: "docs/ai/plans/vargroup-intranet-progress.md"
+    contentUpdates: 72
+    contentItemsUpdated: 36
+    codeVariantsAdded: 8
+    layoutChanged: false
+    published: false
+    codeDelivery: "Authorized main/preview delivery; execution and public SHA recorded in deliveryJournal."
+    deliveryJournal: "docs/ai/demos/vargroup-intranet/delivery/delivery.json"
+    buildStatus: "passed-published-live-33-static-pages"
+    demoRuntimeDefaults: "Explicit approved hostname when discovery is missing; only Home routes prerendered in that case. Employee variants applied to the ten retained legacy Home bindings, on a cloned layout, normal public mode only."
+    currentVerification: "549 tests / 49 suites, TypeScript, agent/component validation and 14 local HTTP checks pass; Intranet language switching and employee layout pass at 320/1440. Known unrelated Noticias initial-load hash issue remains."
+    remainingDeliveryAction: "Publish the existing Intranet site subtree and intended en/it-IT versions in Sitecore; live content still contains the original corporate copy. No publishing tool is available."
+    separateSecurityDelivery:
+      commit: "eea04db8c06be46920d7b387485435fd6223cb84"
+      nextVersion: "16.4.6"
+      branches: ["main", "preview"]
+      scope: "Dependencies and security record only; Intranet code/configuration and these pending records excluded."
+      productionVerified: true
+      record: "docs/ai/plans/vargroup-next-security.md"
+    hostname: "vargroup-intranet.vercel.app"
+    hostnameConfirmed: true
+    inspectedAt: "2026-12-04T12:05:19Z"
+    spec: "docs/ai/plans/vargroup-intranet-home.yaml"
+    evidence: "docs/ai/demos/vargroup-intranet/inspection/"
+    changesApplied: true
+    hostnameJournal: "docs/ai/demos/vargroup-intranet/hostname-journal.json"
+    hostnameChangedFields: ["HostName", "TargetHostName"]
+    variantJournal: "docs/ai/demos/vargroup-intranet/operations/variant-*.json"
+    variants:
+      - {component: "NavigationHeader", name: "Intranet", itemId: "{0493E1EA-D657-4056-A33F-412A542FBBDF}", status: "verified"}
+      - {component: "HeroBannerCarousel", name: "Intranet", itemId: "{83504DB4-888C-4E30-8B66-3661393C1388}", status: "verified"}
+      - {component: "RichTextBlock", name: "Intranet", itemId: "{17A75A43-2993-4304-80F4-C917A73659D6}", status: "verified"}
+      - {component: "CTABanner", name: "Intranet", itemId: "{F6A377BF-2D91-40C9-A0D6-0546746D7FE5}", status: "verified"}
+      - {component: "FeatureCardsGrid", name: "IntranetQuickLinks", itemId: "{037ED4A9-1220-4D30-9C28-13A7C49B527B}", status: "verified"}
+      - {component: "FeatureCardsGrid", name: "IntranetNews", itemId: "{8442F2FB-55C6-4806-A8E2-7DDCA57A1CA3}", status: "verified"}
+      - {component: "FeatureHighlight", name: "Intranet", itemId: "{47ECD7C0-28F3-4F4F-9F98-1C8E0AD38584}", status: "verified"}
+      - {component: "SiteFooter", name: "Intranet", itemId: "{557701A4-6631-4EF1-9BFA-F658D061B86D}", status: "verified"}
+    # Historical preparation checks below; current runtime/delivery state is recorded above.
+    verification:
+      passed:
+        - "Environment Markers absent."
+        - "Preview layouts resolve the Intranet Home in en and it-IT, with 8 main components and local Header/Footer."
+        - "All 10 direct datasource items and returned children resolve under the Intranet Data root; partial designs are local too."
+        - "Hostname change verified: only HostName and TargetHostName changed. Runtime SiteName, Home, language and POS preserved."
+        - "8 Variant Definitions created and verified; 72 content updates across 36 existing items verified in en/it-IT, with no unrequested field changes."
+        - "10 datasource referrer lookups report Intranet Home or its local partial designs. Existing items and membership retained."
+        - "Additive React exports implemented and SDK import maps regenerated. Intranet routing policy added; Italy/Spain settings retained."
+        - "537 tests / 48 suites passed; TypeScript passed; targeted lint has no errors (one existing Carousel warning)."
+        - "6 development-only browser checks pass at 320/768/1440 in en/it-IT: no overflow, clipped news links, broken anchors or page errors; all images loaded. Fixture selected variants on a cloned response, not in CMS."
+        - "Temporary review route removed and owned server stopped. Fresh Preview comparison confirms presentation, bindings, order and IDs unchanged in both languages."
+        - "Separate security patch eea04db pushed atomically to main/preview and verified publicly on Italy/Spain: 8 HTTP identity/language/canonical/build-SHA checks and 8 browser round trips pass."
+        - "After updating the original worktree to Next.js 16.4.6, the full Intranet Preview build exits 0 with 39 static pages; 537 tests / 48 suites and TypeScript pass. All 20 pending files survived the fast-forward unchanged before these record updates."
+      pending:
+        - "Select Intranet / IntranetQuickLinks / IntranetNews on the 10 existing components, checking both languages. API still fails with presentation_details / ARGUMENT_NULL (404); explicit version did not help. Root cause unproven; no guessed rename or layout XML overwrite."
+        - "Interactive Pages verification; manual selection guide in vargroup-intranet-progress.md. Code must be deployed before the editor can display the new variants."
+        - "Publication: live discovery still omits Intranet and live content remains corporate. Publish settings/content/variants as appropriate before a live-content build; the passing Preview build does not waive this gate."
+        - "Intranet code/configuration remains uncommitted and was not in the security-only push. Public vargroup-intranet.vercel.app still serves Italy Home at eea04db; verify actual Intranet identity after its separate delivery."
+        - "The broader npm audit still reports 29 affected dependency entries (24 moderate, 4 high, 1 critical), outside the bounded Next.js patch; global lint retains 22 existing errors and 18 warnings with no new errors."
+        - "Human review of Italian copy, English copy, image ALT and demo resource destinations."
   - siteName: "vargroup-spain"
     siteCollection: "main"
     siteId: "{0256320D-57EE-4BA0-A0A3-E8D8A03CBBE2}"
@@ -40,15 +111,15 @@ siteAdaptations:
         - "Live multisite verified from rendered context and route IDs: vargroup.vercel.app resolves main-website/Global Home; vargroup-es.vercel.app resolves vargroup-spain/Spain Home. Matching English headings were not a routing failure."
       pending:
         - "Pages manual step: remove the old Case Histories and normal-orientation Careers instances from Spain Home es-ES. English removal verified; MCP removal has no language parameter."
-        - "Deploy the locally verified language switcher. Country selection, hreflang and chapter-one shared content remain separate work."
+        - "Language switcher deployed and live-verified at e2536e5; interactive Pages remains pending. Country selection, hreflang and chapter-one shared content remain separate work."
         - "Publish updated site language settings and content, then redeploy. Live Spain still references the old hero datasource; new content delivery and visual/editor verification remain pending."
     localizedPaths:
       status: "partial"
       spec: "docs/ai/plans/vargroup-localized-paths.yaml"
       pilotItemId: "{22EF6BAA-ADA4-4357-8869-F7ED0867B942}"
       pilotPath: "/sitecore/content/main/vargroup-spain/Home/About"
-      implementationStatus: "verified-locally"
-      updatedAt: "2026-12-04T10:10:55.592Z"
+      implementationStatus: "production-verified"
+      updatedAt: "2026-12-04T11:44:37.025Z"
       authoringRepository: "FMC-ORG/vargroup"
       authoringBranch: "main"
       deploymentSourceConfirmedBy: "user"
@@ -63,30 +134,61 @@ siteAdaptations:
       serializationAudit: "Five existing footer fields absent from repo; old logo-only ComponentQuery. Six-file reconciliation proposed, awaiting approval. Deployment includes all modules as IAR; database overrides take precedence; no scsModules database-push post-action configured."
       patchEnabledInSource: true
       activationVerification: "Active XML validated; all 512 tests / 47 suites, production build retry, TypeScript, targeted lint/format and agents checks pass. Browser and 13 HTTP regressions rerun successfully. Existing component-validator review warnings remain."
-      patchRuntimeVerified: false
+      patchRuntimeVerified: true
+      patchRuntimeVerificationScope: "Observed URL generation and same-item/language route resolution in Preview and published Edge; merged XML configuration not inspected."
+      codeCommit: "e2536e596d6594ab9246068ef595c8766abfedde"
+      codePushVerified: "main and preview both point to e2536e5; atomic push verified."
+      frontendDeployed: true
+      frontendVerification: "After recovery redeploy, all eight production HTTP/language/canonical checks pass at e2536e5. Eight browser round trips pass across Italy Home, Spain Home, Noticias and busqueda at 1440/320 px, preserving the URL suffix present when switching. Noticias removes #content during initial page load before the selector is used; separate page behavior."
+      authoringDeploymentReportedCompleteBy: "user"
+      authoringRouteVerification: "Preview now generates /Noticias and /busqueda and resolves them to the correct es-ES item IDs."
+      publicationReportedBy: "user"
+      publishedRouteVerification: "Italy and Spain Home / and /en return 200; /Noticias, /busqueda, /en/Articles and /en/Search return 200 with correct languages and canonicals. All tested language round trips work. Earlier Noticias timeout expected a fragment that the page had already removed on initial load; not a failure of language navigation."
+      productionEvidence: "docs/ai/demos/vargroup-es/site-grouping-recovery-verification.json"
+      browserRecoveryEvidence: "docs/ai/demos/vargroup-es/market-recovery-browser.json"
+      siteGroupingIncident: "docs/ai/plans/vargroup-site-grouping-diagnosis.md"
+      siteGroupingCurrentState: "Recovery verified: original Italy grouping retained, duplicate absent, published SDK resolution correct, both public market sites restored after user redeploy. Intranet layouts resolve its own Home in both languages; public Intranet setup remains separate."
+      siteGroupingRecoveryStatus: "complete"
+      siteGroupingCurrentEvidence: "docs/ai/demos/vargroup-es/site-grouping-recovery-verification.json"
+      siteGroupingScreenCheck: "Earlier screenshots showed crossed property titles; user now reports correcting them. Root CMS display names remain distinct from Channels titles. Host consolidation is verified separately: original Italy grouping retained, copy absent. StartItem repair remains verified."
+      intranetStartItemRepair:
+        status: "complete"
+        approved: true
+        itemId: "{85632D4E-7840-4E29-AAEA-160A6633DF40}"
+        path: "/sitecore/content/main/vargroup-intranet/Settings/Site Grouping/main-website"
+        targetHomeId: "{F39CB4F3-FFEE-4D56-8B56-A7039E21F420}"
+        scope: "StartItem only; no moves, deletions, other fields or publication."
+        journal: "docs/ai/demos/vargroup-es/intranet-start-item-repair.json"
+        verifiedAt: "2026-12-04T11:09:27.722Z"
+        version: 1
+        verification: "At mutation read-back only StartItem changed; ID/path and other fields were preserved. Subsequent user publication verified through live Intranet layouts resolving its own Home in it-IT/en."
+        published: true
+        publicationVerifiedAt: "2026-12-04T11:34:31.185Z"
+      runtimeEvidence: "docs/ai/demos/vargroup-es/localized-paths-authoring-verification.json"
       contentChangesApplied: false
-      deployed: false
+      deployed: true
       verification: "Environment Markers absent; About read in both languages; preview/live ID-to-URL queries return /About. 78 targeted tests and all 512 tests / 47 suites pass; production build, TypeScript, targeted lint, formatting, XML/YAML and agents checks pass. 13 local HTTP checks validate status, language and canonicals; browser round trips at 320/768/1440 px on both markets and Spain About pass."
       evidence: "docs/ai/demos/vargroup-es/localized-paths-*"
-      pending: "Verify authoring deployment; pilot display names and publication coordinated separately; translated-path delivery, sitemap/redirects and real Pages verification. Footer serialization and automatic Display name generation explicitly excluded from this activation."
-      note: "User authorized source activation and atomic main/preview delivery, including Noticias/busqueda impact. No CMS, serialized-item or dependency changes. Runtime deployment verification and publication remain separate. Next.js 16.4.2 reports a security advisory; upgrade remains separate."
+      pending: "About Display names/publication, sitemap 404, legacy /Articles and /Search redirects, and real Pages verification. Investigate initial-load fragment removal on Noticias separately; language switching works. Public Intranet setup, footer serialization and automatic Display name workflow remain separate."
+      note: "Code remains e2536e5. The assistant changed only the approved Intranet StartItem. User corrected titles, consolidated Italy hosts, published and redeployed; recovery and localized language navigation are now verified. No additional assistant CMS or runtime code changes. Next.js security upgrade remains separate."
     languageSwitcher:
       status: "partial"
       spec: "docs/ai/plans/vargroup-language-switcher.yaml"
       rendering: "NavigationHeader.VarGroup"
       sitecoreChanges: false
-      implementationStatus: "verified-locally"
+      implementationStatus: "production-verified"
       verification: "26 switcher/availability tests; full suite 460 tests; production build, TypeScript, targeted lint and agents:check pass. Browser round trips at 320/768/1440 px on both markets and Spain About passed with no page errors or header overflow."
       evidence: "docs/ai/demos/vargroup-es/language-switcher-browser.json"
-      pending: "Deploy and verify against published content; interactive Pages check."
-      deployed: false
+      pending: "Interactive Pages check; About translated slugs and initial Noticias page fragment removal are separate pending work."
+      deployed: true
+      deploymentNote: "Production e2536e5 reverified after recovery; round trips pass for both Home pages, /Noticias ↔ /en/Articles and /busqueda ↔ /en/Search, using the current query/hash."
     languageRouting:
       status: "partial"
       spec: "docs/ai/plans/vargroup-language-routing.yaml"
       implementation: "Market-aware SDK locale proxy, per-market static generation, locale document layout and canonical URLs."
       verification: "32 targeted tests and all 434 repository tests pass; production build and TypeScript pass. Nine local production HTTP checks pass using preview content. All four Home site/language pairs exist on published-live Edge. Interactive Pages and deployed routing checks remain pending."
       deployed: true
-      deploymentNote: "Production responses verified at 61ea0ef; Global / is it-IT and Spain / is es-ES."
+      deploymentNote: "Italy/Intranet host conflict resolved after user consolidation, publication and redeploy. Production e2536e5 now returns 200 with correct languages/canonicals for both markets; eight live HTTP checks and eight browser round trips pass."
     assembly:
       status: "partial"
       journal: "docs/ai/demos/vargroup-es/assembly-state.json"
@@ -3273,6 +3375,10 @@ pageTemplates:
       - "2026-05-20: All 3 pendingManual items verified via get_component and get_allowed_comps_by_ph — datasource template, datasource location, and available renderings all confirmed."
 
 lookups:
+  - path: "/sitecore/content/main/vargroup-intranet/Data"
+    itemId: "{51D2F07B-7435-4B3E-9116-4E6F503BDBB2}"
+    lastReadAt: "2026-12-04T12:05:19Z"
+    note: "Verified Intranet Data root; tooling identity now targets vargroup-intranet. Keep runtime SiteName intranet distinct from the folder name."
   - path: "/sitecore/content/main/main-website/Data"
     itemId: "{E6C852B5-B70D-412C-B5C6-E6502842F74E}"
     lastReadAt: "2026-03-25T12:00:00Z"

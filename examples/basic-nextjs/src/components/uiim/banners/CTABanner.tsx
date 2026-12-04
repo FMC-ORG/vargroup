@@ -10,6 +10,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { intranetSection, intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
 
 interface CTABannerFields {
@@ -305,6 +306,45 @@ const LongArrow = () => (
     <path d="M0 9h26L19 2" />
   </svg>
 );
+
+/** Compact notices and help; no transactional or identity behaviour is implied. */
+export const Intranet = ({ fields, params, page }: CTABannerProps): JSX.Element => {
+  if (!fields) return <CTABannerDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  return (
+    <section
+      className={cn('component cta-banner bg-slate-50', params.styles)}
+      id={intranetSectionId(params)}
+    >
+      <div className={intranetSection}>
+        <div className="flex flex-col gap-5 border border-blue-100 bg-blue-50 p-5 md:flex-row md:items-center md:justify-between">
+          <div className="min-w-0 flex-1">
+            {(hasText(fields.Title?.value) || isEditing) && (
+              <Text field={fields.Title} tag="h2" className="text-lg font-semibold font-heading" />
+            )}
+            {(hasRichText(fields.Description?.value) || isEditing) && (
+              <ContentSdkRichText
+                field={fields.Description}
+                className="mt-2 text-sm leading-relaxed text-slate-700 [&_a]:underline"
+              />
+            )}
+            {isEditing && (
+              <SmartMedia field={fields.BackgroundImage} className="mt-3 max-h-24 w-auto" />
+            )}
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-4">
+            {(fields.PrimaryLink?.value?.href || isEditing) && (
+              <ContentSdkLink field={fields.PrimaryLink} className={intranetLink} />
+            )}
+            {(fields.SecondaryLink?.value?.href || isEditing) && (
+              <ContentSdkLink field={fields.SecondaryLink} className={intranetLink} />
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 /* ────────────────────────────────────────────
    VarGroup variant — dark navy band with a full-bleed photo/video and a

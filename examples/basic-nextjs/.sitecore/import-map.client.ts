@@ -11,7 +11,7 @@ import {
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import { cn } from '@/lib/utils';
 import { TypeaheadSearchBox } from '@/lib/search-ui/TypeaheadSearchBox';
-import { useEffect, useMemo, useRef, useState, Suspense, useCallback } from 'react';
+import { useEffect, useMemo, useRef, useState, Suspense, useCallback, useId } from 'react';
 import React from 'react';
 import Image from 'next/image';
 import { ImageOff, Search, X, ChevronDown, Menu, User } from 'lucide-react';
@@ -40,6 +40,7 @@ import { DICTIONARY_KEYS, DEFAULT_PAGE_SIZE as DEFAULT_PAGE_SIZE_d8a3a96ed689391
 import { hasText, hasRichText } from '@/lib/field-utils';
 import { Text, NextImage, Link, useSitecore, RichText, DateField, CdpHelper, withDatasourceCheck } from '@sitecore-content-sdk/nextjs';
 import Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 from 'next/link';
+import { intranetSectionId, intranetLink, intranetSection } from '@/lib/intranet-presentation';
 import { LanguageSwitcher } from '@/lib/language-navigation';
 import { getMarketPath } from '@/lib/markets';
 import { identity, event, pageView } from '@sitecore-content-sdk/events';
@@ -97,6 +98,7 @@ const importMap = [
       { name: 'useState', value: useState },
       { name: 'Suspense', value: Suspense },
       { name: 'useCallback', value: useCallback },
+      { name: 'useId', value: useId },
       { name: 'default', value: React },
     ]
   },
@@ -290,6 +292,14 @@ const importMap = [
     module: 'next/link',
     exports: [
       { name: 'default', value: Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 },
+    ]
+  },
+  {
+    module: '@/lib/intranet-presentation',
+    exports: [
+      { name: 'intranetSectionId', value: intranetSectionId },
+      { name: 'intranetLink', value: intranetLink },
+      { name: 'intranetSection', value: intranetSection },
     ]
   },
   {
