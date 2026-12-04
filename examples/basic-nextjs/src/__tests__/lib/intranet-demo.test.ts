@@ -89,6 +89,22 @@ it.each(['main-website', 'vargroup-spain'])(
   },
 );
 
+it.each([
+  [1, 'ba9602a9-1ae9-47da-af77-ba4965816dd6', 'Intranet'],
+  [4, 'bc322818-fffb-4364-9d49-b55e3bf5b3f3', 'IntranetQuickLinks'],
+  [5, 'c5884997-1a81-482b-b601-03e12f1890df', 'IntranetNews'],
+] as const)(
+  'keeps the employee presentation for dedicated datasource %s / %s',
+  (index, id, variant) => {
+    const source = page();
+    renderings(source)[index].dataSource = id;
+    const result = renderings(withIntranetPresentation(source))[index];
+    expect(result.dataSource).toBe(id);
+    expect(result.params?.FieldNames).toBe(variant);
+    expect(result.fields).toEqual(renderings(source)[index].fields);
+  },
+);
+
 it('does not change other Intranet pages', () => {
   const source = page();
   source.layout.sitecore.route!.itemId = 'another-page';

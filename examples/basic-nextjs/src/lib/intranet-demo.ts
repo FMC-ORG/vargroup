@@ -14,8 +14,8 @@ export function withIntranetSite<T extends { name: string }>(sites: readonly T[]
 const identity = (value?: string) => (value ?? '').replace(/[{}-]/g, '').toLowerCase();
 const homeId = identity('f39cb4f3-ffee-4d56-8b56-a7039e21f420');
 
-// Only the ten retained clone bindings receive the employee-demo defaults.
-// New components/datasources and explicit non-legacy variant choices are left alone.
+// Employee defaults for the retained content and the three dedicated Intranet collections.
+// Unrecognized datasources and explicit non-legacy variant choices are left alone.
 const defaults = new Map(
   [
     ['06b7e24c-b98e-4413-b9de-c62b217bc23f', 'NavigationHeader', 'VarGroup', 'Intranet'],
@@ -28,6 +28,9 @@ const defaults = new Map(
     ['b8035754-b668-4e2c-9897-920702b974e4', 'FeatureHighlight', 'VarGroupReversed', 'Intranet'],
     ['1d2bd52d-0f94-449e-bae0-d2fcb5ef0f65', 'CTABanner', 'VarGroup', 'Intranet'],
     ['d3be2397-f440-412f-870e-e87e6b43c40e', 'SiteFooter', 'VarGroup', 'Intranet'],
+    ['ba9602a9-1ae9-47da-af77-ba4965816dd6', 'HeroBannerCarousel', 'VarGroup', 'Intranet'],
+    ['bc322818-fffb-4364-9d49-b55e3bf5b3f3', 'FeatureCardsGrid', 'VarGroup', 'IntranetQuickLinks'],
+    ['c5884997-1a81-482b-b601-03e12f1890df', 'FeatureCardsGrid', 'VarGroup', 'IntranetNews'],
   ].map(([datasource, component, legacy, variant]) => [
     identity(datasource),
     { component, legacy, variant },

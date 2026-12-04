@@ -1,5 +1,5 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-04T13:17:32.001Z"
+lastUpdatedAt: "2026-12-04T14:13:57.058Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
@@ -16,8 +16,28 @@ siteAdaptations:
     status: "partial"
     phase: "demo-runtime-implemented-content-publication-pending"
     implementationStatus: "existing-site-adaptation-implemented"
-    updatedAt: "2026-12-04T13:17:32.001Z"
+    updatedAt: "2026-12-04T14:13:57.058Z"
     progress: "docs/ai/plans/vargroup-intranet-progress.md"
+    dedicatedDatasources:
+      status: partial
+      phase: "created-and-verified; CMS binding blocked"
+      verifiedAt: "2026-12-04T14:13:57.058Z"
+      createdItems: 22
+      fieldsVerifiedBothLanguages: true
+      childOrderingVerifiedBothLanguages: true
+      connected: false
+      published: false
+      bindingFailure: "set_component_datasource returned presentation_details ARGUMENT_NULL 404. Preview before/after confirms both layouts unchanged. No repeated mutation or layout reconstruction."
+      presentationCompatibility: "Three new datasource IDs added to the existing employee defaults; 32 targeted tests, TypeScript and targeted lint pass."
+      manualConnection: "Select each new datasource on its existing Home component in en/it-IT, then publish the Home and datasource descendants."
+      spec: "docs/ai/plans/vargroup-intranet-datasources.yaml"
+      journal: "docs/ai/demos/vargroup-intranet/datasources/"
+      originalsRetained: true
+      languages: ["en", "it-IT"]
+      items:
+        - {name: "Intranet - Employee Resources", path: "/sitecore/content/main/vargroup-intranet/Data/FeatureCardsGrids/Intranet - Employee Resources", itemId: "bc322818-fffb-4364-9d49-b55e3bf5b3f3", childCount: 11, status: "created-and-verified", childIds: ["e3323194-d196-44a5-877e-2a25ca67febe", "bcaf2225-046f-4865-9d88-0bfbc9f2fa14", "73c5531c-7894-4c07-9cd2-b4e6a0b6a972", "1179d9e3-b08f-4490-b22c-054e273694e1", "2ef02e5e-1d0f-49f9-9d7f-ff8f210d87f9", "657b3070-13c7-4b74-9b7b-5a3504258036", "2372e688-6b4d-4d74-a38e-58855af78150", "22102a35-75a3-4110-9c30-618fcc95c1ac", "2e3fc485-dc39-4ec3-899b-9325c4ddc3b2", "66cb8d6b-d135-4e66-a8e9-0eefc7943d68", "07df9478-305c-4916-bf94-2ad0c971f4cf"]}
+        - {name: "Intranet - Company News", path: "/sitecore/content/main/vargroup-intranet/Data/FeatureCardsGrids/Intranet - Company News", itemId: "c5884997-1a81-482b-b601-03e12f1890df", childCount: 4, status: "created-and-verified", childIds: ["607b8afa-65c2-4445-abff-06d84d0dc126", "b8290f25-bb93-4f02-80be-87dc90efb502", "d9aa4228-acce-43d9-9f1e-c4e3c7b4f015", "7ff6242b-22ac-4c5e-9a20-e6af75394b36"]}
+        - {name: "Intranet - Featured Announcements", path: "/sitecore/content/main/vargroup-intranet/Data/HeroBannerCarousels/Intranet - Featured Announcements", itemId: "ba9602a9-1ae9-47da-af77-ba4965816dd6", childCount: 4, status: "created-and-verified", childIds: ["edd574bc-e52e-45f0-81ec-a213bb71856c", "55330b0b-6aba-4df2-9de6-d7341d52ba3e", "00f7b064-6b25-4099-b56a-6d9bf1d123c2", "a94bba16-bb63-473e-a3d9-7b967309f6e2"]}
     contentUpdates: 72
     contentItemsUpdated: 36
     codeVariantsAdded: 8

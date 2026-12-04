@@ -1,5 +1,21 @@
 # Var Group employee-home adaptation
 
+## Dedicated Intranet datasources
+
+Created and verified **three independent datasources with 19 children**, in English and Italian, under the existing Intranet Data folders. Originals retained; templates, queries and components reused.
+
+| Existing Home section | New datasource                                          | Children |
+| --------------------- | ------------------------------------------------------- | -------- |
+| Resource cards        | `FeatureCardsGrids/Intranet - Employee Resources`       | 11       |
+| Internal news         | `FeatureCardsGrids/Intranet - Company News`             | 4        |
+| Featured briefing     | `HeroBannerCarousels/Intranet - Featured Announcements` | 4        |
+
+**Not connected yet:** the datasource setter returned `presentation_details / ARGUMENT_NULL` (404). Fresh Preview reads confirm both Home layouts are unchanged. No removal/re-add, complete-layout overwrite or repeated write was used. The existing Italian variant choices were already Intranet-specific before this attempt and were preserved.
+
+In Pages, select each of those three existing Home components and choose its new datasource, checking both `en` and `it-IT`. Keep the component order and other parameters. Then publish the Home and datasource descendants. The new IDs are supported by the existing frontend employee defaults, including English's retained `VarGroup` settings.
+
+All 44 language versions were verified by field values, and all six collection/language reads verified child IDs and sort order. Content is an independent copy of the already-authored demo employee material, not a live HR integration. Detailed IDs, operations and the failed binding/read-back are in `docs/ai/demos/vargroup-intranet/datasources/`; spec: `docs/ai/plans/vargroup-intranet-datasources.yaml`.
+
 ## Current demo delivery — 2026-12-04T13:37:46.239Z
 
 **Existing-site adaptation implemented; CMS content publication remains manual.** The guide is a reference, not a requirement to build a new platform. No login, private portal, HR integration or additional security work is included.

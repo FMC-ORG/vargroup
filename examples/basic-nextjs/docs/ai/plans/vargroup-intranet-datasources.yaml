@@ -1,0 +1,65 @@
+status: partial-binding-blocked
+createdItems: 22
+fieldsAndOrderVerified: true
+connected: false
+published: false
+result: docs/ai/demos/vargroup-intranet/datasources/result.json
+skills: [sitecore-create-list, sitecore-standards, sitecore-manifest]
+manifestStatus: new-datasource-items
+scope: Existing-site content only; reuse templates, renderings, queries and variants.
+siteCollection: main
+siteName: vargroup-intranet
+runtimeSiteName: intranet
+dataRoot: /sitecore/content/main/vargroup-intranet/Data
+projectTemplatesRoot: /sitecore/templates/Project/fmc-custom-demo
+projectFoldersRoot: /sitecore/templates/Project/fmc-custom-demo/Folders
+renderingParamsRoot: /sitecore/templates/Project/fmc-custom-demo/Rendering Parameters
+renderingsRoot: /sitecore/layout/Renderings/Project/fmc-custom-demo
+languages: [en, it-IT]
+pageId: f39cb4f3-ffee-4d56-8b56-a7039e21f420
+createTemplates: false
+createRenderings: false
+preserveOriginalDatasources: true
+preserveComponentInstancesAndOrder: true
+journal: docs/ai/demos/vargroup-intranet/datasources/
+datasources:
+  - key: resources
+    name: Intranet - Employee Resources
+    folder: FeatureCardsGrids
+    component: FeatureCardsGrid
+    variant: IntranetQuickLinks
+    childCount: 11
+    itemId: bc322818-fffb-4364-9d49-b55e3bf5b3f3
+    sourceId: bf817e72-4ce3-49b2-b862-b1775f267009
+    componentInstanceId: a5e1e4d1-51b2-4331-8965-9e4ed1b5902e
+  - key: news
+    name: Intranet - Company News
+    folder: FeatureCardsGrids
+    component: FeatureCardsGrid
+    variant: IntranetNews
+    childCount: 4
+    itemId: c5884997-1a81-482b-b601-03e12f1890df
+    sourceId: c9034a85-823b-4ce9-84f2-b08e46735e29
+    componentInstanceId: 3264292b-340c-4acc-a9d9-17595062705c
+  - key: announcements
+    name: Intranet - Featured Announcements
+    folder: HeroBannerCarousels
+    component: HeroBannerCarousel
+    variant: Intranet
+    childCount: 4
+    itemId: ba9602a9-1ae9-47da-af77-ba4965816dd6
+    sourceId: 897ed45d-f47c-4089-bd64-10a7ac09a0b5
+    componentInstanceId: 8699ecc3-24d7-4fa7-b019-32c66e97d4b5
+content:
+  strategy: Independent copies of the already-authored employee content, with meaningful English item names and Italian field versions.
+  ordering: Explicit child __Sortorder values 100, 200, ...; verify returned sequence.
+  links: Preserve the existing employee-demo section anchors; no real HR integration implied.
+  assets: Reuse existing image field XML and localized ALT; no new uploads.
+verification:
+  marker: Absent; read successfully after marketer sign-in.
+  presentationApi: get_components_on_page returns HTTP 500; set_component_datasource for resources/en returns presentation_details ARGUMENT_NULL 404. Both Preview layouts verified unchanged after that attempt. Remaining bindings were not attempted blindly.
+  nativeVariantsObserved: Before our binding attempt, Italian already selected Intranet/IntranetQuickLinks/IntranetNews on the three sections; English selected VarGroup. Those choices were preserved.
+  fieldVerification: All 22 items read back in en/it-IT; one stale Italian read reconciled by path without repeating the write.
+  childOrdering: All six parent/language queries confirm expected child IDs and explicit __Sortorder sequence.
+  code: Dedicated datasource IDs supported by the existing demo presentation defaults; no new component or template.
+  publication: Separate/manual; not implied by content creation or binding.
