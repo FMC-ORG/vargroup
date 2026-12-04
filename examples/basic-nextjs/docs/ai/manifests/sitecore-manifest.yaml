@@ -1,5 +1,5 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-03T16:23:41.044Z"
+lastUpdatedAt: "2026-12-04T10:10:55.592Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
@@ -42,6 +42,34 @@ siteAdaptations:
         - "Pages manual step: remove the old Case Histories and normal-orientation Careers instances from Spain Home es-ES. English removal verified; MCP removal has no language parameter."
         - "Deploy the locally verified language switcher. Country selection, hreflang and chapter-one shared content remain separate work."
         - "Publish updated site language settings and content, then redeploy. Live Spain still references the old hero datasource; new content delivery and visual/editor verification remain pending."
+    localizedPaths:
+      status: "partial"
+      spec: "docs/ai/plans/vargroup-localized-paths.yaml"
+      pilotItemId: "{22EF6BAA-ADA4-4357-8869-F7ED0867B942}"
+      pilotPath: "/sitecore/content/main/vargroup-spain/Home/About"
+      implementationStatus: "verified-locally"
+      updatedAt: "2026-12-04T10:10:55.592Z"
+      authoringRepository: "FMC-ORG/vargroup"
+      authoringBranch: "main"
+      deploymentSourceConfirmedBy: "user"
+      readinessAudit: "docs/ai/plans/vargroup-localized-paths-audit.md"
+      urlAudit: "Initial 09:33 audit: all 22 page/language combinations had displayName equal to item name. Pre-push recheck at 10:03 found new Spanish authoring values: Articles = Noticias, Search = busqueda; published values remain unchanged. About still uses About in both languages."
+      activationPushAuthorized: true
+      pushBranches: ["main", "preview"]
+      expandedUrlImpactConfirmed: true
+      activationHold: null
+      deliveryJournal: "docs/ai/demos/vargroup-es/localized-paths-delivery.json"
+      activationAuditEvidence: "docs/ai/demos/vargroup-es/localized-paths-activation-audit/url-audit.json"
+      serializationAudit: "Five existing footer fields absent from repo; old logo-only ComponentQuery. Six-file reconciliation proposed, awaiting approval. Deployment includes all modules as IAR; database overrides take precedence; no scsModules database-push post-action configured."
+      patchEnabledInSource: true
+      activationVerification: "Active XML validated; all 512 tests / 47 suites, production build retry, TypeScript, targeted lint/format and agents checks pass. Browser and 13 HTTP regressions rerun successfully. Existing component-validator review warnings remain."
+      patchRuntimeVerified: false
+      contentChangesApplied: false
+      deployed: false
+      verification: "Environment Markers absent; About read in both languages; preview/live ID-to-URL queries return /About. 78 targeted tests and all 512 tests / 47 suites pass; production build, TypeScript, targeted lint, formatting, XML/YAML and agents checks pass. 13 local HTTP checks validate status, language and canonicals; browser round trips at 320/768/1440 px on both markets and Spain About pass."
+      evidence: "docs/ai/demos/vargroup-es/localized-paths-*"
+      pending: "Verify authoring deployment; pilot display names and publication coordinated separately; translated-path delivery, sitemap/redirects and real Pages verification. Footer serialization and automatic Display name generation explicitly excluded from this activation."
+      note: "User authorized source activation and atomic main/preview delivery, including Noticias/busqueda impact. No CMS, serialized-item or dependency changes. Runtime deployment verification and publication remain separate. Next.js 16.4.2 reports a security advisory; upgrade remains separate."
     languageSwitcher:
       status: "partial"
       spec: "docs/ai/plans/vargroup-language-switcher.yaml"

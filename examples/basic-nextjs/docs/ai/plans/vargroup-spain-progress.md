@@ -164,6 +164,48 @@ language: additions have separate instance IDs in English and Spanish. After
 the manual step, reread both languages and expect nine main components each.
 `set_component_datasource.variantId` is NOT a presentation-variant selector.
 
+### Localized paths (verified locally; source activation approved)
+
+Spec: `vargroup-localized-paths.yaml`; activation checklist:
+`vargroup-localized-paths.md`.
+
+- Enabled the official Sitecore display-name configuration in source:
+  `authoring/platform/App_Config/Include/Project/VarGroup.LocalizedUrls.config`.
+  The user confirmed FMC-ORG/vargroup main as the authoring deployment source,
+  authorized main/preview pushes, and accepted the additional Spanish URL impact
+  from Articles=Noticias and Search=busqueda found in the pre-push audit.
+  Effective runtime configuration still needs deployment verification.
+- Pilot remains the existing Spain About item
+  `{22EF6BAA-ADA4-4357-8869-F7ED0867B942}`. Preview and live Edge currently return
+  `/About` for both es-ES and en. Proposed display names are `quienes-somos` and
+  `about-us`; no CMS field, item name, template or layout was changed.
+- Language navigation now resolves each language's URL by item ID, normalizing
+  compact Edge IDs and dashed layout IDs. It verifies the returned route resolves
+  to the same item, owning market and actual requested language. No title-derived
+  slug mapping or guessed same-path fallback. Failures disable alternate links.
+- Canonicals use the verified current-language URL, including when a legacy
+  item-name alias is requested. Lookup failure retains the rendered request URL.
+  Editing/preview/Design Library skip new URL lookups; interactive Pages remains
+  unverified. SDK static generation and sitemap handler are unchanged.
+- 78 targeted tests and **512 tests / 47 suites** pass. Production build,
+  TypeScript, targeted lint, formatting and agents checks pass. The metadata test
+  needed Jest aliases for the app's existing Sitecore module paths; no new
+  test dependency was installed.
+- 13 local production HTTP checks pass for status, language and canonical URLs.
+  Existing About URLs work; proposed translated paths correctly remain 404
+  until CMS activation. Chromium switches both markets at 320/768/1440 px and
+  Spain About with query/hash preserved, no header overflow and no page errors.
+  Evidence: `docs/ai/demos/vargroup-es/localized-paths-*`.
+- Next.js 16.4.2 stopped the initial build for a security-upgrade reminder; normal
+  retry passed. Upgrade recommended separately; dependency versions unchanged.
+- Source activation and main/preview code delivery are authorized. No content
+  publication, CMS edits, footer serialization, automatic Display name workflow
+  or redirect activation is included. Native translation did not translate Display
+  name in the user's test; pilot values will be set explicitly. After authoring
+  deployment/publication, verify translated routes, sitemap entries and 301 rules.
+  Delivery results go in `docs/ai/demos/vargroup-es/localized-paths-delivery.json`;
+  passing local tests does not establish that the translated routes are published.
+
 ### Later milestones / caveats
 
 - Locale routing is deployed at 61ea0ef. The language switcher is implemented

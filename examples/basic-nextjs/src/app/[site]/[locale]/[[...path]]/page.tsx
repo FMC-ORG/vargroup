@@ -15,6 +15,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { isIndexingAllowed } from 'lib/indexing';
 import { getPageLanguages } from 'src/lib/page-languages';
+import { getLocalizedPagePath } from 'src/lib/localized-page-path';
 
 type PageProps = {
   params: Promise<{
@@ -119,11 +120,13 @@ function toSdkMetadataFields(fields: Record<string, AuthoredField | undefined> |
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   const { path, site, locale } = await params;
   if (!isSupportedSiteLocale(site, locale)) notFound();
-  const canonicalUrl = getMarketCanonical(site, locale, path);
-
   // The same call as for rendering the page. Should be cached by default react behavior
   const page = await client.getPage(path ?? [], { site, locale });
   const route = page?.layout.sitecore.route;
+  const draft = await draftMode();
+  const localizedPath =
+    page && !draft.isEnabled ? await getLocalizedPagePath(page, locale, path ?? [], client) : null;
+  const canonicalUrl = route ? getMarketCanonical(site, locale, localizedPath ?? path) : undefined;
 
   return {
     ...getPageMetadata(

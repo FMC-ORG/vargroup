@@ -1,0 +1,101 @@
+# Routing extension: normalized from the component spec; no new rendering/model.
+siteCollection: main
+siteName: vargroup-spain
+status: partial
+skills: [sitecore-standards, sitecore-manifest]
+manifestStatus: updating
+project:
+  sitecoreJssPackage: '@sitecore-content-sdk/nextjs'
+  dataRoot: /sitecore/content/main/vargroup-spain/Data
+  renderingsRoot: /sitecore/layout/Renderings/Project/fmc-custom-demo
+  projectTemplatesRoot: /sitecore/templates/Project/fmc-custom-demo
+  projectFoldersRoot: /sitecore/templates/Project/fmc-custom-demo/Folders
+  renderingParamsRoot: /sitecore/templates/Project/fmc-custom-demo/Rendering Parameters
+component:
+  namePascal: NavigationHeader
+  kind: list
+  filePath: src/components/uiim/navigation/NavigationHeader.tsx
+  create: false
+  variants: [VarGroup]
+  action: extend-existing-server-side-language-navigation
+templates: { create: false }
+rendering: { create: false }
+headlessVariants: { create: false }
+pilot:
+  itemId: '{22EF6BAA-ADA4-4357-8869-F7ED0867B942}'
+  path: /sitecore/content/main/vargroup-spain/Home/About
+  itemName: About
+  languages:
+    es-ES:
+      { currentDisplayName: About, proposedDisplayName: quienes-somos, targetUrl: /quienes-somos }
+    en: { currentDisplayName: About, proposedDisplayName: about-us, targetUrl: /en/about-us }
+  contentChangesApplied: false
+implementation:
+  - Query Item.url.path and Item.url.siteName by stable page ID and requested language through the configured SDK client.
+  - Normalize braced/hyphenated layout IDs and compact Edge IDs.
+  - Verify the returned URL resolves to the same item, market and actual requested language.
+  - Switch languages using verified paths; no title-derived or hardcoded slug mapping.
+  - Use the verified current-language URL for canonical metadata; preserve the request URL if lookup fails.
+  - Preserve editing/preview/Design Library; no new URL lookups in those modes.
+  - Keep SDK static generation and sitemap integration; verify their published routes during activation.
+assumptions:
+  - Native display-name URL generation is the CMS source of truth.
+  - The default provider patch may affect both markets and other sites in the environment.
+  - Existing item names, content, templates and rendering instances remain unchanged.
+  - User authorized activating the patch in source and pushing main and preview; publication is coordinated separately.
+  - No footer serialization edits, automated Display name workflow or redirect activation in this code delivery.
+  - User confirmed the expanded Spanish URL impact (Articles=Noticias and Search=busqueda) before activation and push.
+configuration:
+  patch: authoring/platform/App_Config/Include/Project/VarGroup.LocalizedUrls.config
+  enabledInSource: true
+  runtimeVerified: false
+  source: https://developers.sitecore.com/learn/accelerate/sitecoreai/implementation/information-architecture/localization
+  deploymentSource:
+    repository: FMC-ORG/vargroup
+    branch: main
+    confirmedBy: user
+    confirmedAt: '2026-12-04'
+  readinessAudit: docs/ai/plans/vargroup-localized-paths-audit.md
+  codeDelivery:
+    authorized: true
+    branches: [main, preview]
+    status: source-enabled-delivery-verification-pending
+    expandedImpactConfirmed: true
+    authorizedAt: '2026-12-04T10:05:39Z'
+    journal: docs/ai/demos/vargroup-es/localized-paths-delivery.json
+    reason: User approved both branch pushes and the additional Spanish Articles/Search URL impact.
+    evidence: docs/ai/demos/vargroup-es/localized-paths-activation-audit/url-audit.json
+  deploymentBlockers:
+    - Verify effective URL-provider configuration after authoring deployment.
+    - Coordinate pilot display names, publication and rebuild separately.
+  deferred:
+    - Footer serialization reconciliation; not included in this activation.
+    - Automatic Display name generation; use explicit manual values for this pilot.
+verification:
+  passed:
+    - Environment Markers absent.
+    - Existing Spain About item read in en and es-ES.
+    - Preview and live Edge resolve both versions by item ID with URL /About and siteName vargroup-spain.
+    - Raw official cookbook confirms case-sensitive linkManager, urlBuilder and useDisplayName XML.
+    - Patch XML sets both documented settings; enabled in source after explicit approval. No serialized items or build configuration changed.
+    - 78 targeted tests and all 512 tests across 47 suites pass.
+    - Production build, TypeScript, targeted lint, formatting and agents checks pass.
+    - 13 local production HTTP checks pass for status, language, market and canonicals.
+    - Chromium round trips pass at 320, 768 and 1440 pixels for both markets, plus Spain About, query/hash and English logo retention.
+    - Existing About routes remain available; proposed translated slugs still return 404 before CMS activation.
+  pending:
+    - Source activation, branch pushes and expanded impact authorized. Runtime authoring configuration and delivery require separate verification.
+    - Set and verify pilot display names; deploy authoring configuration, publish and rebuild.
+    - After activation, verify translated paths, switching, canonicals, sitemap and legacy redirects.
+    - Interactive Sitecore Pages editing and preview.
+  evidenceRoot: docs/ai/demos/vargroup-es
+  evidence:
+    - localized-paths-build.log
+    - localized-paths-build-retry.log
+    - localized-paths-activation-build.log
+    - localized-paths-activation-build-retry.log
+    - localized-paths-http.json
+    - localized-paths-browser.json
+  warning: Next.js 16.4.2 reports a security advisory; normal build retry passes. No dependency upgrade included.
+  checkedAt: '2026-12-04T10:10:55.592Z'
+activationGuide: docs/ai/plans/vargroup-localized-paths.md
