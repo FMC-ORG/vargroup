@@ -1,10 +1,283 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-04T14:13:57.058Z"
+lastUpdatedAt: "2026-12-09T01:05:54.436Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
 # rewrite their paths to another site while keeping Global IDs: all sites coexist.
 siteAdaptations:
+  - siteName: main-website
+    siteCollection: main
+    task: digital-experience-service-page
+    status: partial
+    phase: created-and-verified-code-delivery-and-publication-pending
+    updatedAt: '2026-12-09T01:05:54.436Z'
+    pagePath: /sitecore/content/main/main-website/Home/Services/Digital_Experience
+    pageId: ae908e70-5f85-44d7-8316-156e21d1a873
+    parentPageId: 056f50ec-1cfa-4168-a8dc-2e4c23d91946
+    languages:
+      - en
+      - it-IT
+    spec: docs/ai/plans/vargroup-digital-experience.yaml
+    progress: docs/ai/plans/vargroup-digital-experience.md
+    journal: docs/ai/demos/vargroup-services/cms-state.json
+    published: false
+    codeDelivery: Authorized synchronized main/preview delivery; execution and remote/public SHA recorded in deliveryJournal.
+    deliveryJournal: docs/ai/demos/vargroup-services/delivery.json
+    renderingDeploymentVerification: recorded-separately-in-delivery-journal
+    existingSchemasAndQueriesUnchanged: true
+    corporateHeaderFooterReused: true
+    codeVariantsAdded: 6
+    variantDefinitionsCreated: 7
+    activeContentItems: 16
+    componentsPerLanguage: 8
+    parentOverviewComponentsPerLanguage: 1
+    verification:
+      authoringChecks: 15
+      tests: 573
+      suites: 50
+      previewBuildPages: 43
+      publishedContentBuildPages: 33
+      localHttpChecks: 10
+      localBrowserChecks: 8
+      responsiveWidths:
+        - 320
+        - 768
+        - 1440
+      typescript: passed
+      targetedLint: passed; existing Carousel hook-dependency warning only
+      agents: passed
+      componentValidation: passed
+      actualPagesInteraction: pending after rendering-host deployment
+    pageDataFolders:
+      - itemId: af577422-d979-4047-bc47-1f9a856cd8ba
+        path: /sitecore/content/main/main-website/Home/Services/Data
+        templateId: 1c82e550-ebcd-4e5d-8abd-d50d0809541e
+      - itemId: 848e7b7c-17b0-4fa2-a971-1e1b1435e360
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data
+        templateId: 1c82e550-ebcd-4e5d-8abd-d50d0809541e
+    variants:
+      - component: HeroBanner
+        name: VarGroupService
+        itemId: 3cf4bf05-8c3a-45e2-8d3c-822f106288c7
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/HeroBanner/VarGroupService
+      - component: RichTextBlock
+        name: VarGroupServiceIntro
+        itemId: bf26ffe4-e70c-4adc-b0cf-3fa70abd4657
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/RichTextBlock/VarGroupServiceIntro
+      - component: RichTextBlock
+        name: VarGroupServiceBand
+        itemId: 8dcf41bf-e5dd-438d-a42b-debf47ec3216
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/RichTextBlock/VarGroupServiceBand
+      - component: FeatureCardsGrid
+        name: VarGroupCapabilities
+        itemId: c9973b1e-7db8-47dc-8f04-5f7758648262
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/FeatureCardsGrid/VarGroupCapabilities
+      - component: FeatureCardsGrid
+        name: VarGroupCases
+        itemId: af762b00-33d4-4ee6-96ad-afec8f198482
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/FeatureCardsGrid/VarGroupCases
+      - component: CTABanner
+        name: VarGroupServiceStory
+        itemId: 8444ce6e-3082-4eb0-9520-afedc7bd81be
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/CTABanner/VarGroupServiceStory
+      - component: CTABanner
+        name: VarGroupServiceContact
+        itemId: bca49cd6-ce01-464f-a0a4-6bb973c80e02
+        path: /sitecore/content/main/main-website/Presentation/Headless Variants/CTABanner/VarGroupServiceContact
+    datasources:
+      - name: Digital Experience - hero
+        itemId: 9ba55e6c-90d0-487c-9302-ff29ec88d714
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_hero
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - intro
+        itemId: b7b53404-2acf-48fe-b31f-723fb06d0449
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_intro
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - capabilities
+        itemId: abb2a6b1-2c4e-4fa0-b539-bc65898b2918
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - story
+        itemId: b4f96766-8d15-436c-a4ac-da7647f9cd90
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_story
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - approach
+        itemId: 4696cc01-f9f6-4dd1-9547-c20e17265103
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_approach
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - execution
+        itemId: 096f4107-618d-449f-8818-ce82866216da
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_execution
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - projects
+        itemId: 0749f38c-8271-471c-b8ab-e8996086a177
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_projects
+        status: created-and-verified-en-it-IT
+      - name: Digital Experience - contact
+        itemId: 548c45eb-079b-4dca-85c2-2f1cc5920432
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_contact
+        status: created-and-verified-en-it-IT
+      - name: Services - Overview
+        itemId: 197526d2-43ad-4e81-ab95-4ee4c253a32c
+        path: /sitecore/content/main/main-website/Home/Services/Data/Services_-_Overview
+        status: created-and-verified-en-it-IT
+    children:
+      - name: capability-0
+        itemId: 5bcf760e-0b40-4d42-af06-7a50efce1677
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities/Global Market Strategy
+        status: created-and-verified-en-it-IT
+      - name: capability-1
+        itemId: c6fbd575-9a65-4dca-b692-4bf210f438f0
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities/Digital Strategy
+        status: created-and-verified-en-it-IT
+      - name: capability-2
+        itemId: a928e06a-406b-4893-b745-72c90879c29d
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities/Design and Creative Communications
+        status: created-and-verified-en-it-IT
+      - name: capability-3
+        itemId: 1fe99f49-8ca2-4c47-9ae0-69d2bca3140c
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities/Experience Technology
+        status: created-and-verified-en-it-IT
+      - name: capability-4
+        itemId: fea8116e-09b5-4190-8c53-60abe90b43b3
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities/Web and Performance Marketing
+        status: created-and-verified-en-it-IT
+      - name: capability-5
+        itemId: 14650442-1273-4f8c-b6c6-303b52e800f7
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities/Data Driven Intelligence
+        status: created-and-verified-en-it-IT
+      - name: sammontana
+        itemId: e12b479d-39c4-4e19-a431-d364d78a7797
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_projects/Sammontana
+        status: created-and-verified-en-it-IT
+    placements:
+      - name: Digital Experience - hero
+        language: en
+        instanceId: 459f5282-84f5-432e-8200-706191109d10
+        datasourceId: 9ba55e6c-90d0-487c-9302-ff29ec88d714
+        variant: VarGroupService
+      - name: Digital Experience - intro
+        language: en
+        instanceId: 29d2e4fc-e1d1-42f6-9834-21e4ad31a565
+        datasourceId: b7b53404-2acf-48fe-b31f-723fb06d0449
+        variant: VarGroupServiceIntro
+      - name: Digital Experience - capabilities
+        language: en
+        instanceId: 2fc15a66-0606-4f45-ac0f-5de7b10cea31
+        datasourceId: abb2a6b1-2c4e-4fa0-b539-bc65898b2918
+        variant: VarGroupCapabilities
+      - name: Digital Experience - story
+        language: en
+        instanceId: 82513574-3c8b-4a26-a7ef-f41fe78fd445
+        datasourceId: b4f96766-8d15-436c-a4ac-da7647f9cd90
+        variant: VarGroupServiceStory
+      - name: Digital Experience - approach
+        language: en
+        instanceId: 727a15ca-c862-42e9-a9b0-4a1b154a891b
+        datasourceId: 4696cc01-f9f6-4dd1-9547-c20e17265103
+        variant: VarGroupServiceBand
+      - name: Digital Experience - execution
+        language: en
+        instanceId: 84f49c66-7461-4720-a40a-787422258cd8
+        datasourceId: 096f4107-618d-449f-8818-ce82866216da
+        variant: VarGroupServiceBand
+      - name: Digital Experience - projects
+        language: en
+        instanceId: d36c9abb-0302-49c6-9013-e337bc3c47e5
+        datasourceId: 0749f38c-8271-471c-b8ab-e8996086a177
+        variant: VarGroupCases
+      - name: Digital Experience - contact
+        language: en
+        instanceId: b5a7bc66-9f9f-4eb5-bdc8-7cd449e1e0df
+        datasourceId: 548c45eb-079b-4dca-85c2-2f1cc5920432
+        variant: VarGroupServiceContact
+      - name: Services - Overview
+        language: en
+        instanceId: a056bb74-a5d9-4c16-a412-f5c8aa65c1df
+        datasourceId: 197526d2-43ad-4e81-ab95-4ee4c253a32c
+        variant: VarGroupService
+      - name: Digital Experience - hero - it
+        language: it-IT
+        instanceId: 9f22a719-5b81-4fbe-834e-1a73d9886bc8
+        datasourceId: 9ba55e6c-90d0-487c-9302-ff29ec88d714
+        variant: VarGroupService
+      - name: Digital Experience - intro - it
+        language: it-IT
+        instanceId: 266c2956-8d52-40aa-a700-893957c07040
+        datasourceId: b7b53404-2acf-48fe-b31f-723fb06d0449
+        variant: VarGroupServiceIntro
+      - name: Digital Experience - capabilities - it
+        language: it-IT
+        instanceId: 3a1f3a82-5965-4653-b352-25f1dc280560
+        datasourceId: abb2a6b1-2c4e-4fa0-b539-bc65898b2918
+        variant: VarGroupCapabilities
+      - name: Digital Experience - story - it
+        language: it-IT
+        instanceId: 47a926c8-6097-4d92-893a-5e6d00377ec1
+        datasourceId: b4f96766-8d15-436c-a4ac-da7647f9cd90
+        variant: VarGroupServiceStory
+      - name: Digital Experience - approach - it
+        language: it-IT
+        instanceId: f33ecb8e-b4fe-4086-b858-1ea345299a63
+        datasourceId: 4696cc01-f9f6-4dd1-9547-c20e17265103
+        variant: VarGroupServiceBand
+      - name: Digital Experience - execution - it
+        language: it-IT
+        instanceId: 6c342d4c-4be6-407f-99ef-2800f28023af
+        datasourceId: 096f4107-618d-449f-8818-ce82866216da
+        variant: VarGroupServiceBand
+      - name: Digital Experience - projects - it
+        language: it-IT
+        instanceId: 9d153046-6c71-42db-83fc-152537b2a438
+        datasourceId: 0749f38c-8271-471c-b8ab-e8996086a177
+        variant: VarGroupCases
+      - name: Digital Experience - contact - it
+        language: it-IT
+        instanceId: 48158413-b213-42b5-a7d0-be5ad6bb1f1a
+        datasourceId: 548c45eb-079b-4dca-85c2-2f1cc5920432
+        variant: VarGroupServiceContact
+      - name: Services - Overview - it
+        language: it-IT
+        instanceId: a2e0f94e-dc3a-4803-a975-81551d1526f4
+        datasourceId: 197526d2-43ad-4e81-ab95-4ee4c253a32c
+        variant: VarGroupService
+    retainedAutoDatasources:
+      - itemId: 8e9d05b9-9846-4436-8bc4-85bbf2132849
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: d9cb1fdd-970d-4a0c-b0e3-054cd538b612
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_intro_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: 7186f55d-e82c-4227-ba2e-6375276c48b9
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_capabilities_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: 293761bc-db51-43ba-86dd-39b21aeb92b6
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_story_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: 7c72eef6-399e-4469-8735-32e154f044ac
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_approach_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: cc835450-aa53-40e6-9285-1d4a37d0b375
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_execution_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: 0c4fc7dd-63a1-4876-b86b-a95e0744354d
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_projects_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: a3f74fef-49e3-4ea4-ae11-872bffe33b25
+        path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data/Digital_Experience_-_contact_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+      - itemId: 5dfac591-885a-435d-8df3-469ff2556bf5
+        path: /sitecore/content/main/main-website/Home/Services/Data/Services_-_Overview_-_it
+        reason: Automatically created by Italian add-component call; retained after rebinding to the bilingual datasource.
+    notes:
+      - >-
+        All existing variants and their relative ordering preserved; temporary first-variant selection restored after each placement. Final sortorder 0 verified on all seven new
+        definitions.
+      - No full layout XML writes, no personalization/AB workarounds, no existing component removals.
+      - 'The native add operation creates a datasource: nine Italian auto-created items remain, unused by these two layouts; no deletion was authorized.'
+      - >-
+        English Services index uses an authored /en/Services/Digital_Experience link because the native internal-link field omitted the English prefix. Italian retains its item
+        reference.
+      - Header links, Home content and all Spain/Intranet CMS content are unchanged. No serialized item, workflow, dependency or production configuration changes.
   - siteName: "vargroup-intranet"
     runtimeSiteName: "intranet"
     siteCollection: "main"
@@ -537,7 +810,7 @@ components:
     category: "Banners"
     status: "complete"
     createdAt: "2026-03-25T13:30:00Z"
-    updatedAt: "2026-03-25T13:30:00Z"
+    updatedAt: "2026-12-09T01:05:54.436Z"
 
     react:
       filePath: "src/components/uiim/banners/HeroBanner.tsx"
@@ -548,6 +821,7 @@ components:
         - "BackgroundImage"
         - "VideoBackground"
         - "Minimal"
+        - "VarGroupService"
 
     templates:
       datasource:
@@ -611,6 +885,7 @@ components:
         - { name: "BackgroundImage", itemId: "{948210B2-B8AF-47C1-A04F-E220071C0A63}" }
         - { name: "VideoBackground", itemId: "{96586509-EBD7-4642-A127-0C65AEE1BD99}" }
         - { name: "Minimal", itemId: "{FA46BF9A-3783-4615-B4E6-5F5B33A78B48}" }
+        - { name: "VarGroupService", itemId: "{3CF4BF05-8C3A-45E2-8D3C-822F106288C7}" }
 
     verification:
       checkedAt: "2026-03-25T13:30:00Z"
@@ -1357,7 +1632,7 @@ components:
     category: "Banners"
     status: "complete"
     createdAt: "2026-03-25T18:00:00Z"
-    updatedAt: "2026-03-25T18:00:00Z"
+    updatedAt: "2026-12-09T01:05:54.436Z"
 
     react:
       filePath: "src/components/uiim/banners/CTABanner.tsx"
@@ -1368,6 +1643,8 @@ components:
         - "Split"
         - "Minimal"
         - "VarGroup"
+        - "VarGroupServiceStory"
+        - "VarGroupServiceContact"
 
     templates:
       datasource:
@@ -1431,6 +1708,8 @@ components:
         - { name: "Split", itemId: "{9DBA839A-E0F8-47D2-AA8E-29EDA7CC68E6}" }
         - { name: "Minimal", itemId: "{E63EE25F-C889-4FE1-81B7-4611CF5969BE}" }
         - { name: "VarGroup", itemId: "{4ACAB354-F383-4EF2-8933-61A7CF90B88D}" }
+        - { name: "VarGroupServiceStory", itemId: "{8444CE6E-3082-4EB0-9520-AFEDC7BD81BE}" }
+        - { name: "VarGroupServiceContact", itemId: "{BCA49CD6-CE01-464F-A0A4-6BB973C80E02}" }
 
     verification:
       checkedAt: "2026-03-25T18:00:00Z"
@@ -1459,7 +1738,7 @@ components:
     category: "Cards"
     status: "complete"
     createdAt: "2026-03-25T18:30:00Z"
-    updatedAt: "2026-12-03T14:46:08.199Z"
+    updatedAt: "2026-12-09T01:05:54.436Z"
 
     react:
       filePath: "src/components/uiim/cards/FeatureCardsGrid.tsx"
@@ -1472,6 +1751,7 @@ components:
         - "VarGroup"
         - "VarGroupCases" # Registered in Spain only; see siteAdaptations.
         - "VarGroupNews" # Registered in Spain only; see siteAdaptations.
+        - "VarGroupCapabilities"
 
     templates:
       datasource:
@@ -1554,6 +1834,8 @@ components:
         - { name: "WithImages", itemId: "{0378DF47-C562-4BE1-8BA7-DFE429A2015A}" }
         - { name: "Carousel", itemId: "" }  # TODO: create in Sitecore
         - { name: "VarGroup", itemId: "{A77D59CE-CFC2-46EC-B283-307F5EFABEFC}" }
+        - { name: "VarGroupCapabilities", itemId: "{C9973B1E-7DB8-47DC-8F04-5F7758648262}" }
+        - { name: "VarGroupCases", itemId: "{AF762B00-33D4-4EE6-96AD-AFEC8F198482}" }
 
     verification:
       checkedAt: "2026-03-25T18:30:00Z"
@@ -2255,7 +2537,7 @@ components:
     category: "Content"
     status: "complete"
     createdAt: "2026-03-25T21:30:00Z"
-    updatedAt: "2026-03-25T21:30:00Z"
+    updatedAt: "2026-12-09T01:05:54.436Z"
 
     react:
       filePath: "src/components/uiim/content/RichTextBlock.tsx"
@@ -2265,6 +2547,8 @@ components:
         - "Centered"
         - "Narrow"
         - "VarGroup"
+        - "VarGroupServiceIntro"
+        - "VarGroupServiceBand"
 
     templates:
       datasource:
@@ -2324,6 +2608,8 @@ components:
         - { name: "Centered", itemId: "{61BF7CB2-B65C-4C85-902D-CFA95D0F429D}" }
         - { name: "Narrow", itemId: "{CCF0292C-9EE3-4BF8-A4F1-3FFA774CA133}" }
         - { name: "VarGroup", itemId: "{33FB9FBC-9556-4DBD-AF94-0417B3D1B493}" }
+        - { name: "VarGroupServiceIntro", itemId: "{BF26FFE4-E70C-4ADC-B0CF-3FA70ABD4657}" }
+        - { name: "VarGroupServiceBand", itemId: "{8DCF41BF-E5DD-438D-A42B-DEBF47EC3216}" }
 
     verification:
       checkedAt: "2026-03-25T21:30:00Z"

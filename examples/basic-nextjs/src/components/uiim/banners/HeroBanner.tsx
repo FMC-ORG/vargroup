@@ -291,6 +291,67 @@ export const VideoBackground = ({ fields, params, page }: HeroBannerProps): JSX.
   );
 };
 
+/** Corporate service cover. The discovery link remains an ordinary authored link. */
+export const VarGroupService = ({ fields, params, page }: HeroBannerProps): JSX.Element => {
+  if (!fields) return <HeroBannerDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  return (
+    <section
+      className={cn(
+        'component hero-banner relative isolate flex min-h-[600px] items-center justify-center bg-[var(--brand-dark)] text-white md:min-h-[660px]',
+        params.styles,
+      )}
+      id={params.RenderingIdentifier}
+    >
+      {(fields.HeroImage?.value?.src || isEditing) && (
+        <div className="absolute inset-0 -z-20 overflow-hidden">
+          <SmartMedia field={fields.HeroImage} fill sizes="100vw" className="object-cover" />
+        </div>
+      )}
+      <div className="absolute inset-0 -z-10 bg-black/45" />
+      <div className="mx-auto w-full max-w-3xl px-6 pb-44 pt-16 text-center">
+        {(hasText(fields.Title?.value) || isEditing) && (
+          <Text
+            field={fields.Title}
+            tag="h1"
+            className="text-4xl font-light leading-tight font-heading md:text-6xl"
+          />
+        )}
+        {(hasRichText(fields.Subtitle?.value) || isEditing) && (
+          <ContentSdkRichText
+            field={fields.Subtitle}
+            className="mx-auto mt-5 max-w-lg text-lg font-light leading-relaxed [&_p+p]:mt-3"
+          />
+        )}
+        {(fields.SecondaryLink?.value?.href || isEditing) && (
+          <ContentSdkLink
+            field={fields.SecondaryLink}
+            className="mt-6 inline-block underline underline-offset-4"
+          />
+        )}
+      </div>
+      {(fields.PrimaryLink?.value?.href || isEditing) && (
+        <div className="absolute bottom-0 right-6 h-32 w-[calc(100%-3rem)] max-w-[410px] bg-[var(--brand-primary)] md:right-16 md:h-36">
+          <ContentSdkLink
+            field={fields.PrimaryLink}
+            className="block h-full p-6 pr-14 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            className="pointer-events-none absolute bottom-6 right-6 h-7 w-7"
+          >
+            <path d="M12 2v19M5 14l7 7 7-7" />
+          </svg>
+        </div>
+      )}
+    </section>
+  );
+};
+
 /* ────────────────────────────────────────────
    Minimal — text-only, generous padding
    ──────────────────────────────────────────── */

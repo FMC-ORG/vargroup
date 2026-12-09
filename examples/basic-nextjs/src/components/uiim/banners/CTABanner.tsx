@@ -307,6 +307,90 @@ const LongArrow = () => (
   </svg>
 );
 
+const ServiceBanner = ({
+  fields,
+  params,
+  page,
+  story = false,
+}: CTABannerProps & { story?: boolean }): JSX.Element => {
+  if (!fields) return <CTABannerDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  return (
+    <section
+      className={cn(
+        'component cta-banner relative isolate px-6 md:px-16',
+        story
+          ? 'flex min-h-[600px] items-end bg-[var(--brand-dark)] pb-16 pt-56 text-white md:min-h-[660px] md:pb-20'
+          : 'bg-[var(--brand-bg,#fff)] py-24 text-[var(--brand-fg,#141414)] md:py-28',
+        params.styles,
+      )}
+      id={params.RenderingIdentifier}
+    >
+      {(fields.BackgroundImage?.value?.src || isEditing) && (
+        <div
+          className={cn(story ? 'absolute inset-0 -z-20 overflow-hidden' : 'mx-auto mb-6 max-w-xs')}
+        >
+          <SmartMedia
+            field={fields.BackgroundImage}
+            {...(story ? { fill: true, sizes: '100vw' } : {})}
+            className="object-cover"
+          />
+        </div>
+      )}
+      {story && (
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
+      )}
+      <div className={cn('mx-auto w-full', story ? 'max-w-[1600px]' : 'max-w-[800px] text-center')}>
+        {(hasText(fields.Title?.value) || isEditing) && (
+          <Text
+            field={fields.Title}
+            tag="h2"
+            className={cn(
+              'font-normal leading-tight font-heading',
+              story ? 'max-w-md text-2xl' : 'text-3xl md:text-[44px]',
+            )}
+          />
+        )}
+        {(hasRichText(fields.Description?.value) || isEditing) && (
+          <ContentSdkRichText
+            field={fields.Description}
+            className={cn(
+              'mt-5 text-lg leading-relaxed [&_p+p]:mt-4 [&_a]:underline',
+              story ? 'max-w-md' : 'mx-auto max-w-xl',
+            )}
+          />
+        )}
+        <div className={cn('flex flex-wrap gap-6', !story && 'justify-center')}>
+          {[fields.PrimaryLink, fields.SecondaryLink].map((link, index) =>
+            link?.value?.href || isEditing ? (
+              <span
+                key={index}
+                className={cn(
+                  'group mt-10 inline-flex items-center gap-4 text-sm',
+                  !story && 'text-[var(--brand-primary)]',
+                )}
+              >
+                <ContentSdkLink
+                  field={link}
+                  className="underline-offset-4 hover:underline focus-visible:underline"
+                />
+                <LongArrow />
+              </span>
+            ) : null,
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const VarGroupServiceStory = (props: CTABannerProps): JSX.Element => (
+  <ServiceBanner {...props} story />
+);
+export const VarGroupServiceContact = (props: CTABannerProps): JSX.Element => (
+  <ServiceBanner {...props} />
+);
+
 /** Compact notices and help; no transactional or identity behaviour is implied. */
 export const Intranet = ({ fields, params, page }: CTABannerProps): JSX.Element => {
   if (!fields) return <CTABannerDefaultComponent />;

@@ -486,6 +486,89 @@ const LongArrow = ({ className }: { className?: string }) => (
   </svg>
 );
 
+/** Native disclosures keep capability details keyboard-accessible without a modal.
+ * The final row overlaps the following photo band; editing removes that overlap.
+ */
+export const VarGroupCapabilities = ({
+  fields,
+  params,
+  page,
+}: FeatureCardsGridProps): JSX.Element => {
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <FeatureCardsGridDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  const cards = datasource.children?.results || [];
+  return (
+    <section
+      className={cn(
+        'component feature-cards-grid relative z-10 scroll-mt-24 px-6 md:px-16',
+        !isEditing && cards.length > 0 && '-mb-40',
+        params.styles,
+      )}
+      id={
+        params.RenderingIdentifier ||
+        (params.DynamicPlaceholderId
+          ? `service-capabilities-${params.DynamicPlaceholderId}`
+          : undefined)
+      }
+    >
+      <div className="mx-auto max-w-[1600px]">
+        <SectionHeader datasource={datasource} isEditing={isEditing} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card, index) => (
+            <Card
+              key={card.id}
+              className={cn(
+                'self-start gap-0 rounded-none border border-slate-400 bg-white p-0 text-[var(--brand-fg,#141414)] shadow-none',
+                index === 1 && 'lg:col-start-3',
+                index === 3 && 'lg:col-start-2',
+              )}
+            >
+              <details className="group" open={isEditing || undefined}>
+                <summary
+                  className="relative min-h-40 cursor-pointer list-none p-5 pb-12 text-base leading-snug focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)] [&::-webkit-details-marker]:hidden"
+                  onClick={(event) => {
+                    if (isEditing) event.preventDefault();
+                  }}
+                >
+                  <Text field={card.cardTitle?.jsonValue} tag="span" />
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    className="absolute bottom-5 right-5 h-6 w-6 text-[var(--brand-primary)] transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  >
+                    <path d="M12 3v18M3 12h18" />
+                  </svg>
+                </summary>
+                <CardContent className="space-y-4 px-5 pb-6 text-sm leading-relaxed">
+                  {(hasRichText(card.cardDescription?.jsonValue?.value) || isEditing) && (
+                    <ContentSdkRichText
+                      field={card.cardDescription?.jsonValue}
+                      className="[&_a]:underline [&_p+p]:mt-3"
+                    />
+                  )}
+                  {(card.cardImage?.jsonValue?.value?.src || isEditing) && (
+                    <ContentSdkImage field={card.cardImage?.jsonValue} className="h-auto w-full" />
+                  )}
+                  {(card.cardLink?.jsonValue?.value?.href || isEditing) && (
+                    <ContentSdkLink
+                      field={card.cardLink?.jsonValue}
+                      className="text-[var(--brand-primary)] underline underline-offset-4"
+                    />
+                  )}
+                </CardContent>
+              </details>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 /* Spain-specific variants reuse the existing card fields and ComponentQuery. */
 const SpainHeading = ({
   datasource,

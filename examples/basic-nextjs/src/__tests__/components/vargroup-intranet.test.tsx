@@ -72,8 +72,11 @@ const grid = {
 test.each([Header, Hero, Intro, Banner, Highlight, Footer, IntranetQuickLinks, IntranetNews])(
   '%p retains its datasource fallback',
   (Variant) => {
-    const props = { ...base, fields: undefined } as unknown as React.ComponentProps<typeof Variant>;
-    const view = render(<Variant {...props} />);
+    // This negative fixture deliberately omits the required datasource fields.
+    const FallbackVariant = Variant as unknown as React.ComponentType<
+      typeof base & { fields: undefined }
+    >;
+    const view = render(<FallbackVariant {...base} fields={undefined} />);
     expect(view.container.querySelector('.is-empty-hint')).not.toBeNull();
   },
 );

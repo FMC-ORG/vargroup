@@ -1,0 +1,122 @@
+# Incremental page adaptation; not a new-site build.
+status: created-and-verified-delivery-publication-pending
+siteCollection: main
+siteName: main-website
+environmentMarker: absent-verified
+manifestStatus: updating
+reference: https://www.vargroup.com/Services/Digital_Experience
+page:
+  path: /sitecore/content/main/main-website/Home/Services/Digital_Experience
+  itemId: ae908e70-5f85-44d7-8316-156e21d1a873
+  parentItemId: 056f50ec-1cfa-4168-a8dc-2e4c23d91946
+  template: Blank Page Template
+  templateId: cebd0936-6b37-42b5-b169-369bb1c3c06a
+  languages: [en, it-IT]
+  parent: Services
+  parentStrategy: Create a small Services index only because this route parent is absent.
+  sharedPresentation: Existing corporate header and footer; no edits to their content.
+project:
+  reactComponentRoot: src/components/uiim
+  shadcnImportBase: '@/components/ui'
+  componentMapPath: .sitecore/component-map.ts
+  sitecoreJssPackage: '@sitecore-content-sdk/nextjs'
+  usesTailwind: true
+  usesShadcn: true
+design:
+  references: [desktop-and-mobile-source-screenshots]
+  extractedLayout:
+    summary: Full-width photographic hero, restrained introduction, stepped capability cards overlapping a photo band, two blue editorial rows, project cards, white contact panel.
+    repeatedItems: true
+    responsiveViews: [320, 768, 1440]
+  assumptions:
+    - English source-inspired copy plus an Italian version; same route item identity.
+    - Hero video represented by its six-second still poster; no autoplay or new video player.
+    - Project and contact links may lead to the real corporate website; no simulated contact form.
+    - No changes to Spain, Intranet, existing Home content, schemas, ComponentQuery or serialized items.
+  openQuestions: []
+# Component entries follow the shared normalized spec; existing definitions are reused.
+components:
+  - component: { namePascal: HeroBanner, nameKebab: hero-banner, kind: simple, filePath: src/components/uiim/banners/HeroBanner.tsx }
+    templates: { parent: { create: false } }
+    rendering: { create: false, useComponentQuery: false }
+    renderingParamsTemplate: { create: false }
+    datasourceFolder: { create: true, path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data, createdBy: add_component_on_page }
+    headlessVariants:
+      containerPath: /sitecore/content/main/main-website/Presentation/Headless Variants/HeroBanner
+      create: true
+      variants: [VarGroupService]
+    react: { propsShape: default-jss, usesSitecoreJssHelpers: true, variants: [Default, VarGroupService] }
+  - component: { namePascal: RichTextBlock, nameKebab: rich-text-block, kind: simple, filePath: src/components/uiim/content/RichTextBlock.tsx }
+    templates: { parent: { create: false } }
+    rendering: { create: false, useComponentQuery: false }
+    renderingParamsTemplate: { create: false }
+    datasourceFolder: { create: true, path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data, createdBy: add_component_on_page }
+    headlessVariants:
+      containerPath: /sitecore/content/main/main-website/Presentation/Headless Variants/RichTextBlock
+      create: true
+      variants: [VarGroupServiceIntro, VarGroupServiceBand]
+    react: { propsShape: default-jss, usesSitecoreJssHelpers: true, variants: [Default, VarGroupServiceIntro, VarGroupServiceBand] }
+  - component: { namePascal: FeatureCardsGrid, nameKebab: feature-cards-grid, kind: list, filePath: src/components/uiim/cards/FeatureCardsGrid.tsx }
+    templates: { parent: { create: false }, child: { create: false } }
+    rendering: { create: false, useComponentQuery: true, componentQuery: 'unchanged; children(first: 20)' }
+    renderingParamsTemplate: { create: false }
+    datasourceFolder: { create: true, path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data, createdBy: add_component_on_page }
+    headlessVariants:
+      containerPath: /sitecore/content/main/main-website/Presentation/Headless Variants/FeatureCardsGrid
+      create: true
+      variants: [VarGroupCapabilities, VarGroupCases]
+    react: { propsShape: graphql-datasource, usesSitecoreJssHelpers: true, usesShadcn: true, variants: [Default, VarGroupCapabilities, VarGroupCases] }
+    notes: [VarGroupCases export already exists; add only its Global Variant Definition.]
+  - component: { namePascal: CTABanner, nameKebab: cta-banner, kind: simple, filePath: src/components/uiim/banners/CTABanner.tsx }
+    templates: { parent: { create: false } }
+    rendering: { create: false, useComponentQuery: false }
+    renderingParamsTemplate: { create: false }
+    datasourceFolder: { create: true, path: /sitecore/content/main/main-website/Home/Services/Digital_Experience/Data, createdBy: add_component_on_page }
+    headlessVariants:
+      containerPath: /sitecore/content/main/main-website/Presentation/Headless Variants/CTABanner
+      create: true
+      variants: [VarGroupServiceStory, VarGroupServiceContact]
+    react: { propsShape: default-jss, usesSitecoreJssHelpers: true, variants: [Default, VarGroupServiceStory, VarGroupServiceContact] }
+composition:
+  - { key: hero, component: HeroBanner, variant: VarGroupService }
+  - { key: intro, component: RichTextBlock, variant: VarGroupServiceIntro }
+  - { key: capabilities, component: FeatureCardsGrid, variant: VarGroupCapabilities, children: 6 }
+  - { key: story, component: CTABanner, variant: VarGroupServiceStory }
+  - { key: approach, component: RichTextBlock, variant: VarGroupServiceBand }
+  - { key: execution, component: RichTextBlock, variant: VarGroupServiceBand }
+  - { key: projects, component: FeatureCardsGrid, variant: VarGroupCases, children: 1 }
+  - { key: contact, component: CTABanner, variant: VarGroupServiceContact }
+mcp: { useMcp: true, server: marketer, planOnly: false }
+verification:
+  checks: [item-read-back, language-fields, layout-bindings-and-variants, responsive-preview, editable-empty-fields, keyboard-disclosures, typescript, focused-tests, build]
+  authoring: passed-15-checks
+  tests: { passed: 573, suites: 50 }
+  builds: { preview: passed-43-static-pages, publishedContent: passed-33-static-pages }
+  localHttp: { passed: 10 }
+  localBrowser: { passed: 8, widths: [320, 768, 1440] }
+  typescript: passed
+  targetedLint: passed-existing-carousel-warning-only
+  agents: passed
+  componentValidation: passed
+  published: false
+  codeDelivery: authorized-main-preview-see-delivery-journal
+  deliveryJournal: docs/ai/demos/vargroup-services/delivery.json
+  renderingDeploymentVerification: recorded-separately-in-delivery-journal
+  actualPagesInteraction: pending-after-deployment
+results:
+  activeContentItems: 16
+  activeDatasourceParents: 9
+  capabilityChildren: 6
+  projectChildren: 1
+  activeContentLanguages: [en, it-IT]
+  createdVariantDefinitions: 7
+  newReactVariants: 6
+  existingVariantReused: FeatureCardsGrid.VarGroupCases
+  retainedAutoDatasources: 9
+  progress: docs/ai/plans/vargroup-digital-experience.md
+  evidence: docs/ai/demos/vargroup-services/
+  notes:
+    - The native add operation creates page-local datasources. Italian placements were rebound to the bilingual originals; automatic Italian copies are retained, not deleted.
+    - Variant ordering restored after every addition; all seven new definitions read back with sortorder 0.
+    - No raw presentation XML writes, runtime presentation overrides or existing-page changes.
+    - English index CTA uses an authored locale-prefixed path; its native internal link omitted the English prefix. Italian retains the internal item reference.

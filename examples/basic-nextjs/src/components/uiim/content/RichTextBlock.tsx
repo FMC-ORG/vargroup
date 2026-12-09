@@ -136,6 +136,68 @@ export const Narrow = ({ fields, params, page }: RichTextBlockProps): JSX.Elemen
   );
 };
 
+/** Quiet service introduction, distinct from the large Home statement. */
+export const VarGroupServiceIntro = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+  if (!fields) return <RichTextBlockDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  return (
+    <section
+      className={cn(
+        'component rich-text-block bg-[var(--brand-bg,#fff)] px-6 py-20 md:py-24',
+        params.styles,
+      )}
+      id={params.RenderingIdentifier}
+    >
+      <div className="mx-auto max-w-[640px] text-center">
+        {(hasText(fields.Title?.value) || isEditing) && (
+          <Text
+            field={fields.Title}
+            tag="h2"
+            className="text-2xl font-normal leading-snug font-heading md:text-[28px]"
+          />
+        )}
+        {(hasRichText(fields.Body?.value) || isEditing) && (
+          <ContentSdkRichText
+            field={fields.Body}
+            className="mt-5 text-base leading-relaxed [&_a]:text-[var(--brand-primary)] [&_a]:underline [&_p+p]:mt-4"
+          />
+        )}
+      </div>
+    </section>
+  );
+};
+
+/** Repeated blue editorial rows: heading left, long-form copy right. */
+export const VarGroupServiceBand = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+  if (!fields) return <RichTextBlockDefaultComponent />;
+  const isEditing = page?.mode?.isEditing;
+  return (
+    <section
+      className={cn(
+        'component rich-text-block bg-[var(--brand-primary)] px-6 py-12 text-[var(--brand-primary-foreground,#fff)] md:px-16 md:py-14',
+        params.styles,
+      )}
+      id={params.RenderingIdentifier}
+    >
+      <div className="mx-auto grid max-w-[1050px] gap-6 md:grid-cols-[1fr_2fr] md:gap-16">
+        {(hasText(fields.Title?.value) || isEditing) && (
+          <Text
+            field={fields.Title}
+            tag="h2"
+            className="text-xl font-normal leading-snug font-heading md:text-2xl"
+          />
+        )}
+        {(hasRichText(fields.Body?.value) || isEditing) && (
+          <ContentSdkRichText
+            field={fields.Body}
+            className="text-base leading-relaxed [&_a]:underline [&_p+p]:mt-5"
+          />
+        )}
+      </div>
+    </section>
+  );
+};
+
 /** A short, editable internal communication rather than a marketing statement. */
 export const Intranet = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
   if (!fields) return <RichTextBlockDefaultComponent />;
