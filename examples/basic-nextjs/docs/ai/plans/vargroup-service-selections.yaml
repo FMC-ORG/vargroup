@@ -1,0 +1,94 @@
+status: content-verified-publication-and-editor-checks-pending
+siteCollection: main
+siteName: main-website
+languages: [en, it-IT]
+category: Cards
+project:
+  reactComponentRoot: src/components/uiim
+  sitecoreJssPackage: '@sitecore-content-sdk/nextjs'
+component:
+  namePascal: FeatureCardsGrid
+  nameKebab: feature-cards-grid
+  kind: list
+  filePath: src/components/uiim/cards/FeatureCardsGrid.tsx
+  operation: Existing reference-list content expansion, not a new rendering
+skills: [sitecore-create-list, sitecore-standards, sitecore-manifest]
+design:
+  references: ['https://www.vargroup.com/']
+  assumptions:
+    - Nine additional Service records, reusing the existing Digital Experience record unchanged.
+    - Three editorial demo selections; these group labels are not official Var Group taxonomy.
+    - English summaries adapted from official service pages and Italian translations authored separately.
+    - Images from the corresponding official service pages, imported into Content Hub.
+    - New cards link to verified official pages, not nonexistent local detail routes.
+    - Do not promise an Italian destination when the official URL serves English.
+    - Data Science is shared by two selections; no duplicate cards under datasource parents.
+    - No existing page placement or datasource is changed; authors choose a new datasource explicitly.
+context: { usesRouteFields: false }
+templates:
+  parent:
+    create: false
+    path: /sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid
+    fields: [Title, Description, SelectedServices]
+  child:
+    create: false
+    path: /sitecore/templates/Project/fmc-custom-demo/Data/Service
+    fields: [CardTitle, CardDescription, CardImage, CardLink]
+    note: References to catalog items, not datasource child items. Detail-block fields remain blank for new cards.
+folderTemplate: { create: false }
+datasourceFolder:
+  create: false
+  path: /sitecore/content/main/main-website/Data/FeatureCardsGrids
+catalogFolder: /sitecore/content/main/main-website/Data/Services
+renderingParamsTemplate: { create: false }
+headlessVariants: { create: false }
+availableRenderings: { register: false }
+rendering:
+  create: false
+  path: /sitecore/layout/Renderings/Project/fmc-custom-demo/Cards/FeatureCardsGrid
+  componentName: FeatureCardsGrid
+  datasourceRequired: true
+  useComponentQuery: true
+  queryChange: None in this expansion; retain verified pilot query.
+react:
+  propsShape: graphql-datasource
+  variants: existing-unchanged
+  usesSitecoreJssHelpers: true
+selections:
+  - name: Services - Experience and Business
+    services: [Digital Experience, Business Applications, Multimedia Workspace, Data Science]
+  - name: Services - Technology and Operations
+    services: [Digital Evolution, Cyber Security, Digital as a Service]
+  - name: Services - Data and Innovation
+    services: [Data Science, Industrial Digital Twin, Industry Solutions, Sustainability Solutions]
+verification:
+  checks:
+    - Environment markers absent; parent paths and existing items read before writes.
+    - Every new item and language version read back; complete fields and zero child cards.
+    - Real ComponentQuery resolves all references in authored order in both languages.
+    - Shared Data Science item identity appears in both selections.
+    - Image URLs resolve and match source service; official links respond successfully.
+    - Original index and detail presentation and existing content are preserved.
+    - Preview component rendering and responsive checks; no claim of actual Pages inline-editing approval.
+delivery:
+  commitAndSynchronizedPushAuthorized: true
+  branches: [main, preview]
+  gitAndDeploymentJournal: docs/ai/demos/vargroup-services/catalog/delivery.json
+  published: false
+  serializationChanged: false
+results:
+  newServices: 9
+  reusedServices: 1
+  newDatasources: 3
+  languageVersionsReadBack: 24
+  childCopies: 0
+  previewQueries: 6
+  verifiedImages: 9
+  verifiedOfficialSourcePages: 18
+  preservationChecks: 9
+  tests: { passed: 593, suites: 51 }
+  builds: { preview: 44, publishedContext: 33 }
+  existingPageRegression: { http: 10, browser: 12 }
+  newSelectionsPlaced: false
+  actualPagesInlineEditing: pending
+mcp: { useMcp: true, planOnly: false }

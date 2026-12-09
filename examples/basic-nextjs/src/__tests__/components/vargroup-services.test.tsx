@@ -8,6 +8,7 @@ import {
   VarGroupServiceBand as Band,
 } from '@/components/uiim/content/RichTextBlock';
 import { VarGroupCapabilities as Capabilities } from '@/components/uiim/cards/FeatureCardsGrid';
+import * as GridVariants from '@/components/uiim/cards/FeatureCardsGrid';
 import {
   VarGroupServiceStory as Story,
   VarGroupServiceContact as Contact,
@@ -177,6 +178,42 @@ test('an empty capability collection neither overlaps the next section nor inven
   const view = render(<Capabilities {...grid(false, 0)} />);
   expect(view.container.querySelector('details')).toBeNull();
   expect(view.container.querySelector('section')).not.toHaveClass('-mb-40');
+});
+
+test.each(Object.entries(GridVariants))(
+  '%s renders catalog references instead of child copies',
+  (_, Variant) => {
+    const props = grid(false, 1);
+    const datasource = props.fields.data.datasource;
+    const target = {
+      ...datasource.children.results[0],
+      id: 'service-id',
+      cardTitle: field('Catalog service'),
+    };
+    datasource.selectedServices = { value: '{SERVICE-ID}', targetItems: [target] };
+    const view = render(<Variant {...props} />);
+    expect(view.getAllByText('Catalog service').length).toBeGreaterThan(0);
+    expect(view.queryByText('Capability 1')).toBeNull();
+  },
+);
+
+test('a selected blank catalog field remains editable', () => {
+  const props = grid(true, 0);
+  props.fields.data.datasource.selectedServices = {
+    value: 'blank',
+    targetItems: [
+      {
+        id: 'blank',
+        cardTitle: field(''),
+        cardDescription: field(''),
+        cardImage: field({}),
+        cardLink: field({}),
+      },
+    ],
+  };
+  const view = render(<Capabilities {...props} />);
+  expect(view.container.querySelector('details [data-sdk-text]')).not.toBeNull();
+  expect(view.container.querySelector('details [data-sdk-rich]')).not.toBeNull();
 });
 
 test('missing capability datasource keeps the standard fallback', () => {

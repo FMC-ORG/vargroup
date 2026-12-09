@@ -15,6 +15,7 @@ import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
 import { intranetSection, intranetSectionId, intranetLink } from '@/lib/intranet-presentation';
 import { Card, CardContent } from '@/components/ui/card';
+import { getFeatureCards } from '@/lib/feature-card-selection';
 
 interface FeatureCardItemFields {
   id: string;
@@ -27,6 +28,10 @@ interface FeatureCardItemFields {
 interface FeatureCardsGridDatasource {
   title: { jsonValue: Field<string> };
   description: { jsonValue: Field<string> };
+  selectedServices?: {
+    value?: string | null;
+    targetItems?: (FeatureCardItemFields | null)[] | null;
+  } | null;
   children: {
     results: FeatureCardItemFields[];
   };
@@ -87,7 +92,7 @@ export const Default = ({ fields, params, page }: FeatureCardsGridProps): JSX.El
   const isEditing = page?.mode?.isEditing;
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
-  const cards = datasource.children?.results || [];
+  const cards = getFeatureCards(datasource);
 
   return (
     <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>
@@ -154,7 +159,7 @@ export const TwoColumn = ({ fields, params, page }: FeatureCardsGridProps): JSX.
   const isEditing = page?.mode?.isEditing;
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
-  const cards = datasource.children?.results || [];
+  const cards = getFeatureCards(datasource);
 
   return (
     <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>
@@ -221,7 +226,7 @@ export const WithImages = ({ fields, params, page }: FeatureCardsGridProps): JSX
   const isEditing = page?.mode?.isEditing;
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
-  const cards = datasource.children?.results || [];
+  const cards = getFeatureCards(datasource);
 
   return (
     <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>
@@ -292,7 +297,7 @@ export const Carousel = ({ fields, params, page }: FeatureCardsGridProps): JSX.E
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
   const datasource = fields?.data?.datasource;
-  const cards = datasource?.children?.results || [];
+  const cards = getFeatureCards(datasource);
 
   // How many cards visible at once per breakpoint
   const VISIBLE = { sm: 1, md: 2, lg: 4 };
@@ -497,7 +502,7 @@ export const VarGroupCapabilities = ({
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
   const isEditing = page?.mode?.isEditing;
-  const cards = datasource.children?.results || [];
+  const cards = getFeatureCards(datasource);
   return (
     <section
       className={cn(
@@ -623,7 +628,7 @@ const IntranetCards = ({
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
   const isEditing = page?.mode?.isEditing;
-  const cards = datasource.children?.results || [];
+  const cards = getFeatureCards(datasource);
   return (
     <section
       className={cn('component feature-cards-grid bg-slate-50', params.styles)}
@@ -715,7 +720,7 @@ export const VarGroupCases = ({ fields, params, page }: FeatureCardsGridProps): 
         <div className="mx-auto max-w-[1600px]">
           <SpainHeading datasource={datasource} isEditing={isEditing} />
           <div className="grid gap-2 md:grid-cols-[5fr_7fr]">
-            {(datasource.children?.results || []).map((card) => {
+            {getFeatureCards(datasource).map((card) => {
               const hasImage = !!card.cardImage?.jsonValue?.value?.src;
               return (
                 <article
@@ -782,7 +787,7 @@ export const VarGroupNews = ({ fields, params, page }: FeatureCardsGridProps): J
         <div className="mx-auto max-w-[1600px]">
           <SpainHeading datasource={datasource} isEditing={isEditing} />
           <div className="grid gap-px bg-[var(--brand-border,#c8c8c8)] p-px md:grid-cols-2 lg:grid-cols-4">
-            {(datasource.children?.results || []).map((card, i) => {
+            {getFeatureCards(datasource).map((card, i) => {
               const hasImage = !!card.cardImage?.jsonValue?.value?.src;
               return (
                 <article
@@ -851,7 +856,7 @@ export const VarGroup = ({ fields, params, page }: FeatureCardsGridProps): JSX.E
   const isEditing = page?.mode?.isEditing;
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
-  const cards = datasource.children?.results || [];
+  const cards = getFeatureCards(datasource);
   const withImages = cards.some((card) => card.cardImage?.jsonValue?.value?.src);
   const hasHeader =
     hasText(datasource.title?.jsonValue?.value) ||

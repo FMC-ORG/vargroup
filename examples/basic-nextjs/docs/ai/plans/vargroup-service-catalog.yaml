@@ -1,0 +1,126 @@
+siteCollection: main
+siteName: main-website
+status: partial-editor-checks-publication-pending
+progress: docs/ai/plans/vargroup-service-catalog.md
+skills: [sitecore-create-list, sitecore-standards, sitecore-manifest]
+category: Cards
+project:
+  reactComponentRoot: src/components/uiim
+  componentMapPath: .sitecore/component-map.ts
+  sitecoreJssPackage: '@sitecore-content-sdk/nextjs'
+component:
+  namePascal: FeatureCardsGrid
+  kind: list
+  filePath: src/components/uiim/cards/FeatureCardsGrid.tsx
+  componentMapKey: FeatureCardsGrid
+  existing: true
+  change: Optional ordered references, preserving existing child-card behavior.
+design:
+  assumptions:
+    - Pilot limited to Global, en and it-IT; no Spain/Intranet content changes.
+    - Preserve Digital Experience identity, eight component instances, bindings, content and presentation.
+    - Catalog references existing detail blocks without moving or copying them.
+    - Contact CTA stays local; catalog does not take control of contact content.
+    - No publishing, automatic Git delivery or serialized-item edits in this task.
+  openQuestions: []
+context:
+  usesRouteFields: false
+  routeTemplateName: ''
+templates:
+  parent:
+    create: false
+    path: /sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid
+    sectionName: Data
+    fields:
+      - name: SelectedServices
+        type: Multilist
+        source: /sitecore/content/main/main-website/Data/Services
+        optional: true
+        behavior: Nonempty selection takes precedence. Empty selection shows existing child cards. A selection-only datasource has no child cards.
+  child:
+    create: false
+    note: Referenced catalog items, not new children beneath each list datasource.
+  service:
+    create: true
+    path: /sitecore/templates/Project/fmc-custom-demo/Data/Service
+    baseTemplates:
+      - '{1930BBEB-7805-471A-A3BE-4858AC7CF696}'
+      - '{44A022DB-56D3-419A-B43B-E27E4D8E9C41}'
+      - '{E2014BDC-3AF2-4ADD-A731-86E873EBF24C}'
+    inheritedFields: [CardTitle, CardDescription, CardImage, CardLink]
+    sectionName: Service Content
+    fields:
+      - { name: HeroContent, type: Droptree }
+      - { name: IntroContent, type: Droptree }
+      - { name: CapabilitiesContent, type: Droptree }
+      - { name: StoryContent, type: Droptree }
+      - { name: ApproachContent, type: Droptree }
+      - { name: ExecutionContent, type: Droptree }
+      - { name: ProjectsContent, type: Droptree }
+    standardValues:
+      create: true
+      defaults: { CardTitle: '$name' }
+folderTemplate:
+  create: true
+  path: /sitecore/templates/Project/fmc-custom-demo/Folders/Service Catalog Folder
+  standardValues: { create: true, masters: [Service] }
+datasourceFolder:
+  create: true
+  path: /sitecore/content/main/main-website/Data/Services
+  insertOptions: [Service]
+  exampleItem:
+    create: true
+    name: Digital Experience
+    note: Card summary/media from existing service content; detail block IDs retained as references.
+renderingParamsTemplate: { create: false }
+headlessVariants: { create: false }
+availableRenderings: { register: false }
+rendering:
+  create: false
+  path: /sitecore/layout/Renderings/Project/fmc-custom-demo/Cards/FeatureCardsGrid
+  componentName: FeatureCardsGrid
+  datasourceRequired: true
+  datasourceTemplatePath: /sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid
+  useComponentQuery: true
+  queryChange: Added SelectedServices.value and MultilistField targetItems with generic field accessors; preserved children(first:20) and existing aliases. Actual Preview query and selected/legacy results verified.
+react:
+  propsShape: graphql-datasource
+  usesSitecoreJssHelpers: true
+  usesShadcn: true
+  usesTailwind: true
+  variants: existing-unchanged
+pilot:
+  indexPath: /sitecore/content/main/main-website/Home/Services
+  indexId: '{056F50EC-1CFA-4168-A8DC-2E4C23D91946}'
+  detailPath: /sitecore/content/main/main-website/Home/Services/Digital_Experience
+  detailId: '{AE908E70-5F85-44D7-8316-156E21D1A873}'
+  indexChange: Append one FeatureCardsGrid in each language, selected service reference only, keeping overview hero.
+  detailChange: None; catalog points to the same seven content-block datasources already used by the page.
+  deferred: A service-page template with one selector automatically wiring all detail sections. Not claimed by this pilot.
+verification:
+  checks:
+    - Environment marker absent; initial authoring snapshots before writes.
+    - Creates and updates read back, including bases, SVs, types, sources and insert options.
+    - Ordered references render SDK fields, not copies or raw values; untranslated/missing references handled safely.
+    - Legacy lists, capabilities, cases, news, Intranet and carousel still read existing children when no selection exists.
+    - Detail layouts identical before/after in both languages; index preserves existing instances and parameters.
+    - Preview-backed build, unit tests, targeted lint, types and responsive browser checks.
+results:
+  serviceItemId: '{E35C9E2C-224F-4E04-9C30-89A9BEBF79BB}'
+  selectionDatasourceId: '{43D8814F-3DA8-418C-AC7F-81DCA7802298}'
+  selectedServices: 1
+  childCards: 0
+  detailComponentsUnchangedPerLanguage: 8
+  tests: { suites: 51, passed: 593 }
+  builds: { preview: 44, publishedContext: 33 }
+  localHttp: 10
+  localBrowser: 12
+  authoringChecks: 9
+  nativeIndexVariant: WithImages
+  requiredIndexVariant: WithImages
+  visualApproval: passed-local-preview-both-languages
+  withImagesAuthoringChecks: 4
+  footerOverlap: none-at-tested-widths
+  published: false
+  gitAndDeploymentJournal: docs/ai/demos/vargroup-services/catalog/delivery.json
+mcp: { useMcp: true, planOnly: false }

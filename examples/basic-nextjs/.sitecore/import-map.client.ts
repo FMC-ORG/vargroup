@@ -44,6 +44,7 @@ import { intranetSectionId, intranetLink, intranetSection } from '@/lib/intranet
 import { LanguageSwitcher } from '@/lib/language-navigation';
 import { getMarketPath } from '@/lib/markets';
 import { identity, event, pageView } from '@sitecore-content-sdk/events';
+import { getFeatureCards } from '@/lib/feature-card-selection';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
 import { cn as cn_b4c06b3218abd6b3fb46a1f6d67407cec902c758 } from 'lib/utils';
 import { SearchEmptyResults as SearchEmptyResults_a7fd5bb71665da1ba09c52ff7c1d1a533293f443 } from 'src/components/search-experience/search-components/SearchEmptyResults';
@@ -320,6 +321,12 @@ const importMap = [
       { name: 'identity', value: identity },
       { name: 'event', value: event },
       { name: 'pageView', value: pageView },
+    ]
+  },
+  {
+    module: '@/lib/feature-card-selection',
+    exports: [
+      { name: 'getFeatureCards', value: getFeatureCards },
     ]
   },
   {

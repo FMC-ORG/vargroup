@@ -1,10 +1,317 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-09T01:05:54.436Z"
+lastUpdatedAt: "2026-12-09T03:36:24.862Z"
 lastUpdatedBy: "pi-agent"
 
 # Existing component records below retain their Global site identities. Do not
 # rewrite their paths to another site while keeping Global IDs: all sites coexist.
 siteAdaptations:
+  - siteName: main-website
+    siteCollection: main
+    task: service-catalog-selections
+    status: partial
+    phase: content-verified-delivery-journal-publication-pending
+    plan: docs/ai/plans/vargroup-service-selections.yaml
+    items:
+      - key: business-applications
+        itemId: '{66134F6D-8358-413C-9100-AD54B67A6DDB}'
+        path: /sitecore/content/main/main-website/Data/Services/Business Applications
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: multimedia-workspace
+        itemId: '{5BC51DD0-7E6C-4639-9CDA-CDC1DCCBB7CF}'
+        path: /sitecore/content/main/main-website/Data/Services/Multimedia Workspace
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: industry-solutions
+        itemId: '{F724228C-EFCB-4F7F-BAA1-EBB74B5345A7}'
+        path: /sitecore/content/main/main-website/Data/Services/Industry Solutions
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: cyber-security
+        itemId: '{88179017-8F4C-4CA6-9456-405B16770154}'
+        path: /sitecore/content/main/main-website/Data/Services/Cyber Security
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: data-science
+        itemId: '{7840DF32-4F11-4B4E-9E42-AA08EF229415}'
+        path: /sitecore/content/main/main-website/Data/Services/Data Science
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: digital-as-a-service
+        itemId: '{253A12B5-C655-4F1B-BB69-B7BA7B7F2ECD}'
+        path: /sitecore/content/main/main-website/Data/Services/Digital as a Service
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: digital-evolution
+        itemId: '{326BE13B-D63D-497E-A13F-D49A7D513511}'
+        path: /sitecore/content/main/main-website/Data/Services/Digital Evolution
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: industrial-digital-twin
+        itemId: '{3813EF61-60C2-40B4-AC01-51F1B4614DA7}'
+        path: /sitecore/content/main/main-website/Data/Services/Industrial Digital Twin
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: sustainability-solutions
+        itemId: '{DBA86070-9CB6-4F5F-B147-CC6D2D34822A}'
+        path: /sitecore/content/main/main-website/Data/Services/Sustainability Solutions
+        templateId: 86f02820-b917-42c6-a2d5-87cfde515c0d
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: selection-experience-business
+        itemId: '{BCB383C3-D834-47C1-9844-0B0907C3AC32}'
+        path: /sitecore/content/main/main-website/Data/FeatureCardsGrids/Services - Experience and Business
+        templateId: e94d3c21-7de5-4270-b691-8e29673a1e2c
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: selection-technology-operations
+        itemId: '{C1E8D695-EA92-4B04-8AB6-DC60A97E8911}'
+        path: /sitecore/content/main/main-website/Data/FeatureCardsGrids/Services - Technology and Operations
+        templateId: e94d3c21-7de5-4270-b691-8e29673a1e2c
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+      - key: selection-data-innovation
+        itemId: '{33E1BF98-B52D-4925-8F54-D428790E4362}'
+        path: /sitecore/content/main/main-website/Data/FeatureCardsGrids/Services - Data and Innovation
+        templateId: e94d3c21-7de5-4270-b691-8e29673a1e2c
+        status: created-and-verified
+        languages:
+          - en
+          - it-IT
+    notes:
+      - Nine new services and three bilingual reference-only selections; existing pages and catalog Digital Experience remain unchanged.
+      - User authorized code delivery to main and preview; CMS publication and serialization are excluded.
+      - Localized official destinations verified with cookie-aware requests; Italian navigation requires preserving language cookies through redirects.
+      - Data Science is referenced by two selections. New detail-block references remain blank; no local detail pages were created.
+    updatedAt: '2026-12-09T03:34:43.452Z'
+    images:
+      count: 9
+      source: Corresponding official service pages
+      storage: Content Hub
+      status: uploaded-and-verified
+      assets:
+        - file: service-business-applications.jpg
+          assetId: 98925
+          assetIdentifier: kRM59_VcQESGMhHz9xZxSA
+          publicLinkId: 98929
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Business-Application/business-application_1680_660-2.jpg?h=1320&iar=0&w=3360&hash=5C67F7D037D42063BC1FD7D579085BF2
+        - file: service-collaborative-workspace.jpg
+          assetId: 98932
+          assetIdentifier: bkcP9RzvRBK0hEp6CAxMCg
+          publicLinkId: 98934
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Collaborative_Workspace/Collaborative_Workspace_1680_660.jpg?h=1320&iar=0&w=3360&hash=9903F56F3500430F3740E9FB54E27F61
+        - file: service-industry-solutions.jpg
+          assetId: 98940
+          assetIdentifier: t8XJ5XEtSiyxV8Ac5xAqyg
+          publicLinkId: 98944
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Industry-Solutions/Industry-solution_1680_660.jpg?h=1320&iar=0&w=3360&hash=C90AE659CDE49190E56E4CDB5FA7AA99
+        - file: service-cyber-security.jpg
+          assetId: 98947
+          assetIdentifier: XUhfvW1BQyaThULr3jcJHQ
+          publicLinkId: 98953
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Cyber_Security/Cyber_Security_1680_660.jpg?h=1320&iar=0&w=3360&hash=0077D9A401B003CC22C2F59D3D0AE1A1
+        - file: service-data-science.jpg
+          assetId: 98957
+          assetIdentifier: K_xi0PpkRRimmQuLU14INA
+          publicLinkId: 98963
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Data-Science/launcher-desktop.jpg?h=700&iar=0&w=1680&hash=1D1773DFCD81FAC310E1977E574EB6E5
+        - file: service-digital-as-a-service.jpg
+          assetId: 98968
+          assetIdentifier: wx-WfoNYRDa8M-lH6WP_sQ
+          publicLinkId: 98973
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Digital_As_A_Service/Digital_As_a_Service_1680_660.jpg?h=1320&iar=0&w=3360&hash=4555A8452FE5F1C837C0ED8037C20323
+        - file: service-digital-evolution.jpg
+          assetId: 98976
+          assetIdentifier: kODuSr9USPmFalBGr_lMcQ
+          publicLinkId: 98984
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Digital_Evolution/Digital_Evolution_Servizi/Digtal_Evolution_1680_660.jpg?h=1320&iar=0&w=3360&hash=D1271A0EB2AE4D10D3F0E0BE986BF6F6
+        - file: service-industrial-digital-twin.jpg
+          assetId: 98992
+          assetIdentifier: 2xN_kXvkSA2bFsTpipYN_w
+          publicLinkId: 98997
+          source: https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var4Industries/Home/2-min.png?h=1215&iar=0&w=2160&hash=50BEC7BFA1DB16CAAEC64CC76D3B2752
+        - file: service-sustainability-solutions.jpg
+          assetId: 99000
+          assetIdentifier: 5dgbEfygTJu2Tsb1QF-cMQ
+          publicLinkId: 99012
+          source: >-
+            https://sitecore.vargroup.com/-/media/Project/Var-Group-Tenant/Var-Group-Corporate-Website/Immagini/Services/Sustainability_Services/Sustainability_LauncherCard_1.jpg?h=1065&iar=0&w=1900&hash=1696F93D4BBE26E83A01AF71ECC2E34C
+    verification:
+      checkedAt: '2026-12-09T03:34:43.395Z'
+      passed: true
+      newItems: 12
+      languageVersionsReadBack: 24
+      serviceRecords: 9
+      reusedServices: 1
+      selectionDatasources: 3
+      childCopies: 0
+      previewQueries: 6
+      images: 9
+      officialSourcePages: 18
+      preservationChecks: 9
+      sharedDataScience: 7840df32-4f11-4b4e-9e42-aa08ef229415
+      tests: 593
+      suites: 51
+      previewBuildPages: 44
+      publishedBuildPages: 33
+      existingPageHttp: 10
+      existingPageBrowser: 12
+      newSelectionsPlaced: false
+      actualPagesInlineEditing: pending
+  - siteName: main-website
+    siteCollection: main
+    task: service-catalog-pilot
+    status: partial
+    phase: content-verified-delivery-journal-publication-pending
+    updatedAt: '2026-12-09T03:03:23.732Z'
+    spec: docs/ai/plans/vargroup-service-catalog.yaml
+    progress: docs/ai/plans/vargroup-service-catalog.md
+    journal: docs/ai/demos/vargroup-services/catalog/cms-state.json
+    items:
+      - key: service-template
+        itemId: '{86F02820-B917-42C6-A2D5-87CFDE515C0D}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service
+      - key: service-section
+        itemId: '{00334FE0-8275-4FE8-ADAC-0B270D2506B8}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content
+      - key: field-HeroContent
+        itemId: '{B429B062-2BCA-495C-8570-216EE2C11B8E}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/HeroContent
+      - key: field-IntroContent
+        itemId: '{C8DA6E11-03CE-4A2F-ACFB-C74185048B27}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/IntroContent
+      - key: field-CapabilitiesContent
+        itemId: '{3D10AA96-FCF8-4471-8E92-7EA26F66DCF4}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/CapabilitiesContent
+      - key: field-StoryContent
+        itemId: '{1E4CFBD5-D505-46DA-BF46-460434BA9341}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/StoryContent
+      - key: field-ApproachContent
+        itemId: '{9B67B473-FAC8-4306-8467-E6F6EA240BEE}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/ApproachContent
+      - key: field-ExecutionContent
+        itemId: '{BCE0C097-D860-474C-A514-2CC61BE37575}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/ExecutionContent
+      - key: field-ProjectsContent
+        itemId: '{5C5A0AC9-E74F-4F73-A348-7A27ED84AF1D}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/Service Content/ProjectsContent
+      - key: service-sv
+        itemId: '{1D8F1940-0EDA-47A4-9FB8-2D9B6341FCAF}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Data/Service/__Standard Values
+      - key: folder-template
+        itemId: '{C96B0012-2829-40F5-A984-3ADB6A6F9AA9}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Folders/Service Catalog Folder
+      - key: folder-sv
+        itemId: '{74682193-CFA5-44BC-B7F7-338FFAC47A1B}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Folders/Service Catalog Folder/__Standard Values
+      - key: catalog-folder
+        itemId: '{71C67224-83AA-4AA4-B181-8F19CAE2A37A}'
+        path: /sitecore/content/main/main-website/Data/Services
+      - key: digital-experience
+        itemId: '{E35C9E2C-224F-4E04-9C30-89A9BEBF79BB}'
+        path: /sitecore/content/main/main-website/Data/Services/Digital Experience
+      - key: selected-services-field
+        itemId: '{6DA7CE5D-7F41-497B-914E-F4AD1FAC0679}'
+        path: /sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid/Data/SelectedServices
+    placements:
+      - language: en
+        instanceId: '{57A93E1E-9957-4936-B476-56A4DAE0CD1E}'
+        datasourceId: '{43D8814F-3DA8-418C-AC7F-81DCA7802298}'
+        datasourcePath: /sitecore/content/main/main-website/Home/Services/Data/Services_-_Catalog
+        selectedVariantId: '{0378DF47-C562-4BE1-8BA7-DFE429A2015A}'
+        requiredVariant: WithImages
+        requiredVariantId: '{0378DF47-C562-4BE1-8BA7-DFE429A2015A}'
+        selectedVariant: WithImages
+        variantVerifiedBy: user-change-read-back
+      - language: it-IT
+        instanceId: '{E4F301BA-D84F-403B-ACDA-B33C9583A3FB}'
+        datasourceId: '{43D8814F-3DA8-418C-AC7F-81DCA7802298}'
+        datasourcePath: /sitecore/content/main/main-website/Home/Services/Data/Services_-_Catalog
+        selectedVariantId: '{0378DF47-C562-4BE1-8BA7-DFE429A2015A}'
+        requiredVariant: WithImages
+        requiredVariantId: '{0378DF47-C562-4BE1-8BA7-DFE429A2015A}'
+        retainedAutoDatasourceId: '{89F06C2D-B61F-4529-B42D-A7091F56FC27}'
+        retainedAutoDatasourcePath: /sitecore/content/main/main-website/Home/Services/Data/Services_-_Catalog_-_it
+        selectedVariant: WithImages
+        variantVerifiedBy: user-change-read-back
+    verification:
+      authoringChecks: 9
+      tests: 593
+      suites: 51
+      previewBuildPages: 44
+      publishedContextBuildPages: 33
+      localHttpChecks: 10
+      localBrowserChecks: 12
+      widths:
+        - 320
+        - 768
+        - 1440
+      typescript: passed
+      targetedLint: no-errors-existing-carousel-warning
+      agents: passed
+      componentValidation: passed
+      detailPresentationAndExistingContentUnchanged: true
+      indexExistingHeroUnchanged: true
+      selectionOnlyDatasourceHasZeroChildren: true
+      actualPagesInteraction: User variant choice read back; deployed inline field editing and Design Library still pending
+      nativeIndexVisualVariant: WithImages-verified-both-languages
+      withImagesFollowupAuthoringChecks: 4
+      indexImagesLoaded: true
+      footerOverlap: false
+      visualCheck: passed-local-preview-320-768-1440
+    published: false
+    codeDelivery: Authorized synchronized main/preview delivery; execution and deployment SHA recorded in deliveryJournal.
+    deliveryJournal: docs/ai/demos/vargroup-services/catalog/delivery.json
+    deferred: Single-selector service-page template and automatic detail wiring; no page template migration in this pilot.
+    notes:
+      - References reuse seven existing detail-block IDs; contact remains local. Card summary fields are separate from detail copy.
+      - Shared FeatureCardsGrid template gains an optional field. Existing child lists and all variants remain supported; no Spain/Intranet content values changed.
+      - >-
+        Read back new templates, field types/sources/bases and defaults. Catalog insert options verified. Raw template SV pointers and system sort/insert values are not all
+        echoed by the API.
+      - Fresh cache rebuild resolved stale index layouts; old cache saved outside repo, no application configuration change.
+      - >-
+        Native add initially chose VarGroupCapabilities. User changed both index instances to WithImages; fresh read-back and clean-cache browser checks confirm the footer
+        overlap is resolved. No raw XML or personalization workaround.
+      - Original English/Italian index hero and eight detail placements preserved from fresh snapshots. One auto-created Italian list datasource retained after rebinding.
+      - No serialized items changed; new definitions and query serialization require separate approval.
   - siteName: main-website
     siteCollection: main
     task: digital-experience-service-page
@@ -1738,7 +2045,7 @@ components:
     category: "Cards"
     status: "complete"
     createdAt: "2026-03-25T18:30:00Z"
-    updatedAt: "2026-12-09T01:05:54.436Z"
+    updatedAt: "2026-12-09T02:49:24.032Z"
 
     react:
       filePath: "src/components/uiim/cards/FeatureCardsGrid.tsx"
@@ -1762,6 +2069,7 @@ components:
         fields:
           - { name: "Title", type: "Single-Line Text" }
           - { name: "Description", type: "Rich Text" }
+          - { name: "SelectedServices", type: "Multilist", itemId: "{6DA7CE5D-7F41-497B-914E-F4AD1FAC0679}", source: "/sitecore/content/main/main-website/Data/Services" }
         baseTemplatesSet: true
         horizonDatasourceGrouping: true
         standardValues:
@@ -1820,7 +2128,7 @@ components:
       datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']"
       parametersTemplateId: "{F337398E-5A93-4D46-B893-6AA2DCCB6E80}"
-      componentQuery: "query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children(first: 20) { results { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } }"
+      componentQuery: "query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } selectedServices: field(name: \"SelectedServices\") { value ... on MultilistField { targetItems { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } children(first: 20) { results { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } }"
       componentQueryPattern: "generic-field-access"
       addFieldEditorButton: "1"
       registeredInAvailableRenderings: true
@@ -1859,6 +2167,7 @@ components:
 
     notes:
       - "2026-11-30 — ComponentQuery children(first: 20): Edge returns only 10 children by default (11-tile Var Group services grid lost iSquared). Updated via MCP (verified by read-back after delayed visibility) and in serialized FeatureCardsGrid.yml."
+      - "2026-12-09 — Optional SelectedServices Multilist resolves existing Service records via built-in MultilistField targetItems. Frontend preserves authored GUID order and child-card fallback. New query/field are authoring-only until serialization is separately approved; see service-catalog-pilot."
 
   - name: "ImageGallery"
     kind: "simple"
